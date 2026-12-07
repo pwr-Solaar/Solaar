@@ -2,6 +2,7 @@
 # Copyright (C) 2026 THE solaar'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the solaar package.
 # pezo <dawsonst83@gmail.com>, 2026.
+# Translated with assistance from Claude (Anthropic).
 #
 msgid ""
 msgstr ""
