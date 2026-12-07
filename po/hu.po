@@ -1,0 +1,2441 @@
+# Hungarian translation for solaar.
+# Copyright (C) 2026 THE solaar'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the solaar package.
+# pezo <dawsonst83@gmail.com>, 2026.
+# Translated with assistance from Claude (Anthropic).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: solaar 1.1.20\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-16 13:42+0200\n"
+"PO-Revision-Date: 2026-12-07 22:00+0100\n"
+"Last-Translator: pezo <dawsonst83@gmail.com>\n"
+"Language-Team: Hungarian\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: lib/logitech_receiver/base_usb.py:52
+msgid "Bolt Receiver"
+msgstr "Bolt vevő"
+
+#: lib/logitech_receiver/base_usb.py:64
+msgid "Unifying Receiver"
+msgstr "Unifying vevő"
+
+#: lib/logitech_receiver/base_usb.py:75 lib/logitech_receiver/base_usb.py:87
+#: lib/logitech_receiver/base_usb.py:100 lib/logitech_receiver/base_usb.py:113
+msgid "Nano Receiver"
+msgstr "Nano vevő"
+
+#: lib/logitech_receiver/base_usb.py:125
+msgid "Lightspeed Receiver"
+msgstr "Lightspeed vevő"
+
+#: lib/logitech_receiver/base_usb.py:136
+msgid "EX100 Receiver 27 Mhz"
+msgstr "EX100 vevő 27 MHz"
+
+#: lib/logitech_receiver/common.py:698
+#, python-format
+msgid "Battery: %(level)s (%(status)s)"
+msgstr "Akkumulátor: %(level)s (%(status)s)"
+
+#: lib/logitech_receiver/common.py:701
+#, python-format
+msgid "Battery: %(percent)d%% (%(status)s)"
+msgstr "Akkumulátor: %(percent)d%% (%(status)s)"
+
+#: lib/logitech_receiver/hidpp20.py:1189 lib/logitech_receiver/hidpp20.py:1222
+#: lib/logitech_receiver/hidpp20.py:1250
+msgid "Cycle"
+msgstr "Körbe"
+
+#: lib/logitech_receiver/hidpp20.py:1190
+msgid "Right"
+msgstr "Jobbra"
+
+#: lib/logitech_receiver/hidpp20.py:1191
+msgid "Down"
+msgstr "Le"
+
+#: lib/logitech_receiver/hidpp20.py:1192
+msgid "Center Out"
+msgstr "Középről kifelé"
+
+#: lib/logitech_receiver/hidpp20.py:1193
+msgid "In"
+msgstr "Befelé"
+
+#: lib/logitech_receiver/hidpp20.py:1194
+msgid "Out"
+msgstr "Kifelé"
+
+#: lib/logitech_receiver/hidpp20.py:1195
+#: lib/logitech_receiver/settings_templates.py:1398
+msgid "Left"
+msgstr "Balra"
+
+#: lib/logitech_receiver/hidpp20.py:1196
+msgid "Up"
+msgstr "Fel"
+
+#: lib/logitech_receiver/hidpp20.py:1197
+msgid "Center In"
+msgstr "Kívülről középre"
+
+#: lib/logitech_receiver/hidpp20.py:1218
+#: lib/logitech_receiver/settings_templates.py:344
+msgid "Disabled"
+msgstr "Kikapcsolva"
+
+#: lib/logitech_receiver/hidpp20.py:1219
+msgid "Static"
+msgstr "Állandó"
+
+#: lib/logitech_receiver/hidpp20.py:1220
+msgid "Pulse"
+msgstr "Pulzálás"
+
+#: lib/logitech_receiver/hidpp20.py:1229 lib/logitech_receiver/hidpp20.py:1255
+msgid "Wave"
+msgstr "Hullám"
+
+#: lib/logitech_receiver/hidpp20.py:1233
+msgid "Boot"
+msgstr "Indítás"
+
+#: lib/logitech_receiver/hidpp20.py:1234
+msgid "Demo"
+msgstr "Bemutató"
+
+#: lib/logitech_receiver/hidpp20.py:1236
+msgid "Breathe"
+msgstr "Lélegzés"
+
+#: lib/logitech_receiver/hidpp20.py:1241 lib/logitech_receiver/hidpp20.py:1262
+msgid "Ripple"
+msgstr "Fodrozódás"
+
+#: lib/logitech_receiver/hidpp20.py:1246
+msgid "Decomposition"
+msgstr "Szétbontás"
+
+#: lib/logitech_receiver/hidpp20.py:1247
+msgid "Signature1"
+msgstr "Jellegzetes 1"
+
+#: lib/logitech_receiver/hidpp20.py:1248
+msgid "Signature2"
+msgstr "Jellegzetes 2"
+
+#: lib/logitech_receiver/hidpp20.py:1268
+msgid "Dim"
+msgstr "Halványítás"
+
+#: lib/logitech_receiver/hidpp20.py:1340
+msgid "Unknown Location"
+msgstr "Ismeretlen hely"
+
+#: lib/logitech_receiver/hidpp20.py:1341
+#: lib/logitech_receiver/settings_templates.py:2619
+#: lib/logitech_receiver/settings_templates.py:2907
+#: lib/logitech_receiver/settings_templates.py:3647
+msgid "Primary"
+msgstr "Elsődleges"
+
+#: lib/logitech_receiver/hidpp20.py:1342
+msgid "Logo"
+msgstr "Logó"
+
+#: lib/logitech_receiver/hidpp20.py:1343
+msgid "Left Side"
+msgstr "Bal oldal"
+
+#: lib/logitech_receiver/hidpp20.py:1344
+msgid "Right Side"
+msgstr "Jobb oldal"
+
+#: lib/logitech_receiver/hidpp20.py:1345
+msgid "Combined"
+msgstr "Összevont"
+
+#: lib/logitech_receiver/hidpp20.py:1346
+msgid "Primary 1"
+msgstr "Elsődleges 1"
+
+#: lib/logitech_receiver/hidpp20.py:1347
+msgid "Primary 2"
+msgstr "Elsődleges 2"
+
+#: lib/logitech_receiver/hidpp20.py:1348
+msgid "Primary 3"
+msgstr "Elsődleges 3"
+
+#: lib/logitech_receiver/hidpp20.py:1349
+msgid "Primary 4"
+msgstr "Elsődleges 4"
+
+#: lib/logitech_receiver/hidpp20.py:1350
+msgid "Primary 5"
+msgstr "Elsődleges 5"
+
+#: lib/logitech_receiver/hidpp20.py:1351
+msgid "Primary 6"
+msgstr "Elsődleges 6"
+
+#: lib/logitech_receiver/i18n.py:28
+msgid "empty"
+msgstr "üres"
+
+#: lib/logitech_receiver/i18n.py:29
+msgid "critical"
+msgstr "kritikus"
+
+#: lib/logitech_receiver/i18n.py:30
+msgid "low"
+msgstr "alacsony"
+
+#: lib/logitech_receiver/i18n.py:31
+msgid "average"
+msgstr "közepes"
+
+#: lib/logitech_receiver/i18n.py:32
+msgid "good"
+msgstr "jó"
+
+#: lib/logitech_receiver/i18n.py:33
+msgid "full"
+msgstr "teli"
+
+#: lib/logitech_receiver/i18n.py:35
+msgid "discharging"
+msgstr "merül"
+
+#: lib/logitech_receiver/i18n.py:36
+msgid "recharging"
+msgstr "újratöltés"
+
+#: lib/logitech_receiver/i18n.py:37 lib/solaar/ui/window.py:706
+msgid "charging"
+msgstr "töltés"
+
+#: lib/logitech_receiver/i18n.py:38
+msgid "not charging"
+msgstr "nem tölt"
+
+#: lib/logitech_receiver/i18n.py:39
+msgid "almost full"
+msgstr "majdnem teli"
+
+#: lib/logitech_receiver/i18n.py:40
+msgid "charged"
+msgstr "feltöltve"
+
+#: lib/logitech_receiver/i18n.py:41
+msgid "slow recharge"
+msgstr "lassú töltés"
+
+#: lib/logitech_receiver/i18n.py:42
+msgid "invalid battery"
+msgstr "érvénytelen akkumulátor"
+
+#: lib/logitech_receiver/i18n.py:43
+msgid "thermal error"
+msgstr "hőmérsékleti hiba"
+
+#: lib/logitech_receiver/i18n.py:44
+msgid "error"
+msgstr "hiba"
+
+#: lib/logitech_receiver/i18n.py:45
+msgid "standard"
+msgstr "normál"
+
+#: lib/logitech_receiver/i18n.py:46
+msgid "fast"
+msgstr "gyors"
+
+#: lib/logitech_receiver/i18n.py:47
+msgid "slow"
+msgstr "lassú"
+
+#: lib/logitech_receiver/i18n.py:49
+msgid "device timeout"
+msgstr "az eszköz időtúllépése"
+
+#: lib/logitech_receiver/i18n.py:50
+msgid "device not supported"
+msgstr "az eszköz nem támogatott"
+
+#: lib/logitech_receiver/i18n.py:51
+msgid "too many devices"
+msgstr "túl sok eszköz"
+
+#: lib/logitech_receiver/i18n.py:52
+msgid "sequence timeout"
+msgstr "a sorozat időtúllépése"
+
+#: lib/logitech_receiver/i18n.py:54 lib/solaar/ui/window.py:561
+msgid "Firmware"
+msgstr "Firmware"
+
+#: lib/logitech_receiver/i18n.py:55
+msgid "Bootloader"
+msgstr "Rendszertöltő"
+
+#: lib/logitech_receiver/i18n.py:56
+msgid "Hardware"
+msgstr "Hardver"
+
+#: lib/logitech_receiver/i18n.py:57
+msgid "Other"
+msgstr "Egyéb"
+
+#: lib/logitech_receiver/i18n.py:59
+#: lib/logitech_receiver/settings_templates.py:4336
+msgid "Left Button"
+msgstr "Bal gomb"
+
+#: lib/logitech_receiver/i18n.py:60
+#: lib/logitech_receiver/settings_templates.py:4336
+msgid "Right Button"
+msgstr "Jobb gomb"
+
+#: lib/logitech_receiver/i18n.py:61
+msgid "Middle Button"
+msgstr "Középső gomb"
+
+#: lib/logitech_receiver/i18n.py:62
+msgid "Back Button"
+msgstr "Vissza gomb"
+
+#: lib/logitech_receiver/i18n.py:63
+msgid "Forward Button"
+msgstr "Előre gomb"
+
+#: lib/logitech_receiver/i18n.py:64
+msgid "Mouse Gesture Button"
+msgstr "Egérgesztus gomb"
+
+#: lib/logitech_receiver/i18n.py:65
+msgid "Smart Shift"
+msgstr "Smart Shift"
+
+#: lib/logitech_receiver/i18n.py:66
+msgid "DPI Switch"
+msgstr "DPI-váltó"
+
+#: lib/logitech_receiver/i18n.py:67
+msgid "Left Tilt"
+msgstr "Bal döntés"
+
+#: lib/logitech_receiver/i18n.py:68
+msgid "Right Tilt"
+msgstr "Jobb döntés"
+
+#: lib/logitech_receiver/i18n.py:69
+msgid "Left Click"
+msgstr "Bal kattintás"
+
+#: lib/logitech_receiver/i18n.py:70
+msgid "Right Click"
+msgstr "Jobb kattintás"
+
+#: lib/logitech_receiver/i18n.py:71
+msgid "Mouse Middle Button"
+msgstr "Egér középső gombja"
+
+#: lib/logitech_receiver/i18n.py:72
+msgid "Mouse Back Button"
+msgstr "Egér vissza gombja"
+
+#: lib/logitech_receiver/i18n.py:73
+msgid "Mouse Forward Button"
+msgstr "Egér előre gombja"
+
+#: lib/logitech_receiver/i18n.py:74
+msgid "Gesture Button Navigation"
+msgstr "Gesztusgombos navigáció"
+
+#: lib/logitech_receiver/i18n.py:75
+msgid "Mouse Scroll Left Button"
+msgstr "Egér balra görgetés gombja"
+
+#: lib/logitech_receiver/i18n.py:76
+msgid "Mouse Scroll Right Button"
+msgstr "Egér jobbra görgetés gombja"
+
+#: lib/logitech_receiver/i18n.py:78
+msgid "pressed"
+msgstr "lenyomva"
+
+#: lib/logitech_receiver/i18n.py:79
+msgid "released"
+msgstr "felengedve"
+
+#: lib/logitech_receiver/notifications.py:157 lib/solaar/listener.py:350
+msgid "connected"
+msgstr "csatlakoztatva"
+
+#: lib/logitech_receiver/notifications.py:157 lib/solaar/listener.py:350
+msgid "disconnected"
+msgstr "leválasztva"
+
+#: lib/logitech_receiver/notifications.py:183
+msgid "unpaired"
+msgstr "párosítás megszüntetve"
+
+#: lib/logitech_receiver/notifications.py:232
+msgid "powered on"
+msgstr "bekapcsolva"
+
+#: lib/logitech_receiver/notifications.py:284
+msgid "ADC measurement notification"
+msgstr "ADC mérési értesítés"
+
+#: lib/logitech_receiver/notifications.py:486
+#: lib/logitech_receiver/notifications.py:542
+msgid "pairing lock is closed"
+msgstr "a párosítási zár zárva"
+
+#: lib/logitech_receiver/notifications.py:486
+#: lib/logitech_receiver/notifications.py:542
+msgid "pairing lock is open"
+msgstr "a párosítási zár nyitva"
+
+#: lib/logitech_receiver/notifications.py:505
+msgid "discovery lock is closed"
+msgstr "a keresési zár zárva"
+
+#: lib/logitech_receiver/notifications.py:505
+msgid "discovery lock is open"
+msgstr "a keresési zár nyitva"
+
+#: lib/logitech_receiver/receiver.py:467
+msgid "No paired devices."
+msgstr "Nincs párosított eszköz."
+
+#: lib/logitech_receiver/receiver.py:469 lib/solaar/ui/window.py:612
+#, python-format
+msgid "%(count)s paired device."
+msgid_plural "%(count)s paired devices."
+msgstr[0] "%(count)s párosított eszköz."
+msgstr[1] "%(count)s párosított eszköz."
+
+#: lib/logitech_receiver/settings.py:621
+msgid "register"
+msgstr "regiszter"
+
+#: lib/logitech_receiver/settings.py:635 lib/logitech_receiver/settings.py:673
+msgid "feature"
+msgstr "funkció"
+
+#: lib/logitech_receiver/settings_templates.py:183
+msgid "Swap Fx function"
+msgstr "Fx funkció felcserélése"
+
+#: lib/logitech_receiver/settings_templates.py:186
+msgid ""
+"When set, the F1..F12 keys will activate their special function,\n"
+"and you must hold the FN key to activate their standard function."
+msgstr ""
+"Ha be van kapcsolva, az F1..F12 billentyűk a különleges funkciójukat indítják,\n"
+"a normál funkcióhoz pedig nyomva kell tartani az FN billentyűt."
+
+#: lib/logitech_receiver/settings_templates.py:191
+msgid ""
+"When unset, the F1..F12 keys will activate their standard function,\n"
+"and you must hold the FN key to activate their special function."
+msgstr ""
+"Ha ki van kapcsolva, az F1..F12 billentyűk a normál funkciójukat indítják,\n"
+"a különleges funkcióhoz pedig nyomva kell tartani az FN billentyűt."
+
+#: lib/logitech_receiver/settings_templates.py:199
+msgid "Hand Detection"
+msgstr "Kézérzékelés"
+
+#: lib/logitech_receiver/settings_templates.py:200
+msgid "Turn on illumination when the hands hover over the keyboard."
+msgstr "A háttérvilágítás bekapcsolása, amikor a kéz a billentyűzet fölé kerül."
+
+#: lib/logitech_receiver/settings_templates.py:207
+msgid "Scroll Wheel Smooth Scrolling"
+msgstr "Görgő egyenletes görgetése"
+
+#: lib/logitech_receiver/settings_templates.py:208
+#: lib/logitech_receiver/settings_templates.py:455
+#: lib/logitech_receiver/settings_templates.py:484
+msgid "High-sensitivity mode for vertical scroll with the wheel."
+msgstr "Nagy érzékenységű mód a görgővel végzett függőleges görgetéshez."
+
+#: lib/logitech_receiver/settings_templates.py:215
+msgid "Side Scrolling"
+msgstr "Oldalirányú görgetés"
+
+#: lib/logitech_receiver/settings_templates.py:217
+msgid ""
+"When disabled, pushing the wheel sideways sends custom button events\n"
+"instead of the standard side-scrolling events."
+msgstr ""
+"Ha ki van kapcsolva, a görgő oldalra billentése egyéni gombeseményeket küld\n"
+"a szokásos oldalirányú görgetési események helyett."
+
+#: lib/logitech_receiver/settings_templates.py:227
+msgid "Sensitivity (DPI - older mice)"
+msgstr "Érzékenység (DPI – régebbi egerek)"
+
+#: lib/logitech_receiver/settings_templates.py:228
+#: lib/logitech_receiver/settings_templates.py:1064
+#: lib/logitech_receiver/settings_templates.py:1092
+msgid "Mouse movement sensitivity"
+msgstr "Az egérmozgás érzékenysége"
+
+#: lib/logitech_receiver/settings_templates.py:301
+msgid "Backlight Timed"
+msgstr "Időzített háttérvilágítás"
+
+#: lib/logitech_receiver/settings_templates.py:302
+#: lib/logitech_receiver/settings_templates.py:442
+msgid "Set illumination time for keyboard."
+msgstr "A billentyűzet háttérvilágítási idejének beállítása."
+
+#: lib/logitech_receiver/settings_templates.py:313
+msgid "Backlight"
+msgstr "Háttérvilágítás"
+
+#: lib/logitech_receiver/settings_templates.py:314
+msgid "Illumination level on keyboard.  Changes made are only applied in Manual mode."
+msgstr "A billentyűzet háttérvilágításának erőssége. A módosítások csak Kézi módban érvényesek."
+
+#: lib/logitech_receiver/settings_templates.py:346
+msgid "Automatic"
+msgstr "Automatikus"
+
+#: lib/logitech_receiver/settings_templates.py:348
+msgid "Manual"
+msgstr "Kézi"
+
+#: lib/logitech_receiver/settings_templates.py:350
+msgid "Enabled"
+msgstr "Bekapcsolva"
+
+#: lib/logitech_receiver/settings_templates.py:356
+msgid "Backlight Level"
+msgstr "Háttérvilágítás erőssége"
+
+#: lib/logitech_receiver/settings_templates.py:357
+msgid "Illumination level on keyboard when in Manual mode."
+msgstr "A billentyűzet háttérvilágításának erőssége Kézi módban."
+
+#: lib/logitech_receiver/settings_templates.py:414
+msgid "Backlight Delay Hands Out"
+msgstr "Háttérvilágítás késleltetése távoli kéznél"
+
+#: lib/logitech_receiver/settings_templates.py:415
+msgid "Delay in seconds until backlight fades out with hands away from keyboard."
+msgstr "Hány másodperc múlva halványul el a háttérvilágítás, ha a kéz távol van a billentyűzettől."
+
+#: lib/logitech_receiver/settings_templates.py:423
+msgid "Backlight Delay Hands In"
+msgstr "Háttérvilágítás késleltetése közeli kéznél"
+
+#: lib/logitech_receiver/settings_templates.py:424
+msgid "Delay in seconds until backlight fades out with hands near keyboard."
+msgstr "Hány másodperc múlva halványul el a háttérvilágítás, ha a kéz a billentyűzet közelében van."
+
+#: lib/logitech_receiver/settings_templates.py:432
+msgid "Backlight Delay Powered"
+msgstr "Háttérvilágítás késleltetése külső tápnál"
+
+#: lib/logitech_receiver/settings_templates.py:433
+msgid "Delay in seconds until backlight fades out with external power."
+msgstr "Hány másodperc múlva halványul el a háttérvilágítás külső tápellátás esetén."
+
+#: lib/logitech_receiver/settings_templates.py:441
+msgid "Backlight (Seconds)"
+msgstr "Háttérvilágítás (másodperc)"
+
+#: lib/logitech_receiver/settings_templates.py:453
+msgid "Scroll Wheel High Resolution"
+msgstr "Görgő nagy felbontása"
+
+#: lib/logitech_receiver/settings_templates.py:457
+#: lib/logitech_receiver/settings_templates.py:486
+msgid "Set to ignore if scrolling is abnormally fast or slow"
+msgstr "Állítsd mellőzésre, ha a görgetés szokatlanul gyors vagy lassú"
+
+#: lib/logitech_receiver/settings_templates.py:464
+#: lib/logitech_receiver/settings_templates.py:495
+msgid "Scroll Wheel Diversion"
+msgstr "Görgő átirányítása"
+
+#: lib/logitech_receiver/settings_templates.py:466
+msgid "Make scroll wheel send LOWRES_WHEEL HID++ notifications (which trigger Solaar rules but are otherwise ignored)."
+msgstr "A görgő LOWRES_WHEEL HID++ értesítéseket küld (ezek Solaar-szabályokat indítanak, egyébként figyelmen kívül maradnak)."
+
+#: lib/logitech_receiver/settings_templates.py:473
+msgid "Scroll Wheel Direction"
+msgstr "Görgő iránya"
+
+#: lib/logitech_receiver/settings_templates.py:474
+msgid "Invert direction for vertical scroll with wheel."
+msgstr "A görgővel végzett függőleges görgetés irányának megfordítása."
+
+#: lib/logitech_receiver/settings_templates.py:482
+msgid "Scroll Wheel Resolution"
+msgstr "Görgő felbontása"
+
+#: lib/logitech_receiver/settings_templates.py:497
+msgid "Make scroll wheel send HIRES_WHEEL HID++ notifications (which trigger Solaar rules but are otherwise ignored)."
+msgstr "A görgő HIRES_WHEEL HID++ értesítéseket küld (ezek Solaar-szabályokat indítanak, egyébként figyelmen kívül maradnak)."
+
+#: lib/logitech_receiver/settings_templates.py:506
+msgid "Sensitivity (Pointer Speed)"
+msgstr "Érzékenység (mutató sebessége)"
+
+#: lib/logitech_receiver/settings_templates.py:507
+msgid "Speed multiplier for mouse (256 is normal multiplier)."
+msgstr "Az egér sebességszorzója (a 256 a normál szorzó)."
+
+#: lib/logitech_receiver/settings_templates.py:517
+msgid "Thumb Wheel Diversion"
+msgstr "Hüvelykujj-görgő átirányítása"
+
+#: lib/logitech_receiver/settings_templates.py:519
+msgid "Make thumb wheel send THUMB_WHEEL HID++ notifications (which trigger Solaar rules but are otherwise ignored)."
+msgstr "A hüvelykujj-görgő THUMB_WHEEL HID++ értesítéseket küld (ezek Solaar-szabályokat indítanak, egyébként figyelmen kívül maradnak)."
+
+#: lib/logitech_receiver/settings_templates.py:528
+msgid "Thumb Wheel Direction"
+msgstr "Hüvelykujj-görgő iránya"
+
+#: lib/logitech_receiver/settings_templates.py:529
+msgid "Invert thumb wheel scroll direction."
+msgstr "A hüvelykujj-görgő görgetési irányának megfordítása."
+
+#: lib/logitech_receiver/settings_templates.py:549
+msgid "Onboard Profiles"
+msgstr "Beépített profilok"
+
+#: lib/logitech_receiver/settings_templates.py:550
+msgid "Enable an onboard profile, which controls report rate, sensitivity, and button actions"
+msgstr "Beépített profil bekapcsolása, amely a jelentési gyakoriságot, az érzékenységet és a gombok műveleteit szabályozza"
+
+#: lib/logitech_receiver/settings_templates.py:594
+#: lib/logitech_receiver/settings_templates.py:627
+msgid "Report Rate"
+msgstr "Jelentési gyakoriság"
+
+#: lib/logitech_receiver/settings_templates.py:596
+#: lib/logitech_receiver/settings_templates.py:629
+msgid "Frequency of device movement reports"
+msgstr "Az eszköz mozgásjelentéseinek gyakorisága"
+
+#: lib/logitech_receiver/settings_templates.py:596
+#: lib/logitech_receiver/settings_templates.py:629
+#: lib/logitech_receiver/settings_templates.py:1064
+#: lib/logitech_receiver/settings_templates.py:1092
+#: lib/logitech_receiver/settings_templates.py:1471
+#: lib/logitech_receiver/settings_templates.py:1502
+msgid "May need Onboard Profiles set to Disable to be effective."
+msgstr "Ahhoz, hogy érvényes legyen, a Beépített profilokat valószínűleg Kikapcsolva állásba kell tenni."
+
+#: lib/logitech_receiver/settings_templates.py:657
+msgid "Divert crown events"
+msgstr "Korona eseményeinek átirányítása"
+
+#: lib/logitech_receiver/settings_templates.py:658
+msgid "Make crown send CROWN HID++ notifications (which trigger Solaar rules but are otherwise ignored)."
+msgstr "A korona CROWN HID++ értesítéseket küld (ezek Solaar-szabályokat indítanak, egyébként figyelmen kívül maradnak)."
+
+#: lib/logitech_receiver/settings_templates.py:666
+msgid "Crown smooth scroll"
+msgstr "Korona egyenletes görgetése"
+
+#: lib/logitech_receiver/settings_templates.py:667
+msgid "Set crown smooth scroll"
+msgstr "A korona egyenletes görgetésének beállítása"
+
+#: lib/logitech_receiver/settings_templates.py:675
+msgid "Divert G and M Keys"
+msgstr "G és M billentyűk átirányítása"
+
+#: lib/logitech_receiver/settings_templates.py:676
+msgid "Make G and M keys send HID++ notifications (which trigger Solaar rules but are otherwise ignored)."
+msgstr "A G és M billentyűk HID++ értesítéseket küldenek (ezek Solaar-szabályokat indítanak, egyébként figyelmen kívül maradnak)."
+
+#: lib/logitech_receiver/settings_templates.py:690
+msgid "Scroll Wheel Ratcheted"
+msgstr "Racsnis görgő"
+
+#: lib/logitech_receiver/settings_templates.py:691
+msgid "Switch the mouse wheel between speed-controlled ratcheting and always freespin."
+msgstr "Az egérgörgő váltása a sebességfüggő racsnis és az állandóan szabadon pörgő mód között."
+
+#: lib/logitech_receiver/settings_templates.py:693
+msgid "Freespinning"
+msgstr "Szabadon pörgő"
+
+#: lib/logitech_receiver/settings_templates.py:693
+msgid "Ratcheted"
+msgstr "Racsnis"
+
+#: lib/logitech_receiver/settings_templates.py:700
+msgid "Scroll Wheel Ratchet Speed"
+msgstr "Görgő racsni-sebessége"
+
+#: lib/logitech_receiver/settings_templates.py:702
+msgid ""
+"Use the mouse wheel speed to switch between ratcheted and freespinning.\n"
+"The mouse wheel is always ratcheted at 50."
+msgstr ""
+"Az egérgörgő sebessége alapján vált a racsnis és a szabadon pörgő mód között.\n"
+"50-es értéknél az egérgörgő mindig racsnis."
+
+#: lib/logitech_receiver/settings_templates.py:752
+msgid "Scroll Wheel Ratchet Torque"
+msgstr "Görgő racsni-ereje"
+
+#: lib/logitech_receiver/settings_templates.py:753
+msgid "Change the torque needed to overcome the ratchet."
+msgstr "A racsni leküzdéséhez szükséges erő módosítása."
+
+#: lib/logitech_receiver/settings_templates.py:788
+msgid "Key/Button Actions"
+msgstr "Billentyű-/gombműveletek"
+
+#: lib/logitech_receiver/settings_templates.py:790
+msgid "Change the action for the key or button."
+msgstr "A billentyű vagy gomb műveletének módosítása."
+
+#: lib/logitech_receiver/settings_templates.py:792
+msgid "Overridden by diversion."
+msgstr "Az átirányítás felülírja."
+
+#: lib/logitech_receiver/settings_templates.py:794
+msgid "Changing important actions (such as for the left mouse button) can result in an unusable system."
+msgstr "Fontos műveletek módosítása (például a bal egérgombé) használhatatlanná teheti a rendszert."
+
+#: lib/logitech_receiver/settings_templates.py:969
+msgid "Key/Button Diversion"
+msgstr "Billentyű-/gombátirányítás"
+
+#: lib/logitech_receiver/settings_templates.py:970
+msgid "Make the key or button send HID++ notifications (Diverted) or initiate Mouse Gestures or Sliding DPI"
+msgstr "A billentyű vagy gomb HID++ értesítéseket küld (Átirányítva), vagy egérgesztust, illetve csúszó DPI-t indít"
+
+#: lib/logitech_receiver/settings_templates.py:973
+#: lib/logitech_receiver/settings_templates.py:974
+#: lib/logitech_receiver/settings_templates.py:975
+msgid "Diverted"
+msgstr "Átirányítva"
+
+#: lib/logitech_receiver/settings_templates.py:973
+#: lib/logitech_receiver/settings_templates.py:974
+msgid "Mouse Gestures"
+msgstr "Egérgesztusok"
+
+#: lib/logitech_receiver/settings_templates.py:973
+#: lib/logitech_receiver/settings_templates.py:974
+#: lib/logitech_receiver/settings_templates.py:975
+msgid "Regular"
+msgstr "Normál"
+
+#: lib/logitech_receiver/settings_templates.py:973
+msgid "Sliding DPI"
+msgstr "Csúszó DPI"
+
+#: lib/logitech_receiver/settings_templates.py:1063
+#: lib/logitech_receiver/settings_templates.py:1091
+msgid "Sensitivity (DPI)"
+msgstr "Érzékenység (DPI)"
+
+#: lib/logitech_receiver/settings_templates.py:1173
+msgid "Sensitivity Switching"
+msgstr "Érzékenységváltás"
+
+#: lib/logitech_receiver/settings_templates.py:1175
+msgid ""
+"Switch the current sensitivity and the remembered sensitivity when the key or button is pressed.\n"
+"If there is no remembered sensitivity, just remember the current sensitivity"
+msgstr ""
+"A billentyű vagy gomb lenyomásakor felcseréli a jelenlegi és a megjegyzett érzékenységet.\n"
+"Ha nincs megjegyzett érzékenység, csak megjegyzi a jelenlegit"
+
+#: lib/logitech_receiver/settings_templates.py:1179
+msgid "Off"
+msgstr "Ki"
+
+#: lib/logitech_receiver/settings_templates.py:1210
+msgid "Disable keys"
+msgstr "Billentyűk letiltása"
+
+#: lib/logitech_receiver/settings_templates.py:1211
+msgid "Disable specific keyboard keys."
+msgstr "Egyes billentyűzetbillentyűk letiltása."
+
+#: lib/logitech_receiver/settings_templates.py:1214
+#, python-format
+msgid "Disables the %s key."
+msgstr "Letiltja a(z) %s billentyűt."
+
+#: lib/logitech_receiver/settings_templates.py:1227
+#: lib/logitech_receiver/settings_templates.py:1284
+msgid "Set OS"
+msgstr "Operációs rendszer beállítása"
+
+#: lib/logitech_receiver/settings_templates.py:1228
+#: lib/logitech_receiver/settings_templates.py:1285
+msgid "Change keys to match OS."
+msgstr "A billentyűk igazítása az operációs rendszerhez."
+
+#: lib/logitech_receiver/settings_templates.py:1297
+msgid "Change Host"
+msgstr "Gazdagép váltása"
+
+#: lib/logitech_receiver/settings_templates.py:1298
+msgid "Switch connection to a different host"
+msgstr "A kapcsolat átváltása egy másik gazdagépre"
+
+#: lib/logitech_receiver/settings_templates.py:1322
+msgid "Performs a left click."
+msgstr "Bal kattintást végez."
+
+#: lib/logitech_receiver/settings_templates.py:1322
+msgid "Single tap"
+msgstr "Egyszeri koppintás"
+
+#: lib/logitech_receiver/settings_templates.py:1323
+msgid "Performs a right click."
+msgstr "Jobb kattintást végez."
+
+#: lib/logitech_receiver/settings_templates.py:1323
+msgid "Single tap with two fingers"
+msgstr "Egyszeri koppintás két ujjal"
+
+#: lib/logitech_receiver/settings_templates.py:1324
+msgid "Single tap with three fingers"
+msgstr "Egyszeri koppintás három ujjal"
+
+#: lib/logitech_receiver/settings_templates.py:1328
+msgid "Double tap"
+msgstr "Dupla koppintás"
+
+#: lib/logitech_receiver/settings_templates.py:1328
+msgid "Performs a double click."
+msgstr "Dupla kattintást végez."
+
+#: lib/logitech_receiver/settings_templates.py:1329
+msgid "Double tap with two fingers"
+msgstr "Dupla koppintás két ujjal"
+
+#: lib/logitech_receiver/settings_templates.py:1330
+msgid "Double tap with three fingers"
+msgstr "Dupla koppintás három ujjal"
+
+#: lib/logitech_receiver/settings_templates.py:1333
+msgid "Drags items by dragging the finger after double tapping."
+msgstr "Dupla koppintás után az ujj húzásával elemeket húz."
+
+#: lib/logitech_receiver/settings_templates.py:1333
+msgid "Tap and drag"
+msgstr "Koppintás és húzás"
+
+#: lib/logitech_receiver/settings_templates.py:1335
+msgid "Tap and drag with two fingers"
+msgstr "Koppintás és húzás két ujjal"
+
+#: lib/logitech_receiver/settings_templates.py:1336
+msgid "Drags items by dragging the fingers after double tapping."
+msgstr "Dupla koppintás után az ujjak húzásával elemeket húz."
+
+#: lib/logitech_receiver/settings_templates.py:1338
+msgid "Tap and drag with three fingers"
+msgstr "Koppintás és húzás három ujjal"
+
+#: lib/logitech_receiver/settings_templates.py:1341
+msgid "Suppress tap and edge gestures"
+msgstr "Koppintási és széli gesztusok tiltása"
+
+#: lib/logitech_receiver/settings_templates.py:1342
+msgid "Disables tap and edge gestures (equivalent to pressing Fn+LeftClick)."
+msgstr "Letiltja a koppintási és a széli gesztusokat (ugyanaz, mint az Fn+bal kattintás)."
+
+#: lib/logitech_receiver/settings_templates.py:1344
+msgid "Scroll with one finger"
+msgstr "Görgetés egy ujjal"
+
+#: lib/logitech_receiver/settings_templates.py:1344
+#: lib/logitech_receiver/settings_templates.py:1345
+#: lib/logitech_receiver/settings_templates.py:1348
+msgid "Scrolls."
+msgstr "Görget."
+
+#: lib/logitech_receiver/settings_templates.py:1345
+#: lib/logitech_receiver/settings_templates.py:1348
+msgid "Scroll with two fingers"
+msgstr "Görgetés két ujjal"
+
+#: lib/logitech_receiver/settings_templates.py:1346
+msgid "Scroll horizontally with two fingers"
+msgstr "Vízszintes görgetés két ujjal"
+
+#: lib/logitech_receiver/settings_templates.py:1346
+msgid "Scrolls horizontally."
+msgstr "Vízszintesen görget."
+
+#: lib/logitech_receiver/settings_templates.py:1347
+msgid "Scroll vertically with two fingers"
+msgstr "Függőleges görgetés két ujjal"
+
+#: lib/logitech_receiver/settings_templates.py:1347
+msgid "Scrolls vertically."
+msgstr "Függőlegesen görget."
+
+#: lib/logitech_receiver/settings_templates.py:1349
+msgid "Inverts the scrolling direction."
+msgstr "Megfordítja a görgetés irányát."
+
+#: lib/logitech_receiver/settings_templates.py:1349
+msgid "Natural scrolling"
+msgstr "Természetes görgetés"
+
+#: lib/logitech_receiver/settings_templates.py:1350
+msgid "Enables the thumbwheel."
+msgstr "Bekapcsolja a hüvelykujj-görgőt."
+
+#: lib/logitech_receiver/settings_templates.py:1350
+msgid "Thumbwheel"
+msgstr "Hüvelykujj-görgő"
+
+#: lib/logitech_receiver/settings_templates.py:1361
+#: lib/logitech_receiver/settings_templates.py:1365
+msgid "Swipe from the top edge"
+msgstr "Húzás a felső széltől"
+
+#: lib/logitech_receiver/settings_templates.py:1362
+msgid "Swipe from the left edge"
+msgstr "Húzás a bal széltől"
+
+#: lib/logitech_receiver/settings_templates.py:1363
+msgid "Swipe from the right edge"
+msgstr "Húzás a jobb széltől"
+
+#: lib/logitech_receiver/settings_templates.py:1364
+msgid "Swipe from the bottom edge"
+msgstr "Húzás az alsó széltől"
+
+#: lib/logitech_receiver/settings_templates.py:1366
+msgid "Swipe two fingers from the left edge"
+msgstr "Húzás két ujjal a bal széltől"
+
+#: lib/logitech_receiver/settings_templates.py:1367
+msgid "Swipe two fingers from the right edge"
+msgstr "Húzás két ujjal a jobb széltől"
+
+#: lib/logitech_receiver/settings_templates.py:1368
+msgid "Swipe two fingers from the bottom edge"
+msgstr "Húzás két ujjal az alsó széltől"
+
+#: lib/logitech_receiver/settings_templates.py:1369
+msgid "Swipe two fingers from the top edge"
+msgstr "Húzás két ujjal a felső széltől"
+
+#: lib/logitech_receiver/settings_templates.py:1370
+#: lib/logitech_receiver/settings_templates.py:1374
+msgid "Pinch to zoom out; spread to zoom in."
+msgstr "Csippentés: kicsinyítés; széthúzás: nagyítás."
+
+#: lib/logitech_receiver/settings_templates.py:1370
+msgid "Zoom with two fingers."
+msgstr "Nagyítás két ujjal."
+
+#: lib/logitech_receiver/settings_templates.py:1371
+msgid "Pinch to zoom out."
+msgstr "Csippentés: kicsinyítés."
+
+#: lib/logitech_receiver/settings_templates.py:1372
+msgid "Spread to zoom in."
+msgstr "Széthúzás: nagyítás."
+
+#: lib/logitech_receiver/settings_templates.py:1373
+msgid "Zoom with three fingers."
+msgstr "Nagyítás három ujjal."
+
+#: lib/logitech_receiver/settings_templates.py:1374
+msgid "Zoom with two fingers"
+msgstr "Nagyítás két ujjal"
+
+#: lib/logitech_receiver/settings_templates.py:1392
+msgid "Pixel zone"
+msgstr "Képpontzóna"
+
+#: lib/logitech_receiver/settings_templates.py:1393
+msgid "Ratio zone"
+msgstr "Aránymódú zóna"
+
+#: lib/logitech_receiver/settings_templates.py:1394
+msgid "Scale factor"
+msgstr "Méretezési tényező"
+
+#: lib/logitech_receiver/settings_templates.py:1394
+msgid "Sets the cursor speed."
+msgstr "A kurzor sebességének beállítása."
+
+#: lib/logitech_receiver/settings_templates.py:1398
+msgid "Left-most coordinate."
+msgstr "A bal szélső koordináta."
+
+#: lib/logitech_receiver/settings_templates.py:1399
+msgid "Bottom"
+msgstr "Alul"
+
+#: lib/logitech_receiver/settings_templates.py:1399
+msgid "Bottom coordinate."
+msgstr "Az alsó koordináta."
+
+#: lib/logitech_receiver/settings_templates.py:1400
+msgid "Width"
+msgstr "Szélesség"
+
+#: lib/logitech_receiver/settings_templates.py:1400
+msgid "Width."
+msgstr "Szélesség."
+
+#: lib/logitech_receiver/settings_templates.py:1401
+msgid "Height"
+msgstr "Magasság"
+
+#: lib/logitech_receiver/settings_templates.py:1401
+msgid "Height."
+msgstr "Magasság."
+
+#: lib/logitech_receiver/settings_templates.py:1402
+msgid "Cursor speed."
+msgstr "A kurzor sebessége."
+
+#: lib/logitech_receiver/settings_templates.py:1402
+msgid "Scale"
+msgstr "Méretezés"
+
+#: lib/logitech_receiver/settings_templates.py:1408
+msgid "Gestures"
+msgstr "Gesztusok"
+
+#: lib/logitech_receiver/settings_templates.py:1409
+msgid "Tweak the mouse/touchpad behaviour."
+msgstr "Az egér/érintőpad viselkedésének finomhangolása."
+
+#: lib/logitech_receiver/settings_templates.py:1425
+msgid "Gestures Diversion"
+msgstr "Gesztusok átirányítása"
+
+#: lib/logitech_receiver/settings_templates.py:1426
+msgid "Divert mouse/touchpad gestures."
+msgstr "Az egér/érintőpad gesztusainak átirányítása."
+
+#: lib/logitech_receiver/settings_templates.py:1442
+msgid "Gesture params"
+msgstr "Gesztusparaméterek"
+
+#: lib/logitech_receiver/settings_templates.py:1443
+msgid "Change numerical parameters of a mouse/touchpad."
+msgstr "Az egér/érintőpad számértékű paramétereinek módosítása."
+
+#: lib/logitech_receiver/settings_templates.py:1467
+msgid "M-Key LEDs"
+msgstr "M-billentyűk LED-jei"
+
+#: lib/logitech_receiver/settings_templates.py:1469
+msgid "Control the M-Key LEDs."
+msgstr "Az M-billentyűk LED-jeinek vezérlése."
+
+#: lib/logitech_receiver/settings_templates.py:1473
+#: lib/logitech_receiver/settings_templates.py:1504
+msgid "May need G Keys diverted to be effective."
+msgstr "Ahhoz, hogy érvényes legyen, a G billentyűket valószínűleg át kell irányítani."
+
+#: lib/logitech_receiver/settings_templates.py:1479
+#, python-format
+msgid "Lights up the %s key."
+msgstr "Kigyújtja a(z) %s billentyűt."
+
+#: lib/logitech_receiver/settings_templates.py:1498
+msgid "MR-Key LED"
+msgstr "MR-billentyű LED-je"
+
+#: lib/logitech_receiver/settings_templates.py:1500
+msgid "Control the MR-Key LED."
+msgstr "Az MR-billentyű LED-jének vezérlése."
+
+#: lib/logitech_receiver/settings_templates.py:1521
+msgid "Persistent Key/Button Mapping"
+msgstr "Tartós billentyű-/gombkiosztás"
+
+#: lib/logitech_receiver/settings_templates.py:1523
+msgid "Permanently change the mapping for the key or button."
+msgstr "A billentyű vagy gomb kiosztásának végleges módosítása."
+
+#: lib/logitech_receiver/settings_templates.py:1525
+msgid "Changing important keys or buttons (such as for the left mouse button) can result in an unusable system."
+msgstr "Fontos billentyűk vagy gombok módosítása (például a bal egérgombé) használhatatlanná teheti a rendszert."
+
+#: lib/logitech_receiver/settings_templates.py:1582
+msgid "Sidetone"
+msgstr "Saját hang visszahallása"
+
+#: lib/logitech_receiver/settings_templates.py:1583
+msgid "Set sidetone level."
+msgstr "A saját hang visszahallásának szintje."
+
+#: lib/logitech_receiver/settings_templates.py:1592
+msgid "Equalizer"
+msgstr "Hangszínszabályzó"
+
+#: lib/logitech_receiver/settings_templates.py:1593
+#: lib/logitech_receiver/settings_templates.py:1902
+msgid "Set equalizer levels."
+msgstr "A hangszínszabályzó szintjeinek beállítása."
+
+#: lib/logitech_receiver/settings_templates.py:1615
+#: lib/logitech_receiver/settings_templates.py:1930
+#: lib/logitech_receiver/settings_templates.py:2056
+#: lib/logitech_receiver/settings_templates.py:2058
+msgid "Hz"
+msgstr "Hz"
+
+#: lib/logitech_receiver/settings_templates.py:1621
+msgid "Power Management"
+msgstr "Energiagazdálkodás"
+
+#: lib/logitech_receiver/settings_templates.py:1622
+msgid "Power off in minutes (0 for never)."
+msgstr "Kikapcsolás ennyi perc után (0 = soha)."
+
+#: lib/logitech_receiver/settings_templates.py:1634
+msgid "Eco Mode"
+msgstr "Takarékos mód"
+
+#: lib/logitech_receiver/settings_templates.py:1635
+msgid "Battery saver mode."
+msgstr "Akkumulátorkímélő mód."
+
+#: lib/logitech_receiver/settings_templates.py:1653
+msgid "Do Not Disturb"
+msgstr "Ne zavarjanak"
+
+#: lib/logitech_receiver/settings_templates.py:1654
+msgid "Suppress notification sounds."
+msgstr "Az értesítési hangok elnémítása."
+
+#: lib/logitech_receiver/settings_templates.py:1661
+msgid "Mic Mute"
+msgstr "Mikrofon némítása"
+
+#: lib/logitech_receiver/settings_templates.py:1662
+msgid "Mute the microphone."
+msgstr "A mikrofon elnémítása."
+
+#: lib/logitech_receiver/settings_templates.py:1681
+msgid "Mic SNR"
+msgstr "Mikrofon jel-zaj viszonya"
+
+#: lib/logitech_receiver/settings_templates.py:1682
+msgid "Microphone signal-to-noise ratio enhancement."
+msgstr "A mikrofon jel-zaj viszonyának javítása."
+
+#: lib/logitech_receiver/settings_templates.py:1689
+msgid "AI Noise Reduction"
+msgstr "MI-alapú zajcsökkentés"
+
+#: lib/logitech_receiver/settings_templates.py:1690
+msgid "Enable AI noise reduction."
+msgstr "MI-alapú zajcsökkentés bekapcsolása."
+
+#: lib/logitech_receiver/settings_templates.py:1697
+msgid "AI Noise Reduction Level"
+msgstr "MI-alapú zajcsökkentés szintje"
+
+#: lib/logitech_receiver/settings_templates.py:1698
+msgid "AI noise reduction intensity."
+msgstr "Az MI-alapú zajcsökkentés erőssége."
+
+#: lib/logitech_receiver/settings_templates.py:1707
+msgid "Headset Sidetone"
+msgstr "Headset saját hang visszahallása"
+
+#: lib/logitech_receiver/settings_templates.py:1708
+msgid "Sidetone level (0 = off, 100 = max)."
+msgstr "A saját hang visszahallásának szintje (0 = ki, 100 = max.)."
+
+#: lib/logitech_receiver/settings_templates.py:1771
+msgid "Mic Gain"
+msgstr "Mikrofon erősítése"
+
+#: lib/logitech_receiver/settings_templates.py:1772
+msgid "Microphone gain level."
+msgstr "A mikrofon erősítési szintje."
+
+#: lib/logitech_receiver/settings_templates.py:1824
+msgid "Audio Mix Balance"
+msgstr "Hangkeverési egyensúly"
+
+#: lib/logitech_receiver/settings_templates.py:1825
+msgid "Balance between game and chat audio."
+msgstr "Egyensúly a játék és a csevegés hangja között."
+
+#: lib/logitech_receiver/settings_templates.py:1876
+msgid "Auto Sleep Timeout"
+msgstr "Automatikus alvás ideje"
+
+#: lib/logitech_receiver/settings_templates.py:1877
+msgid "Idle time in minutes before the headset enters sleep mode (0 = disabled)."
+msgstr "Tétlen idő percben, mielőtt a headset alvó módba lép (0 = kikapcsolva)."
+
+#: lib/logitech_receiver/settings_templates.py:1901
+msgid "Headset Equalizer"
+msgstr "Headset hangszínszabályzója"
+
+#: lib/logitech_receiver/settings_templates.py:1996
+msgid "Headset Advanced EQ"
+msgstr "Headset speciális hangszínszabályzója"
+
+#: lib/logitech_receiver/settings_templates.py:1997
+msgid "Per-band gain for the headset's active parametric EQ."
+msgstr "Sávonkénti erősítés a headset aktív parametrikus hangszínszabályzójához."
+
+#: lib/logitech_receiver/settings_templates.py:2268
+msgid "EQ Preset"
+msgstr "Hangszínszabályzó-előbeállítás"
+
+#: lib/logitech_receiver/settings_templates.py:2269
+msgid "Switch the active EQ preset. Factory presets are read-only."
+msgstr "Az aktív hangszínszabályzó-előbeállítás váltása. A gyári előbeállítások csak olvashatók."
+
+#: lib/logitech_receiver/settings_templates.py:2294
+msgid "Slot"
+msgstr "Hely"
+
+#: lib/logitech_receiver/settings_templates.py:2296
+msgid "(factory)"
+msgstr "(gyári)"
+
+#: lib/logitech_receiver/settings_templates.py:2429
+#: lib/logitech_receiver/settings_templates.py:3206
+#: lib/logitech_receiver/settings_templates.py:3298
+msgid "LED Control"
+msgstr "LED-vezérlés"
+
+#: lib/logitech_receiver/settings_templates.py:2430
+msgid "Allow Solaar to control the headset LED zones."
+msgstr "A Solaar vezérelheti a headset LED-zónáit."
+
+#: lib/logitech_receiver/settings_templates.py:2478
+msgid "Per-zone Lighting"
+msgstr "Zónánkénti világítás"
+
+#: lib/logitech_receiver/settings_templates.py:2480
+msgid ""
+"Override individual zone colors. 'No change' inherits the LEDs Primary color.\n"
+"LED Control needs to be set to Solaar to be effective."
+msgstr ""
+"Az egyes zónák színeinek felülírása. A „Nincs változás” a LED-ek elsődleges színét örökli.\n"
+"Ahhoz, hogy érvényes legyen, a LED-vezérlést Solaar állásba kell tenni."
+
+#: lib/logitech_receiver/settings_templates.py:2498
+msgid "Zone"
+msgstr "Zóna"
+
+#: lib/logitech_receiver/settings_templates.py:2620
+#: lib/logitech_receiver/settings_templates.py:2908
+#: lib/logitech_receiver/settings_templates.py:3648
+msgid "Secondary"
+msgstr "Másodlagos"
+
+#: lib/logitech_receiver/settings_templates.py:2621
+#: lib/logitech_receiver/settings_templates.py:3234
+msgid "Speed"
+msgstr "Sebesség"
+
+#: lib/logitech_receiver/settings_templates.py:2688
+msgid "Startup Effect"
+msgstr "Indítási effekt"
+
+#: lib/logitech_receiver/settings_templates.py:2690
+msgid "Firmware lighting effect played when the headset powers on or wakes."
+msgstr "A firmware által lejátszott fényeffekt, amikor a headset bekapcsol vagy felébred."
+
+#: lib/logitech_receiver/settings_templates.py:2692
+#: lib/logitech_receiver/settings_templates.py:2703
+msgid "Device default: Primary #00B8FC, Secondary #FF00AB, Speed 100."
+msgstr "Eszköz alapértéke: elsődleges #00B8FC, másodlagos #FF00AB, sebesség 100."
+
+#: lib/logitech_receiver/settings_templates.py:2699
+msgid "Shutdown Effect"
+msgstr "Kikapcsolási effekt"
+
+#: lib/logitech_receiver/settings_templates.py:2701
+msgid "Firmware lighting effect played when the headset powers off or sleeps."
+msgstr "A firmware által lejátszott fényeffekt, amikor a headset kikapcsol vagy elalszik."
+
+#: lib/logitech_receiver/settings_templates.py:2710
+msgid "Passive Effect"
+msgstr "Passzív effekt"
+
+#: lib/logitech_receiver/settings_templates.py:2712
+msgid "Firmware lighting effect played while the headset is idle."
+msgstr "A firmware által lejátszott fényeffekt, amíg a headset tétlen."
+
+#: lib/logitech_receiver/settings_templates.py:2714
+msgid "Device default: Primary #00B8FC, Secondary #FF00AB, Speed 75."
+msgstr "Eszköz alapértéke: elsődleges #00B8FC, másodlagos #FF00AB, sebesség 75."
+
+#: lib/logitech_receiver/settings_templates.py:2833
+msgid "Onboard Effect"
+msgstr "Beépített effekt"
+
+#: lib/logitech_receiver/settings_templates.py:2834
+msgid "Firmware RGB effect the headset plays on its own."
+msgstr "A headset saját maga által lejátszott RGB-effekt."
+
+#: lib/logitech_receiver/settings_templates.py:2909
+#: lib/logitech_receiver/settings_templates.py:3243
+msgid "Intensity"
+msgstr "Erősség"
+
+#: lib/logitech_receiver/settings_templates.py:2910
+#: lib/logitech_receiver/settings_templates.py:3245
+msgid "Saturation"
+msgstr "Telítettség"
+
+#: lib/logitech_receiver/settings_templates.py:2914
+#: lib/logitech_receiver/settings_templates.py:3238
+msgid "Period"
+msgstr "Periódus"
+
+#: lib/logitech_receiver/settings_templates.py:2919
+#: lib/logitech_receiver/settings_templates.py:3250
+msgid "Direction"
+msgstr "Irány"
+
+#: lib/logitech_receiver/settings_templates.py:3134
+msgid "Brightness Control"
+msgstr "Fényerő-szabályozás"
+
+#: lib/logitech_receiver/settings_templates.py:3135
+msgid "Control overall brightness"
+msgstr "A teljes fényerő szabályozása"
+
+#: lib/logitech_receiver/settings_templates.py:3207
+#: lib/logitech_receiver/settings_templates.py:3299
+msgid "Allow Solaar to control LED zones."
+msgstr "A Solaar vezérelheti a LED-zónákat."
+
+#: lib/logitech_receiver/settings_templates.py:3230
+#: lib/logitech_receiver/settings_templates.py:3744
+msgid "LED Zone Effects"
+msgstr "LED-zónák effektjei"
+
+#: lib/logitech_receiver/settings_templates.py:3231
+#: lib/logitech_receiver/settings_templates.py:3399
+#: lib/logitech_receiver/settings_templates.py:3439
+#: lib/logitech_receiver/settings_templates.py:3546
+#: lib/logitech_receiver/settings_templates.py:3745
+msgid "LED Control needs to be enabled."
+msgstr "A LED-vezérlést be kell kapcsolni."
+
+#: lib/logitech_receiver/settings_templates.py:3231
+#: lib/logitech_receiver/settings_templates.py:3745
+msgid "Set effect for LED Zone"
+msgstr "Effekt beállítása a LED-zónához"
+
+#: lib/logitech_receiver/settings_templates.py:3233
+msgid "Color"
+msgstr "Szín"
+
+#: lib/logitech_receiver/settings_templates.py:3244
+msgid "Ramp"
+msgstr "Átmenet"
+
+#: lib/logitech_receiver/settings_templates.py:3246
+msgid "Waveform"
+msgstr "Hullámforma"
+
+#: lib/logitech_receiver/settings_templates.py:3279
+msgid "LEDs"
+msgstr "LED-ek"
+
+#: lib/logitech_receiver/settings_templates.py:3398
+msgid "Idle Timeout"
+msgstr "Tétlenségi idő"
+
+#: lib/logitech_receiver/settings_templates.py:3399
+msgid "Time without input before LED idle effect starts."
+msgstr "Bevitel nélküli idő, mielőtt elindul a LED-ek tétlen effektje."
+
+#: lib/logitech_receiver/settings_templates.py:3435
+msgid "Idle Effect"
+msgstr "Tétlen effekt"
+
+#: lib/logitech_receiver/settings_templates.py:3437
+msgid "What happens to LEDs when idle — dim to a percentage, change the base color, or play an animation."
+msgstr "Mi történjen a LED-ekkel tétlenségkor: halványodjanak egy adott százalékra, váltsanak alapszínt, vagy játsszanak le egy animációt."
+
+#: lib/logitech_receiver/settings_templates.py:3520
+msgid "No change"
+msgstr "Nincs változás"
+
+#: lib/logitech_receiver/settings_templates.py:3545
+msgid "Sleep Timeout"
+msgstr "Alvási idő"
+
+#: lib/logitech_receiver/settings_templates.py:3546
+msgid "Time without input before LEDs fade off completely."
+msgstr "Bevitel nélküli idő, mielőtt a LED-ek teljesen elhalványulnak."
+
+#: lib/logitech_receiver/settings_templates.py:3719
+msgid "Startup Animation"
+msgstr "Indítási animáció"
+
+#: lib/logitech_receiver/settings_templates.py:3722
+msgid ""
+"Firmware-played animation when the keyboard wakes from deep sleep or powers on.\n"
+"Setting persists on the device (non-volatile)."
+msgstr ""
+"A firmware által lejátszott animáció, amikor a billentyűzet felébred a mély alvásból vagy bekapcsol.\n"
+"A beállítás az eszközön marad (nem felejtő memóriában)."
+
+#: lib/logitech_receiver/settings_templates.py:3726
+#: lib/logitech_receiver/settings_templates.py:3737
+msgid "Device default: Primary #FF0081, Secondary #80AAFF."
+msgstr "Eszköz alapértéke: elsődleges #FF0081, másodlagos #80AAFF."
+
+#: lib/logitech_receiver/settings_templates.py:3733
+msgid "Shutdown Animation"
+msgstr "Kikapcsolási animáció"
+
+#: lib/logitech_receiver/settings_templates.py:3735
+msgid ""
+"Firmware-played animation when the keyboard powers off.\n"
+"Setting persists on the device (non-volatile)."
+msgstr ""
+"A firmware által lejátszott animáció, amikor a billentyűzet kikapcsol.\n"
+"A beállítás az eszközön marad (nem felejtő memóriában)."
+
+#: lib/logitech_receiver/settings_templates.py:3847
+#: lib/solaar/ui/perkey/dialog.py:87
+msgid "Per-key Lighting"
+msgstr "Billentyűnkénti világítás"
+
+#: lib/logitech_receiver/settings_templates.py:3849
+msgid "Control per-key lighting."
+msgstr "A billentyűnkénti világítás vezérlése."
+
+#: lib/logitech_receiver/settings_templates.py:3851
+msgid "LED Control needs to be enabled and the zone effect set to Static for per-key paint to be visible."
+msgstr "Ahhoz, hogy a billentyűnkénti festés látszódjon, a LED-vezérlést be kell kapcsolni, a zónaeffektet pedig Állandó állásba kell tenni."
+
+#: lib/logitech_receiver/settings_templates.py:4182
+msgid "Force Sensing Buttons"
+msgstr "Nyomásérzékeny gombok"
+
+#: lib/logitech_receiver/settings_templates.py:4183
+msgid "Change the force required to activate button."
+msgstr "A gomb működtetéséhez szükséges erő módosítása."
+
+#: lib/logitech_receiver/settings_templates.py:4200
+msgid "Force Sensing Button"
+msgstr "Nyomásérzékeny gomb"
+
+#: lib/logitech_receiver/settings_templates.py:4316
+msgid "Analog Button Tuning"
+msgstr "Analóg gombok hangolása"
+
+#: lib/logitech_receiver/settings_templates.py:4317
+msgid "Configure analog button settings including actuation point, rapid trigger, and haptics."
+msgstr "Az analóg gombok beállításai: működtetési pont, gyors kioldás és rezgő visszajelzés."
+
+#: lib/logitech_receiver/settings_templates.py:4347
+#, python-format
+msgid "Actuation point depth (1=shallow, %d=deep)."
+msgstr "A működtetési pont mélysége (1 = sekély, %d = mély)."
+
+#: lib/logitech_receiver/settings_templates.py:4355
+#, python-format
+msgid "Rapid trigger sensitivity (1..%d)."
+msgstr "A gyors kioldás érzékenysége (1..%d)."
+
+#: lib/logitech_receiver/settings_templates.py:4363
+#, python-format
+msgid "Click haptic feedback intensity (0=off, %d=max)."
+msgstr "A kattintás rezgő visszajelzésének erőssége (0 = ki, %d = max.)."
+
+#: lib/logitech_receiver/settings_templates.py:4371
+msgid "Haptic Feedback Level"
+msgstr "Rezgő visszajelzés szintje"
+
+#: lib/logitech_receiver/settings_templates.py:4372
+msgid "Change power of haptic feedback.  (Zero to turn off.)"
+msgstr "A rezgő visszajelzés erősségének módosítása. (Kikapcsoláshoz: nulla.)"
+
+#: lib/logitech_receiver/settings_templates.py:4414
+msgid "Play Haptic Waveform"
+msgstr "Rezgési hullámforma lejátszása"
+
+#: lib/logitech_receiver/settings_templates.py:4415
+msgid "Tell device to play a haptic waveform."
+msgstr "Az eszköz lejátszik egy rezgési hullámformát."
+
+#: lib/solaar/ui/__init__.py:120
+msgid "Another Solaar process is already running so just expose its window"
+msgstr "Már fut egy másik Solaar-folyamat, ezért csak annak ablaka jelenik meg"
+
+#: lib/solaar/ui/about/model.py:36
+msgid ""
+"Manages Logitech receivers,\n"
+"keyboards, mice, and tablets."
+msgstr ""
+"Logitech vevők, billentyűzetek,\n"
+"egerek és táblák kezelése."
+
+#: lib/solaar/ui/about/model.py:64
+msgid "Additional Programming"
+msgstr "További programozás"
+
+#: lib/solaar/ui/about/model.py:65
+msgid "GUI design"
+msgstr "Felülettervezés"
+
+#: lib/solaar/ui/about/model.py:67
+msgid "Testing"
+msgstr "Tesztelés"
+
+#: lib/solaar/ui/about/model.py:75
+msgid "Logitech documentation"
+msgstr "Logitech-dokumentáció"
+
+#: lib/solaar/ui/action.py:88 lib/solaar/ui/action.py:92
+#: lib/solaar/ui/window.py:208
+msgid "Unpair"
+msgstr "Párosítás megszüntetése"
+
+#: lib/solaar/ui/action.py:91 lib/solaar/ui/diversion_rules.py:142
+msgid "Cancel"
+msgstr "Mégse"
+
+#: lib/solaar/ui/common.py:42
+msgid "Permissions error"
+msgstr "Jogosultsági hiba"
+
+#: lib/solaar/ui/common.py:44
+#, python-format
+msgid "Found a Logitech receiver or device (%s), but did not have permission to open it."
+msgstr "Találtam egy Logitech vevőt vagy eszközt (%s), de nincs jogosultságom megnyitni."
+
+#: lib/solaar/ui/common.py:46
+msgid "If you've just installed Solaar, try disconnecting the receiver or device and then reconnecting it."
+msgstr "Ha most telepítetted a Solaart, próbáld meg leválasztani, majd újra csatlakoztatni a vevőt vagy az eszközt."
+
+#: lib/solaar/ui/common.py:49
+msgid "Cannot connect to device error"
+msgstr "Nem sikerült csatlakozni az eszközhöz"
+
+#: lib/solaar/ui/common.py:51
+#, python-format
+msgid "Found a Logitech receiver or device at %s, but encountered an error connecting to it."
+msgstr "Találtam egy Logitech vevőt vagy eszközt itt: %s, de hiba történt a csatlakozáskor."
+
+#: lib/solaar/ui/common.py:53
+msgid "Try disconnecting the device and then reconnecting it or turning it off and then on."
+msgstr "Próbáld meg leválasztani, majd újra csatlakoztatni az eszközt, vagy kapcsold ki, majd be."
+
+#: lib/solaar/ui/common.py:56
+msgid "Unpairing failed"
+msgstr "Nem sikerült megszüntetni a párosítást"
+
+#: lib/solaar/ui/common.py:58
+#, python-brace-format
+msgid "Failed to unpair %{device} from %{receiver}."
+msgstr "Nem sikerült megszüntetni a(z) %{device} párosítását a(z) %{receiver} vevővel."
+
+#: lib/solaar/ui/common.py:63
+msgid "The receiver returned an error, with no further details."
+msgstr "A vevő hibát jelzett, további részletek nélkül."
+
+#: lib/solaar/ui/config_panel.py:254
+msgid "Complete - ENTER to change"
+msgstr "Kész – ENTER a módosításhoz"
+
+#: lib/solaar/ui/config_panel.py:254
+msgid "Incomplete"
+msgstr "Hiányos"
+
+#: lib/solaar/ui/config_panel.py:500 lib/solaar/ui/config_panel.py:552
+#: lib/solaar/ui/config_panel.py:619
+#, python-format
+msgid "%d value"
+msgid_plural "%d values"
+msgstr[0] "%d érték"
+msgstr[1] "%d érték"
+
+#: lib/solaar/ui/config_panel.py:805
+msgid "Changes allowed"
+msgstr "Módosítás engedélyezve"
+
+#: lib/solaar/ui/config_panel.py:806
+msgid "No changes allowed"
+msgstr "Módosítás nem engedélyezett"
+
+#: lib/solaar/ui/config_panel.py:807
+msgid "Ignore this setting"
+msgstr "Ennek a beállításnak a mellőzése"
+
+#: lib/solaar/ui/config_panel.py:1022
+msgid "Working"
+msgstr "Folyamatban"
+
+#: lib/solaar/ui/config_panel.py:1025
+msgid "Read/write operation failed."
+msgstr "Az olvasás/írás nem sikerült."
+
+#: lib/solaar/ui/desktop_notifications.py:112
+msgid "unspecified reason"
+msgstr "ismeretlen ok"
+
+#: lib/solaar/ui/diversion_rules.py:104
+msgid "Built-in rules"
+msgstr "Beépített szabályok"
+
+#: lib/solaar/ui/diversion_rules.py:104
+msgid "User-defined rules"
+msgstr "Saját szabályok"
+
+#: lib/solaar/ui/diversion_rules.py:106 lib/solaar/ui/diversion_rules.py:1127
+msgid "Rule"
+msgstr "Szabály"
+
+#: lib/solaar/ui/diversion_rules.py:107 lib/solaar/ui/diversion_rules.py:383
+#: lib/solaar/ui/diversion_rules.py:510
+msgid "Sub-rule"
+msgstr "Alszabály"
+
+#: lib/solaar/ui/diversion_rules.py:109
+msgid "[empty]"
+msgstr "[üres]"
+
+#: lib/solaar/ui/diversion_rules.py:133
+msgid "Make changes permanent?"
+msgstr "Véglegesíted a módosításokat?"
+
+#: lib/solaar/ui/diversion_rules.py:138
+msgid "Yes"
+msgstr "Igen"
+
+#: lib/solaar/ui/diversion_rules.py:140
+msgid "No"
+msgstr "Nem"
+
+#: lib/solaar/ui/diversion_rules.py:145
+msgid "If you choose No, changes will be lost when Solaar is closed."
+msgstr "Ha a Nem lehetőséget választod, a módosítások a Solaar bezárásakor elvesznek."
+
+#: lib/solaar/ui/diversion_rules.py:274
+msgid "Paste here"
+msgstr "Beillesztés ide"
+
+#: lib/solaar/ui/diversion_rules.py:276
+msgid "Paste above"
+msgstr "Beillesztés fölé"
+
+#: lib/solaar/ui/diversion_rules.py:278
+msgid "Paste below"
+msgstr "Beillesztés alá"
+
+#: lib/solaar/ui/diversion_rules.py:284
+msgid "Paste rule here"
+msgstr "Szabály beillesztése ide"
+
+#: lib/solaar/ui/diversion_rules.py:286
+msgid "Paste rule above"
+msgstr "Szabály beillesztése fölé"
+
+#: lib/solaar/ui/diversion_rules.py:288
+msgid "Paste rule below"
+msgstr "Szabály beillesztése alá"
+
+#: lib/solaar/ui/diversion_rules.py:292
+msgid "Paste rule"
+msgstr "Szabály beillesztése"
+
+#: lib/solaar/ui/diversion_rules.py:307
+msgid "Insert here"
+msgstr "Beszúrás ide"
+
+#: lib/solaar/ui/diversion_rules.py:309
+msgid "Insert above"
+msgstr "Beszúrás fölé"
+
+#: lib/solaar/ui/diversion_rules.py:311
+msgid "Insert below"
+msgstr "Beszúrás alá"
+
+#: lib/solaar/ui/diversion_rules.py:317
+msgid "Insert new rule here"
+msgstr "Új szabály beszúrása ide"
+
+#: lib/solaar/ui/diversion_rules.py:319
+msgid "Insert new rule above"
+msgstr "Új szabály beszúrása fölé"
+
+#: lib/solaar/ui/diversion_rules.py:321
+msgid "Insert new rule below"
+msgstr "Új szabály beszúrása alá"
+
+#: lib/solaar/ui/diversion_rules.py:348
+msgid "Flatten"
+msgstr "Kibontás"
+
+#: lib/solaar/ui/diversion_rules.py:381
+msgid "Insert"
+msgstr "Beszúrás"
+
+#: lib/solaar/ui/diversion_rules.py:384 lib/solaar/ui/diversion_rules.py:512
+#: lib/solaar/ui/diversion_rules.py:1159
+msgid "Or"
+msgstr "Vagy"
+
+#: lib/solaar/ui/diversion_rules.py:385 lib/solaar/ui/diversion_rules.py:511
+#: lib/solaar/ui/diversion_rules.py:1145
+msgid "And"
+msgstr "És"
+
+#: lib/solaar/ui/diversion_rules.py:387
+msgid "Condition"
+msgstr "Feltétel"
+
+#: lib/solaar/ui/diversion_rules.py:389 lib/solaar/ui/rule_conditions.py:154
+msgid "Feature"
+msgstr "Funkció"
+
+#: lib/solaar/ui/diversion_rules.py:390 lib/solaar/ui/rule_conditions.py:188
+msgid "Report"
+msgstr "Jelentés"
+
+#: lib/solaar/ui/diversion_rules.py:391 lib/solaar/ui/rule_conditions.py:69
+msgid "Process"
+msgstr "Folyamat"
+
+#: lib/solaar/ui/diversion_rules.py:392
+msgid "Mouse process"
+msgstr "Egér alatti folyamat"
+
+#: lib/solaar/ui/diversion_rules.py:393 lib/solaar/ui/rule_conditions.py:225
+msgid "Modifiers"
+msgstr "Módosítóbillentyűk"
+
+#: lib/solaar/ui/diversion_rules.py:394 lib/solaar/ui/rule_conditions.py:277
+msgid "Key"
+msgstr "Billentyű"
+
+#: lib/solaar/ui/diversion_rules.py:395 lib/solaar/ui/rule_conditions.py:318
+msgid "KeyIsDown"
+msgstr "Billentyű lenyomva"
+
+#: lib/solaar/ui/diversion_rules.py:396 lib/solaar/ui/diversion_rules.py:1433
+msgid "Active"
+msgstr "Aktív"
+
+#: lib/solaar/ui/diversion_rules.py:397 lib/solaar/ui/diversion_rules.py:1391
+#: lib/solaar/ui/diversion_rules.py:1442 lib/solaar/ui/diversion_rules.py:1488
+msgid "Device"
+msgstr "Eszköz"
+
+#: lib/solaar/ui/diversion_rules.py:398 lib/solaar/ui/diversion_rules.py:1468
+msgid "Host"
+msgstr "Gazdagép"
+
+#: lib/solaar/ui/diversion_rules.py:399 lib/solaar/ui/diversion_rules.py:1507
+msgid "Setting"
+msgstr "Beállítás"
+
+#: lib/solaar/ui/diversion_rules.py:400 lib/solaar/ui/rule_conditions.py:333
+#: lib/solaar/ui/rule_conditions.py:382
+msgid "Test"
+msgstr "Teszt"
+
+#: lib/solaar/ui/diversion_rules.py:401 lib/solaar/ui/rule_conditions.py:507
+msgid "Test bytes"
+msgstr "Bájtteszt"
+
+#: lib/solaar/ui/diversion_rules.py:402 lib/solaar/ui/rule_conditions.py:608
+msgid "Mouse Gesture"
+msgstr "Egérgesztus"
+
+#: lib/solaar/ui/diversion_rules.py:406
+msgid "Action"
+msgstr "Művelet"
+
+#: lib/solaar/ui/diversion_rules.py:408 lib/solaar/ui/rule_actions.py:138
+msgid "Key press"
+msgstr "Billentyűleütés"
+
+#: lib/solaar/ui/diversion_rules.py:409 lib/solaar/ui/rule_actions.py:191
+msgid "Mouse scroll"
+msgstr "Egérgörgetés"
+
+#: lib/solaar/ui/diversion_rules.py:410 lib/solaar/ui/rule_actions.py:256
+msgid "Mouse click"
+msgstr "Egérkattintás"
+
+#: lib/solaar/ui/diversion_rules.py:411
+msgid "Set"
+msgstr "Beállítás megadása"
+
+#: lib/solaar/ui/diversion_rules.py:412 lib/solaar/ui/rule_actions.py:328
+msgid "Execute"
+msgstr "Végrehajtás"
+
+#: lib/solaar/ui/diversion_rules.py:413 lib/solaar/ui/diversion_rules.py:1190
+msgid "Later"
+msgstr "Később"
+
+#: lib/solaar/ui/diversion_rules.py:442
+msgid "Insert new rule"
+msgstr "Új szabály beszúrása"
+
+#: lib/solaar/ui/diversion_rules.py:462 lib/solaar/ui/rule_actions.py:82
+#: lib/solaar/ui/rule_actions.py:287 lib/solaar/ui/rule_conditions.py:556
+msgid "Delete"
+msgstr "Törlés"
+
+#: lib/solaar/ui/diversion_rules.py:484
+msgid "Negate"
+msgstr "Tagadás"
+
+#: lib/solaar/ui/diversion_rules.py:508
+msgid "Wrap with"
+msgstr "Becsomagolás ebbe"
+
+#: lib/solaar/ui/diversion_rules.py:538
+msgid "Cut"
+msgstr "Kivágás"
+
+#: lib/solaar/ui/diversion_rules.py:554
+msgid "Paste"
+msgstr "Beillesztés"
+
+#: lib/solaar/ui/diversion_rules.py:560
+msgid "Copy"
+msgstr "Másolás"
+
+#: lib/solaar/ui/diversion_rules.py:569
+msgid "Solaar Rule Editor"
+msgstr "Solaar szabályszerkesztő"
+
+#: lib/solaar/ui/diversion_rules.py:669
+msgid "Save changes"
+msgstr "Módosítások mentése"
+
+#: lib/solaar/ui/diversion_rules.py:674
+msgid "Discard changes"
+msgstr "Módosítások elvetése"
+
+#: lib/solaar/ui/diversion_rules.py:1105
+msgid "This editor does not support the selected rule component yet."
+msgstr "Ez a szerkesztő még nem támogatja a kiválasztott szabályelemet."
+
+#: lib/solaar/ui/diversion_rules.py:1170
+msgid "Number of seconds to delay.  Delay between 0 and 1 is done with higher precision."
+msgstr "A késleltetés másodpercben. A 0 és 1 közötti késleltetés nagyobb pontossággal történik."
+
+#: lib/solaar/ui/diversion_rules.py:1208
+msgid "Not"
+msgstr "Nem"
+
+#: lib/solaar/ui/diversion_rules.py:1239
+msgid "Toggle"
+msgstr "Váltás"
+
+#: lib/solaar/ui/diversion_rules.py:1240
+msgid "True"
+msgstr "Igaz"
+
+#: lib/solaar/ui/diversion_rules.py:1241
+msgid "False"
+msgstr "Hamis"
+
+#: lib/solaar/ui/diversion_rules.py:1254
+msgid "Unsupported setting"
+msgstr "Nem támogatott beállítás"
+
+#: lib/solaar/ui/diversion_rules.py:1397 lib/solaar/ui/diversion_rules.py:1416
+#: lib/solaar/ui/diversion_rules.py:1494 lib/solaar/ui/diversion_rules.py:1758
+#: lib/solaar/ui/diversion_rules.py:1776
+msgid "Originating device"
+msgstr "Kiváltó eszköz"
+
+#: lib/solaar/ui/diversion_rules.py:1429
+msgid "Device is active and its settings can be changed."
+msgstr "Az eszköz aktív, és a beállításai módosíthatók."
+
+#: lib/solaar/ui/diversion_rules.py:1438
+msgid "Device that originated the current notification."
+msgstr "Az eszköz, amelytől a jelenlegi értesítés származik."
+
+#: lib/solaar/ui/diversion_rules.py:1451
+msgid "Name of host computer."
+msgstr "A gazdaszámítógép neve."
+
+#: lib/solaar/ui/diversion_rules.py:1521
+msgid "Value"
+msgstr "Érték"
+
+#: lib/solaar/ui/diversion_rules.py:1530
+msgid "Item"
+msgstr "Elem"
+
+#: lib/solaar/ui/diversion_rules.py:1818
+msgid "Change setting on device"
+msgstr "Beállítás módosítása az eszközön"
+
+#: lib/solaar/ui/diversion_rules.py:1834
+msgid "Setting on device"
+msgstr "Beállítás az eszközön"
+
+#: lib/solaar/ui/pair_window.py:44 lib/solaar/ui/pair_window.py:167
+#, python-format
+msgid "%(receiver_name)s: pair new device"
+msgstr "%(receiver_name)s: új eszköz párosítása"
+
+#: lib/solaar/ui/pair_window.py:46
+msgid "Bolt receivers are only compatible with Bolt devices."
+msgstr "A Bolt vevők csak Bolt eszközökkel kompatibilisek."
+
+#: lib/solaar/ui/pair_window.py:48
+msgid "Press a pairing button or key until the pairing light flashes quickly."
+msgstr "Nyomd a párosítógombot vagy -billentyűt, amíg a párosítást jelző fény gyorsan villogni nem kezd."
+
+#: lib/solaar/ui/pair_window.py:51
+msgid "Unifying receivers are only compatible with Unifying devices."
+msgstr "A Unifying vevők csak Unifying eszközökkel kompatibilisek."
+
+#: lib/solaar/ui/pair_window.py:53
+msgid "Other receivers are only compatible with a few devices."
+msgstr "Az egyéb vevők csak néhány eszközzel kompatibilisek."
+
+#: lib/solaar/ui/pair_window.py:55
+msgid "For most devices, turn on the device you want to pair."
+msgstr "A legtöbb eszköznél kapcsold be a párosítandó eszközt."
+
+#: lib/solaar/ui/pair_window.py:56
+msgid "If the device is already turned on, turn it off and on again."
+msgstr "Ha az eszköz már be van kapcsolva, kapcsold ki, majd újra be."
+
+#: lib/solaar/ui/pair_window.py:58
+msgid "The device must not be paired with a nearby powered-on receiver."
+msgstr "Az eszköz nem lehet párosítva egy közeli, bekapcsolt vevővel."
+
+#: lib/solaar/ui/pair_window.py:61
+msgid ""
+"For devices with multiple channels, press, hold, and release the button for the channel you wish to pair\n"
+"or use the channel switch button to select a channel and then press, hold, and release the channel switch button."
+msgstr ""
+"Több csatornás eszközöknél nyomd le, tartsd lenyomva, majd engedd fel a párosítandó csatorna gombját,\n"
+"vagy a csatornaváltó gombbal válaszd ki a csatornát, majd nyomd le, tartsd lenyomva és engedd fel a csatornaváltó gombot."
+
+#: lib/solaar/ui/pair_window.py:68
+msgid "The channel indicator light should be blinking rapidly."
+msgstr "A csatornajelző fénynek gyorsan kell villognia."
+
+#: lib/solaar/ui/pair_window.py:72
+#, python-format
+msgid ""
+"\n"
+"\n"
+"This receiver has %d pairing remaining."
+msgid_plural ""
+"\n"
+"\n"
+"This receiver has %d pairings remaining."
+msgstr[0] ""
+"\n"
+"\n"
+"Ez a vevő még %d párosításra képes."
+msgstr[1] ""
+"\n"
+"\n"
+"Ez a vevő még %d párosításra képes."
+
+#: lib/solaar/ui/pair_window.py:78
+msgid ""
+"\n"
+"Cancelling at this point will not use up a pairing."
+msgstr ""
+"\n"
+"Ha most megszakítod, nem használsz el egy párosítást."
+
+#: lib/solaar/ui/pair_window.py:168
+#, python-format
+msgid "Enter passcode on %(name)s."
+msgstr "Írd be a jelkódot itt: %(name)s."
+
+#: lib/solaar/ui/pair_window.py:171
+#, python-format
+msgid "Type %(passcode)s and then press the enter key."
+msgstr "Gépeld be: %(passcode)s, majd nyomd meg az Enter billentyűt."
+
+#: lib/solaar/ui/pair_window.py:176
+msgid "left"
+msgstr "bal"
+
+#: lib/solaar/ui/pair_window.py:176
+msgid "right"
+msgstr "jobb"
+
+#: lib/solaar/ui/pair_window.py:178
+#, python-format
+msgid ""
+"Press %(code)s\n"
+"and then press left and right buttons simultaneously."
+msgstr ""
+"Nyomd meg: %(code)s\n"
+"majd nyomd meg egyszerre a bal és a jobb gombot."
+
+#: lib/solaar/ui/pair_window.py:221
+msgid "The wireless link is not encrypted"
+msgstr "A vezeték nélküli kapcsolat nincs titkosítva"
+
+#: lib/solaar/ui/pair_window.py:226
+msgid "Found a new device:"
+msgstr "Új eszközt találtam:"
+
+#: lib/solaar/ui/pair_window.py:247
+msgid "Pairing failed"
+msgstr "A párosítás nem sikerült"
+
+#: lib/solaar/ui/pair_window.py:249
+msgid "Make sure your device is within range, and has a decent battery charge."
+msgstr "Ellenőrizd, hogy az eszköz hatótávon belül van-e, és elég töltött-e az akkumulátora."
+
+#: lib/solaar/ui/pair_window.py:251
+msgid "A new device was detected, but it is not compatible with this receiver."
+msgstr "Új eszközt észleltem, de nem kompatibilis ezzel a vevővel."
+
+#: lib/solaar/ui/pair_window.py:253
+msgid "More paired devices than receiver can support."
+msgstr "Több a párosított eszköz, mint amennyit a vevő támogat."
+
+#: lib/solaar/ui/pair_window.py:255
+msgid "No further details are available about the error."
+msgstr "A hibáról nincs több részlet."
+
+#: lib/solaar/ui/perkey/control.py:178
+msgid "(not loaded)"
+msgstr "(nincs betöltve)"
+
+#: lib/solaar/ui/perkey/control.py:182
+msgid "Open editor…"
+msgstr "Szerkesztő megnyitása…"
+
+#: lib/solaar/ui/perkey/control.py:183
+msgid "Paint key colors on a keyboard layout"
+msgstr "Billentyűszínek festése a billentyűzetkiosztáson"
+
+#: lib/solaar/ui/perkey/control.py:229
+msgid "(no zones)"
+msgstr "(nincsenek zónák)"
+
+#: lib/solaar/ui/perkey/control.py:233
+#, python-brace-format
+msgid "{painted} / {total} keys painted"
+msgstr "{painted} / {total} billentyű kifestve"
+
+#: lib/solaar/ui/perkey/editor.py:54
+msgid "Brush"
+msgstr "Ecset"
+
+#: lib/solaar/ui/perkey/editor.py:54
+msgid "Click or drag to paint individual keys"
+msgstr "Kattints vagy húzz az egyes billentyűk festéséhez"
+
+#: lib/solaar/ui/perkey/editor.py:55
+msgid "Drag to select a rectangle of keys, painted on release"
+msgstr "Húzással jelölj ki egy billentyűtéglalapot; felengedéskor kifestődik"
+
+#: lib/solaar/ui/perkey/editor.py:55
+msgid "Rect"
+msgstr "Téglalap"
+
+#: lib/solaar/ui/perkey/editor.py:56
+msgid "Fill"
+msgstr "Kitöltés"
+
+#: lib/solaar/ui/perkey/editor.py:56
+msgid "Flood-fill connected keys of the same color with the active color"
+msgstr "Az azonos színű, összefüggő billentyűk kitöltése az aktív színnel"
+
+#: lib/solaar/ui/perkey/editor.py:59
+msgid "Drag to fade from previous color to active color"
+msgstr "Húzással átmenet az előző színből az aktív színbe"
+
+#: lib/solaar/ui/perkey/palette.py:90
+msgid "Active color"
+msgstr "Aktív szín"
+
+#: lib/solaar/ui/perkey/palette.py:95
+msgid "Paint as 'no change' — clears the cell to the zone base color"
+msgstr "Festés „nincs változás”-ként – a cellát a zóna alapszínére állítja"
+
+#: lib/solaar/ui/perkey/palette.py:96
+msgid "Unset"
+msgstr "Törlés"
+
+#: lib/solaar/ui/rule_actions.py:54
+msgid ""
+"Simulate a chorded key click or depress or release.\n"
+"On Wayland requires write access to /dev/uinput."
+msgstr ""
+"Billentyűkombináció kattintásának, lenyomásának vagy felengedésének szimulálása.\n"
+"Waylanden írási jog kell a /dev/uinput eszközhöz."
+
+#: lib/solaar/ui/rule_actions.py:60
+msgid "Add key"
+msgstr "Billentyű hozzáadása"
+
+#: lib/solaar/ui/rule_actions.py:63
+msgid "Click"
+msgstr "Kattintás"
+
+#: lib/solaar/ui/rule_actions.py:66
+msgid "Depress"
+msgstr "Lenyomás"
+
+#: lib/solaar/ui/rule_actions.py:69
+msgid "Release"
+msgstr "Felengedés"
+
+#: lib/solaar/ui/rule_actions.py:153
+msgid ""
+"Simulate a mouse scroll.\n"
+"On Wayland requires write access to /dev/uinput."
+msgstr ""
+"Egérgörgetés szimulálása.\n"
+"Waylanden írási jog kell a /dev/uinput eszközhöz."
+
+#: lib/solaar/ui/rule_actions.py:211
+msgid ""
+"Simulate a mouse click.\n"
+"On Wayland requires write access to /dev/uinput."
+msgstr ""
+"Egérkattintás szimulálása.\n"
+"Waylanden írási jog kell a /dev/uinput eszközhöz."
+
+#: lib/solaar/ui/rule_actions.py:216
+msgid "Button"
+msgstr "Gomb"
+
+#: lib/solaar/ui/rule_actions.py:218
+msgid "Action (and Count, if click)"
+msgstr "Művelet (és darabszám, ha kattintás)"
+
+#: lib/solaar/ui/rule_actions.py:269
+msgid "Execute a command with arguments."
+msgstr "Parancs végrehajtása argumentumokkal."
+
+#: lib/solaar/ui/rule_actions.py:273
+msgid "Add argument"
+msgstr "Argumentum hozzáadása"
+
+#: lib/solaar/ui/rule_conditions.py:52
+msgid "X11 active process. For use in X11 only."
+msgstr "X11 aktív folyamat. Csak X11 alatt használható."
+
+#: lib/solaar/ui/rule_conditions.py:82
+msgid "X11 mouse process. For use in X11 only."
+msgstr "X11 egér alatti folyamat. Csak X11 alatt használható."
+
+#: lib/solaar/ui/rule_conditions.py:99
+msgid "MouseProcess"
+msgstr "Egér alatti folyamat"
+
+#: lib/solaar/ui/rule_conditions.py:123
+msgid "Feature name of notification triggering rule processing."
+msgstr "A szabályfeldolgozást kiváltó értesítés funkciójának neve."
+
+#: lib/solaar/ui/rule_conditions.py:169
+msgid "Report number of notification triggering rule processing."
+msgstr "A szabályfeldolgozást kiváltó értesítés jelentésszáma."
+
+#: lib/solaar/ui/rule_conditions.py:201
+msgid "Active keyboard modifiers. Not always available in Wayland."
+msgstr "Aktív módosítóbillentyűk. Waylanden nem mindig érhető el."
+
+#: lib/solaar/ui/rule_conditions.py:241
+msgid ""
+"Diverted key or button depressed or released.\n"
+"Use the Key/Button Diversion and Divert G Keys settings to divert keys and buttons."
+msgstr ""
+"Átirányított billentyű vagy gomb lenyomva vagy felengedve.\n"
+"A billentyűk és gombok átirányításához használd a Billentyű-/gombátirányítás és a G billentyűk átirányítása beállítást."
+
+#: lib/solaar/ui/rule_conditions.py:250
+msgid "Key down"
+msgstr "Billentyű le"
+
+#: lib/solaar/ui/rule_conditions.py:253
+msgid "Key up"
+msgstr "Billentyű fel"
+
+#: lib/solaar/ui/rule_conditions.py:293
+msgid ""
+"Diverted key or button is currently down.\n"
+"Use the Key/Button Diversion and Divert G Keys settings to divert keys and buttons."
+msgstr ""
+"Az átirányított billentyű vagy gomb jelenleg le van nyomva.\n"
+"A billentyűk és gombok átirányításához használd a Billentyű-/gombátirányítás és a G billentyűk átirányítása beállítást."
+
+#: lib/solaar/ui/rule_conditions.py:331
+msgid "Test condition on notification triggering rule processing."
+msgstr "Feltétel vizsgálata a szabályfeldolgozást kiváltó értesítésen."
+
+#: lib/solaar/ui/rule_conditions.py:335
+msgid "Parameter"
+msgstr "Paraméter"
+
+#: lib/solaar/ui/rule_conditions.py:408
+msgid "begin (inclusive)"
+msgstr "kezdet (beleértve)"
+
+#: lib/solaar/ui/rule_conditions.py:409
+msgid "end (exclusive)"
+msgstr "vég (nem beleértve)"
+
+#: lib/solaar/ui/rule_conditions.py:417
+msgid "range"
+msgstr "tartomány"
+
+#: lib/solaar/ui/rule_conditions.py:420
+msgid "minimum"
+msgstr "minimum"
+
+#: lib/solaar/ui/rule_conditions.py:421
+msgid "maximum"
+msgstr "maximum"
+
+#: lib/solaar/ui/rule_conditions.py:423
+#, python-format
+msgid "bytes %(0)d to %(1)d, ranging from %(2)d to %(3)d"
+msgstr "%(0)d–%(1)d. bájt, %(2)d és %(3)d közötti tartomány"
+
+#: lib/solaar/ui/rule_conditions.py:426 lib/solaar/ui/rule_conditions.py:427
+msgid "mask"
+msgstr "maszk"
+
+#: lib/solaar/ui/rule_conditions.py:428
+#, python-format
+msgid "bytes %(0)d to %(1)d, mask %(2)d"
+msgstr "%(0)d–%(1)d. bájt, maszk: %(2)d"
+
+#: lib/solaar/ui/rule_conditions.py:437
+msgid "Bit or range test on bytes in notification message triggering rule processing."
+msgstr "Bit- vagy tartományvizsgálat a szabályfeldolgozást kiváltó értesítés bájtjain."
+
+#: lib/solaar/ui/rule_conditions.py:447
+msgid "type"
+msgstr "típus"
+
+#: lib/solaar/ui/rule_conditions.py:535
+msgid "Mouse gesture with optional initiating button followed by zero or more mouse movements."
+msgstr "Egérgesztus opcionális indítógombbal, amelyet nulla vagy több egérmozdulat követ."
+
+#: lib/solaar/ui/rule_conditions.py:541
+msgid "Add movement"
+msgstr "Mozdulat hozzáadása"
+
+#: lib/solaar/ui/tray.py:55
+msgid "No supported device found"
+msgstr "Nem található támogatott eszköz"
+
+#: lib/solaar/ui/tray.py:60 lib/solaar/ui/window.py:328
+#, python-format
+msgid "About %s"
+msgstr "A(z) %s névjegye"
+
+#: lib/solaar/ui/tray.py:61 lib/solaar/ui/window.py:326
+#, python-format
+msgid "Quit %s"
+msgstr "Kilépés: %s"
+
+#: lib/solaar/ui/tray.py:273 lib/solaar/ui/tray.py:281
+msgid "no receiver"
+msgstr "nincs vevő"
+
+#: lib/solaar/ui/tray.py:294 lib/solaar/ui/tray.py:299
+#: lib/solaar/ui/window.py:734
+msgid "offline"
+msgstr "nem elérhető"
+
+#: lib/solaar/ui/tray.py:297
+msgid "no status"
+msgstr "nincs állapot"
+
+#: lib/solaar/ui/window.py:110
+msgid "Scanning"
+msgstr "Keresés"
+
+#: lib/solaar/ui/window.py:141
+msgid "Battery"
+msgstr "Akkumulátor"
+
+#: lib/solaar/ui/window.py:144
+msgid "Wireless Link"
+msgstr "Vezeték nélküli kapcsolat"
+
+#: lib/solaar/ui/window.py:148
+msgid "Lighting"
+msgstr "Világítás"
+
+#: lib/solaar/ui/window.py:182
+msgid "Show Technical Details"
+msgstr "Műszaki részletek megjelenítése"
+
+#: lib/solaar/ui/window.py:198
+msgid "Pair new device"
+msgstr "Új eszköz párosítása"
+
+#: lib/solaar/ui/window.py:216
+msgid "Select a device"
+msgstr "Válassz eszközt"
+
+#: lib/solaar/ui/window.py:331
+msgid "Rule Editor"
+msgstr "Szabályszerkesztő"
+
+#: lib/solaar/ui/window.py:522
+msgid "Path"
+msgstr "Elérési út"
+
+#: lib/solaar/ui/window.py:524
+msgid "USB ID"
+msgstr "USB-azonosító"
+
+#: lib/solaar/ui/window.py:527 lib/solaar/ui/window.py:529
+#: lib/solaar/ui/window.py:550 lib/solaar/ui/window.py:552
+msgid "Serial"
+msgstr "Sorozatszám"
+
+#: lib/solaar/ui/window.py:533
+msgid "Index"
+msgstr "Index"
+
+#: lib/solaar/ui/window.py:535
+msgid "Wireless PID"
+msgstr "Vezeték nélküli PID"
+
+#: lib/solaar/ui/window.py:537
+msgid "Product ID"
+msgstr "Termékazonosító"
+
+#: lib/solaar/ui/window.py:541 lib/solaar/ui/window.py:543
+#: lib/solaar/ui/window.py:545
+msgid "Protocol"
+msgstr "Protokoll"
+
+#: lib/solaar/ui/window.py:545
+msgid "Unknown"
+msgstr "Ismeretlen"
+
+#: lib/solaar/ui/window.py:547
+msgid "Polling rate"
+msgstr "Lekérdezési gyakoriság"
+
+#: lib/solaar/ui/window.py:554
+msgid "Unit ID"
+msgstr "Egységazonosító"
+
+#: lib/solaar/ui/window.py:565
+msgid "none"
+msgstr "nincs"
+
+#: lib/solaar/ui/window.py:566
+msgid "Notifications"
+msgstr "Értesítések"
+
+#: lib/solaar/ui/window.py:610
+msgid "No device paired."
+msgstr "Nincs párosított eszköz."
+
+#: lib/solaar/ui/window.py:619
+#, python-format
+msgid "Up to %(max_count)s device can be paired to this receiver."
+msgid_plural "Up to %(max_count)s devices can be paired to this receiver."
+msgstr[0] "Legfeljebb %(max_count)s eszköz párosítható ehhez a vevőhöz."
+msgstr[1] "Legfeljebb %(max_count)s eszköz párosítható ehhez a vevőhöz."
+
+#: lib/solaar/ui/window.py:626
+msgid "Only one device can be paired to this receiver."
+msgstr "Ehhez a vevőhöz csak egy eszköz párosítható."
+
+#: lib/solaar/ui/window.py:630
+#, python-format
+msgid "This receiver has %d pairing remaining."
+msgid_plural "This receiver has %d pairings remaining."
+msgstr[0] "Ez a vevő még %d párosításra képes."
+msgstr[1] "Ez a vevő még %d párosításra képes."
+
+#: lib/solaar/ui/window.py:687
+msgid "Battery Voltage"
+msgstr "Akkumulátorfeszültség"
+
+#: lib/solaar/ui/window.py:689
+msgid "Voltage reported by battery"
+msgstr "Az akkumulátor által jelentett feszültség"
+
+#: lib/solaar/ui/window.py:691
+msgid "Battery Level"
+msgstr "Akkumulátorszint"
+
+#: lib/solaar/ui/window.py:693
+msgid "Approximate level reported by battery"
+msgstr "Az akkumulátor által jelentett hozzávetőleges szint"
+
+#: lib/solaar/ui/window.py:700 lib/solaar/ui/window.py:702
+msgid "next reported "
+msgstr "következő jelentés: "
+
+#: lib/solaar/ui/window.py:703
+msgid " and next level to be reported."
+msgstr " és a következőként jelentendő szint."
+
+#: lib/solaar/ui/window.py:708
+msgid "last known"
+msgstr "utolsó ismert"
+
+#: lib/solaar/ui/window.py:719
+msgid "encrypted"
+msgstr "titkosított"
+
+#: lib/solaar/ui/window.py:721
+msgid "The wireless link between this device and its receiver is encrypted."
+msgstr "Az eszköz és a vevője közötti vezeték nélküli kapcsolat titkosított."
+
+#: lib/solaar/ui/window.py:723
+msgid "not encrypted"
+msgstr "nem titkosított"
+
+#: lib/solaar/ui/window.py:727
+msgid ""
+"The wireless link between this device and its receiver is not encrypted.\n"
+"This is a security issue for pointing devices, and a major security issue for text-input devices."
+msgstr ""
+"Az eszköz és a vevője közötti vezeték nélküli kapcsolat nem titkosított.\n"
+"Ez mutatóeszközöknél biztonsági, szövegbeviteli eszközöknél súlyos biztonsági kockázat."
+
+#: lib/solaar/ui/window.py:743
+#, python-format
+msgid "%(light_level)d lux"
+msgstr "%(light_level)d lux"
