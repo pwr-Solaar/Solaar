@@ -2129,7 +2129,8 @@ class Hidpp20:
             return f"{str(rate)}ms"
         else:
             rates = ["8ms", "4ms", "2ms", "1ms", "500us", "250us", "125us"]
-            state = device.feature_request(SupportedFeature.EXTENDED_ADJUSTABLE_REPORT_RATE, 0x20)
+            connection_type = 1 if device.receiver else 0  # rate is per connection type: 0 wired, 1 wireless
+            state = device.feature_request(SupportedFeature.EXTENDED_ADJUSTABLE_REPORT_RATE, 0x20, connection_type)
             if state:
                 rate = struct.unpack("!B", state[:1])[0]
                 return rates[rate]
