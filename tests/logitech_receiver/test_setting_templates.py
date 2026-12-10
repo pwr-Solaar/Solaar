@@ -829,7 +829,7 @@ key_tests = [
         {
             common.NamedInt(0, "X"): common.NamedInts.list([0x064, 0x074, 0x084, 0x0A4, 0x0C4, 0x0E4, 0x0124, 0x0164, 0x01C4]),
             common.NamedInt(1, "Y"): common.NamedInts.list([0x064, 0x074, 0x084, 0x0A4, 0x0C4, 0x0E4, 0x0124, 0x0164]),
-            common.NamedInt(2, "LOD"): common.NamedInts(LOW=0, MEDIUM=1, HIGH=2),
+            common.NamedInt(2, "LOD"): common.NamedInts(LOW=1, MEDIUM=2, HIGH=3),
         },
         fake_hidpp.Response("000003", 0x0910, "00"),  # supports y direction and lod
         fake_hidpp.Response("0000000064E0100084E02000C4E02000", 0x0920, "000000"),
