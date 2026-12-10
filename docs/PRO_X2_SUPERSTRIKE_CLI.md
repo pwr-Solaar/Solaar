@@ -109,7 +109,7 @@ Controls mouse movement sensitivity.
 | Setting Name | `dpi_extended` |
 | Type | Complex (X, Y, LOD) |
 | DPI Range | 100 - 32000 |
-| LOD Values | `LOW`, `HIGH` |
+| LOD Values | `LOW`, `MEDIUM`, `HIGH` |
 
 **Commands:**
 
