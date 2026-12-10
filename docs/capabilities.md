@@ -210,7 +210,7 @@ Some gaming mice (such as the PRO X 2 Superstrike) support the `EXTENDED_ADJUSTA
 solaar config <device> dpi_extended "{X:1600, Y:1600, LOD:HIGH}"
 ```
 
-LOD values are `LOW` and `HIGH`. DPI range depends on the device sensor (up to 32000 DPI on the PRO X 2 Superstrike).
+LOD values are `LOW`, `MEDIUM` and `HIGH`. DPI range depends on the device sensor (up to 32000 DPI on the PRO X 2 Superstrike).
 
 ### Haptic Feedback
 
