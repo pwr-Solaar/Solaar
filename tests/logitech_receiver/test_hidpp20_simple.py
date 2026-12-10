@@ -333,11 +333,11 @@ def test_set_onboard_mode():
 @pytest.mark.parametrize(
     "responses, expected_result",
     [
-        ([fake_hidpp.Response("03FFFF", 0x0420)], "1ms"),
+        ([fake_hidpp.Response("03FFFF", 0x0420, "00")], "1ms"),
         (
             [
                 fake_hidpp.Response(None, 0x0000, f"{int(SupportedFeature.REPORT_RATE):04X}"),
-                fake_hidpp.Response("04FFFF", 0x0420),
+                fake_hidpp.Response("04FFFF", 0x0420, "00"),
             ],
             "500us",
         ),

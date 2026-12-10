@@ -639,6 +639,12 @@ class ExtendedReportRate(settings.Setting):
     choices_universe[5] = "250us"
     choices_universe[6] = "125us"
 
+    class rw_class(settings.FeatureRW):
+        def read(self, device, data_bytes=b""):
+            # getReportRate takes a connection type: 0 wired, 1 wireless; wired rate is reported otherwise
+            self.read_prefix = b"\x01" if device.receiver else b"\x00"
+            return super().read(device, data_bytes)
+
     class validator_class(settings_validator.ChoicesValidator):
         @classmethod
         def build(cls, setting_class, device):

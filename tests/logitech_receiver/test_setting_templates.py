@@ -428,7 +428,7 @@ simple_tests = [
         FeatureTest(settings_templates.ExtendedReportRate, 1, 5, offset=0x0C),
         common.NamedInts(**{"8ms": 0, "4ms": 1, "500us": 4, "250us": 5}),
         fake_hidpp.Response("33", 0x0C10),
-        fake_hidpp.Response("01", 0x0C20),
+        fake_hidpp.Response("01", 0x0C20, "00"),
         fake_hidpp.Response("05", 0x0C30, "05"),
     ),
     Setup(
