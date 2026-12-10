@@ -1100,6 +1100,7 @@ class ExtendedAdjustableDpi(settings.Setting):
     keys = common.NamedInts(X=0, Y=1, LOD=2)
 
     def write_key_value(self, key, value, save=True):
+        key = int(key)  # the GUI receives keys from the CLI as strings
         # Force a read to populate the full X/Y/LOD dictionary if it's missing (fixes CLI)
         if not isinstance(self._value, dict):
             self.read()
