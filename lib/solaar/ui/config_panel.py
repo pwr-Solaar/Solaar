@@ -1134,7 +1134,10 @@ def create():
 
 def update(device, is_online=None):
     assert _box is not None
-    assert device
+    # The receiver can unpair the device while the info panel reads its battery.
+    if not device:
+        _box.set_visible(False)
+        return
     device_id = (device.receiver.path if device.receiver else device.path, device.number)
     if is_online is None:
         is_online = bool(device.online)
