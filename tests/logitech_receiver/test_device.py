@@ -425,6 +425,40 @@ def test_device_battery(device_info, responses, protocol, expected_battery, chan
     spy_changed.assert_called_with(**changed)
 
 
+def reading(level, status=BatteryStatus.DISCHARGING):
+    return common.Battery(level, None, status, None)
+
+
+ALERT = common.Alert.NOTIFICATION | common.Alert.ATTENTION
+
+
+@pytest.mark.parametrize(
+    "previous, current, expected_alert",
+    [
+        (None, reading(5), ALERT),  # first reading
+        (reading(6), reading(5), ALERT),  # falls to the alert level
+        (reading(BatteryLevelApproximation.GOOD), reading(BatteryLevelApproximation.CRITICAL), ALERT),  # approximate levels
+        (reading(5), reading(5), common.Alert.NONE),  # repeated reading
+        (reading(5), reading(4), common.Alert.NONE),  # further fall
+        (reading(7), reading(6), common.Alert.NONE),  # above the alert level
+        (reading(6, BatteryStatus.RECHARGING), reading(5), ALERT),  # new status
+        (reading(5, BatteryStatus.OFFLINE), reading(5), ALERT),  # reconnection
+        (reading(50), reading(50, BatteryStatus.INVALID_BATTERY), ALERT),  # battery fault
+        (reading(50, BatteryStatus.INVALID_BATTERY), reading(50, BatteryStatus.INVALID_BATTERY), common.Alert.NONE),
+    ],
+)
+def test_device_battery_alert(previous, current, expected_alert, mocker):
+    test_device = FakeDevice(fake_hidpp.r_empty, None, None, online=True, device_info=di_C318)
+    test_device.battery_info = previous
+    mock_changed = mocker.patch.object(test_device, "changed")
+    mock_set_3leds = mocker.patch.object(device._hidpp10, "set_3leds")
+
+    test_device.set_battery_info(current)
+
+    assert mock_changed.call_args.kwargs["alert"] == expected_alert
+    assert mock_set_3leds.call_args.kwargs["warning"] == bool(expected_alert)
+
+
 def test_close_runs_cleanups_once():
     """close() is idempotent: __del__ calls it again at interpreter shutdown,
     and cleanups must not run a second time (a settings build there fails)."""

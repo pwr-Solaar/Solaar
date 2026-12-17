@@ -576,7 +576,7 @@ class Device:
         alert, reason = Alert.NONE, None
         if not info.ok():
             logger.warning("%s: battery %d%%, ALERT %s", self, info.level, info.status)
-            if old_info.status != info.status:
+            if old_info.status != info.status or old_info.ok():  # a new status, or falling to the alert level
                 alert = Alert.NOTIFICATION | Alert.ATTENTION
             reason = info.to_str()
 
