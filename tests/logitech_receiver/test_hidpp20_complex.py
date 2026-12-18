@@ -799,6 +799,7 @@ def test_LED_RGB_EffectsInfo(feature, cls, responses, readable, count, count_0):
         ("80020454", 0x8, None, None, 0x02, 0x54, 0x04, None, None),
         ("80030454", 0x8, None, None, 0x03, 0x0454, None, None, None),
         ("900AFF01", 0x9, None, None, None, 0x0A, None, 0x01, None),
+        ("90070000", 0x9, None, None, None, 0x07, None, 0x00, None),
         ("709090A0", 0x7, None, None, None, None, None, None, b"\x70\x90\x90\xa0"),
     ],
 )
@@ -922,6 +923,168 @@ def test_onboard_profiles_device(responses, name, count, buttons, gbuttons, sect
 
     yml_dump = yaml.dump(profiles)
     assert yaml.safe_load(yml_dump).to_bytes().hex() == profiles.to_bytes().hex()
+
+
+# Real G502 X LIGHTSPEED (profile_format = 0x0A, MPM 30.01.B0019) 255-byte ROM sectors
+g502x_rom_profile_1 = (
+    "0102002003B00440066009800CFFFFFF"
+    "FF00FFFFFFFFFFFFFFFFFFFF3C002C01"
+    "80010001800100028001000480010008"
+    "90070000800100109001000090020000"
+    "900A00009003000090040000FFFFFFFF"
+    "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+    "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+    "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+    "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+    "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+    "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+    "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+    "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+    "0F000000000000006400000F00000000"
+    "00000064000010000000000000006400"
+    "001000000000000000640000000000"
+)
+g502x_rom_profile_2 = (
+    "0202002003B00440066009800CFFFFFF"
+    "FF00FFFFFFFFFFFFFFFFFFFF3C002C01"
+    "80010001800100028001000480010008"
+    "900B0000800100109001000090020000"
+    "900A0000900300009004000090100000"
+    "90110000FFFFFFFFFFFFFFFFFFFFFFFF"
+    "80010001800100028002011780010008"
+    "FFFFFFFF800100108002032B8002012B"
+    "800201278002011D8002011B800300EA"
+    "800300E9FFFFFFFFFFFFFFFFFFFFFFFF"
+    "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+    "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+    "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+    "0F000000000000006400000F00000000"
+    "00000064000010000000000000006400"
+    "001000000000000000640000000000"
+)
+
+
+def _sector_read_responses(sector, data_bytes, offset=0x9):
+    """Build 0x50 read responses matching OnboardProfiles.read_sector()."""
+    responses = []
+    size = len(data_bytes)
+    o = 0
+    while o < size - 15:
+        responses.append(
+            fake_hidpp.Response(
+                data_bytes[o : o + 16].hex().upper(),
+                (offset << 8) + 0x50,
+                f"{sector:04X}{o:04X}",
+            )
+        )
+        o += 16
+    last_o = size - 16
+    responses.append(
+        fake_hidpp.Response(
+            data_bytes[last_o : last_o + 16].hex().upper(),
+            (offset << 8) + 0x50,
+            f"{sector:04X}{last_o:04X}",
+        )
+    )
+    return responses
+
+
+@pytest.mark.parametrize(
+    "sector, raw_hex, expected_rate, expected_buttons, expected_gbuttons",
+    [
+        (0x0101, g502x_rom_profile_1, 1, 11, 11),
+        (0x0102, g502x_rom_profile_2, 2, 13, 13),
+    ],
+)
+def test_onboard_profile_format_10_round_trip(sector, raw_hex, expected_rate, expected_buttons, expected_gbuttons, capsys):
+    raw = bytes.fromhex(raw_hex)
+    profile = hidpp20.OnboardProfile.from_bytes(sector, 1, 11, 11, raw)
+
+    assert profile.report_rate == expected_rate
+    assert profile.resolution_default_index == 2
+    assert profile.resolution_shift_index == 0
+    assert profile.resolutions == [800, 1200, 1600, 2400, 3200]
+    assert profile.ps_timeout == 60
+    assert profile.po_timeout == 300
+    assert len(profile.buttons) == expected_buttons
+    assert len(profile.gbuttons) == expected_gbuttons
+
+    # All 252 profile payload bytes round-trip byte-for-byte
+    assert profile.to_bytes(255)[:252] == raw[:252]
+
+    # Full 255-byte flash sector (0xFF trailer + CRC16) round-trips byte-exact through to_bytes and YAML
+    flash_sector = raw[:252] + b"\xff"
+    flash_sector += common.int2bytes(common.crc16(flash_sector), 2)
+    flash_profile = hidpp20.OnboardProfile.from_bytes(sector & 0xFF, 1, 11, 11, flash_sector)
+    assert flash_profile.to_bytes(255) == flash_sector
+    assert yaml.safe_load(yaml.dump(flash_profile)).to_bytes(255) == flash_sector
+
+    # dump() uses resolution_default_index / resolution_shift_index without raising AttributeError
+    profile.dump()
+    out = capsys.readouterr().out
+    assert "Default Resolution Index 2, Shift Resolution Index 0" in out
+
+
+def test_onboard_profiles_format_10_device():
+    """OnboardProfiles.from_device() accepts profile_format 0x0A (G502 X LIGHTSPEED)."""
+    p1 = bytes.fromhex(g502x_rom_profile_1)
+    p2 = bytes.fromhex(g502x_rom_profile_2)
+    responses = [
+        # getDescription: memory=1, profile=0x0A, macro=1, count=5, oob=2, buttons=11, sectors=16, size=255, shift=0x0A
+        fake_hidpp.Response("010A0105020B1000FF0A040000000000", 0x0900),
+        fake_hidpp.Response("FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF", 0x0950, "00000000"),  # empty flash -> fall back to ROM
+        fake_hidpp.Response("010101FF010201FFFFFF000102030405", 0x0950, "01000000"),
+        fake_hidpp.Response("010201FFFFFF00010203040506090000", 0x0950, "01000004"),
+        fake_hidpp.Response("FFFF0001020304050609000000D00700", 0x0950, "01000008"),
+        *_sector_read_responses(0x0101, p1, offset=0x9),
+        *_sector_read_responses(0x0102, p2, offset=0x9),
+    ]
+    device = fake_hidpp.Device(
+        "G502 X LIGHTSPEED",
+        True,
+        4.2,
+        responses=responses,
+        feature=hidpp20_constants.SupportedFeature.ONBOARD_PROFILES,
+        offset=0x9,
+    )
+    device._profiles = None
+    profiles = _hidpp20.get_profiles(device)
+
+    assert profiles is not None
+    assert profiles.version == hidpp20.OnboardProfilesVersion
+    assert profiles.name == "G502 X LIGHTSPEED"
+    assert profiles.count == 5
+    assert profiles.buttons == 11
+    assert profiles.gbuttons == 11
+    assert profiles.sectors == 16
+    assert profiles.size == 255
+    assert len(profiles.profiles) == 2
+    assert profiles.profiles[1].to_bytes(255)[:252] == p1[:252]
+    assert profiles.profiles[2].to_bytes(255)[:252] == p2[:252]
+    assert len(profiles.profiles[2].buttons) == 13
+    assert len(profiles.profiles[2].gbuttons) == 13
+
+    yml_dump = yaml.dump(profiles)
+    assert yaml.safe_load(yml_dump).to_bytes().hex() == profiles.to_bytes().hex()
+
+
+@pytest.mark.parametrize("memory, profile_format", [(0x01, 0x00), (0x01, 0x06), (0x01, 0x07), (0x01, 0x0B), (0x02, 0x0A)])
+def test_onboard_profiles_rejects_unsupported_formats(memory, profile_format):
+    """Unsupported profile formats (notably 0x06 and 0x07's incompatible layout) and memory models return None."""
+    responses = [
+        fake_hidpp.Response(f"{memory:02X}{profile_format:02X}0105020B1000FF0A040000000000", 0x0900),
+    ]
+    device = fake_hidpp.Device(
+        "UNSUPPORTED",
+        True,
+        4.2,
+        responses=responses,
+        feature=hidpp20_constants.SupportedFeature.ONBOARD_PROFILES,
+        offset=0x9,
+    )
+    device._profiles = None
+
+    assert _hidpp20.get_profiles(device) is None
 
 
 # --- Centurion (PRO X 2 LIGHTSPEED headset) tests ---

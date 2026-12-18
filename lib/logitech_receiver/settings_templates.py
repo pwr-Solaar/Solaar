@@ -1133,11 +1133,17 @@ class ExtendedAdjustableDpi(settings.Setting):
             return validator
 
         def validate_read(self, reply_bytes):  # special validator to read entire setting
-            dpi_x = common.bytes2int(reply_bytes[3:5]) if reply_bytes[1:3] == 0 else common.bytes2int(reply_bytes[1:3])
+            dpi_x = common.bytes2int(reply_bytes[1:3])
+            if dpi_x == 0:
+                dpi_x = common.bytes2int(reply_bytes[3:5])
             assert dpi_x in self.choices[0], f"{self.__class__.__name__}: failed to validate dpi_x value {dpi_x:04X}"
             value = {self.keys["X"]: dpi_x}
             if self.y:
-                dpi_y = common.bytes2int(reply_bytes[7:9]) if reply_bytes[5:7] == 0 else common.bytes2int(reply_bytes[5:7])
+                dpi_y = common.bytes2int(reply_bytes[5:7])
+                if dpi_y == 0:
+                    dpi_y = common.bytes2int(reply_bytes[7:9])
+                if dpi_y in (0, 0xFFFF):  # some devices (e.g. G502 X LIGHTSPEED) report 0xFFFF when defY follows X
+                    dpi_y = dpi_x
                 assert dpi_y in self.choices[1], f"{self.__class__.__name__}: failed to validate dpi_y value {dpi_y:04X}"
                 value[self.keys["Y"]] = dpi_y
             if self.lod:
