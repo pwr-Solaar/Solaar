@@ -1491,7 +1491,10 @@ class Button:
             except ValueError:
                 btn_func = second_byte
             data = bytes_[3]
-            result = cls(behavior=behavior, value=btn_func, data=data)
+            if bytes_[2] != 0xFF:
+                result = cls(behavior=behavior, value=btn_func, reserved=bytes_[2], data=data)
+            else:
+                result = cls(behavior=behavior, value=btn_func, data=data)
         else:
             result = cls(behavior=bytes_[0] >> 4, bytes=bytes_)
         return result
@@ -1513,7 +1516,8 @@ class Button:
                 bytes += b"\xff\xff"
         elif self.behavior == ButtonBehavior.FUNCTION:
             data = common.int2bytes(self.data, 1) if self.data else b"\x00"
-            bytes += common.int2bytes(self.value, 1) + b"\xff" + data
+            reserved = common.int2bytes(self.reserved, 1) if getattr(self, "reserved", None) is not None else b"\xff"
+            bytes += common.int2bytes(self.value, 1) + reserved + data
         else:
             bytes = self.bytes if self.bytes else b"\xff\xff\xff\xff"
         return bytes
@@ -1547,6 +1551,21 @@ class OnboardProfile:
 
     @classmethod
     def from_bytes(cls, sector, enabled, buttons, gbuttons, bytes):
+        # Some mice (e.g. G502 X LIGHTSPEED) store extra control bindings such as
+        # scroll up/down in slots beyond buttonCount (up to 16). Preserve any
+        # populated trailing slots so round-tripping does not drop them.
+        button_count = max(
+            (i + 1 for i in range(buttons, 16) if bytes[32 + i * 4 : 36 + i * 4] != b"\xff\xff\xff\xff"),
+            default=buttons,
+        )
+        gbutton_count = (
+            max(
+                (i + 1 for i in range(gbuttons, 16) if bytes[96 + i * 4 : 100 + i * 4] != b"\xff\xff\xff\xff"),
+                default=gbuttons,
+            )
+            if gbuttons
+            else 0
+        )
         return cls(
             sector=sector,
             enabled=enabled,
@@ -1563,8 +1582,8 @@ class OnboardProfile:
             reserved=bytes[20:28],
             ps_timeout=struct.unpack("<H", bytes[28:30])[0],
             po_timeout=struct.unpack("<H", bytes[30:32])[0],
-            buttons=[Button.from_bytes(bytes[32 + i * 4 : 32 + i * 4 + 4]) for i in range(0, buttons)],
-            gbuttons=[Button.from_bytes(bytes[96 + i * 4 : 96 + i * 4 + 4]) for i in range(0, gbuttons)],
+            buttons=[Button.from_bytes(bytes[32 + i * 4 : 32 + i * 4 + 4]) for i in range(0, button_count)],
+            gbuttons=[Button.from_bytes(bytes[96 + i * 4 : 96 + i * 4 + 4]) for i in range(0, gbutton_count)],
             name=bytes[160:208].decode("utf-16le").rstrip("\x00").rstrip("\uffff"),
             lighting=[LEDEffectSetting.from_bytes(bytes[208 + i * 11 : 219 + i * 11]) for i in range(0, 4)],
         )
@@ -1601,7 +1620,10 @@ class OnboardProfile:
         print(f"     Onboard Profile: {self.name}")
         print(f"       Report Rate {self.report_rate} ms")
         print(f"       DPI Resolutions {self.resolutions}")
-        print(f"       Default Resolution Index {self.res_index}, Shift Resolution Index {self.res_shift_index}")
+        print(
+            f"       Default Resolution Index {self.resolution_default_index}, "
+            f"Shift Resolution Index {self.resolution_shift_index}"
+        )
         print(f"       Colors {self.red} {self.green} {self.blue}")
         print(f"       Power {self.power_mode}, Angle Snapping {self.angle_snap}")
         for i in range(0, len(self.buttons)):
@@ -1616,6 +1638,12 @@ yaml.SafeLoader.add_constructor("!OnboardProfile", OnboardProfile.from_yaml)
 yaml.add_representer(OnboardProfile, OnboardProfile.to_yaml)
 
 OnboardProfilesVersion = 3
+
+# Classic 255-byte onboard profile formats supported by OnboardProfile.
+# Format 0x07 (used by G304 X / G305 X SUPERLIGHT) is intentionally excluded because it
+# uses a different binary layout (DPI at offset 4 with stride 5, buttons at offset 48).
+# Format 0x0A (used by G502 X LIGHTSPEED) uses the same classic layout as formats 0x01-0x05.
+SUPPORTED_PROFILE_FORMATS = (0x01, 0x02, 0x03, 0x04, 0x05, 0x0A)
 
 
 # Doesn't handle macros
@@ -1663,8 +1691,10 @@ class OnboardProfiles:
         if not device.online:  # wake the device up if necessary
             device.ping()
         response = device.feature_request(SupportedFeature.ONBOARD_PROFILES, 0x00)
+        if not response:
+            return
         memory, profile, _macro = struct.unpack("!BBB", response[0:3])
-        if memory != 0x01 or profile > 0x05:
+        if memory != 0x01 or profile not in SUPPORTED_PROFILE_FORMATS:
             return
         count, oob, buttons, sectors, size, shift = struct.unpack("!BBBBHB", response[3:10])
         gbuttons = buttons if (shift & 0x3 == 0x2) else 0

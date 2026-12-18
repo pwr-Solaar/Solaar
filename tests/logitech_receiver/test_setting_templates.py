@@ -1053,3 +1053,92 @@ def test_HeadsetOnboardEffect_absent_animated_fields_seed_defaults():
 
     assert effect.intensity == 100
     assert effect.period == 5000
+
+
+# Real 4-page 0x2202 (ExtendedAdjustableDpi) response from G502 X LIGHTSPEED (MPM 30.01.B0019).
+# Contains split-BE16 values across 13-byte page boundaries and decodes 100..44000 DPI in 9 piecewise steps.
+_G502X_DPI_PAGES = [
+    "0000000064E00100C8E00201F4E00503",
+    "000001E8E00A07D0E0141388E0322710",
+    "000002E0644E20E07D7D00E0C8ABE000",
+    "00000300000000000000000000000000",
+]
+
+
+def _g502x_extended_dpi_responses(offset=0x09, flags="000001"):
+    responses = [fake_hidpp.Response(flags, (offset << 8) + 0x10, "00")]
+    for direction in (0, 1):
+        for page_idx, page_hex in enumerate(_G502X_DPI_PAGES):
+            responses.append(fake_hidpp.Response(page_hex, (offset << 8) + 0x20, f"00{direction:02X}{page_idx:02X}"))
+    return responses
+
+
+def test_produce_dpi_list_g502x_4page():
+    """produce_dpi_list() handles 4-page split-BE16 0x2202 payload (100..44000 DPI) cleanly."""
+    device = fake_hidpp.Device(
+        responses=_g502x_extended_dpi_responses(offset=0x09),
+        feature=hidpp20_constants.SupportedFeature.EXTENDED_ADJUSTABLE_DPI,
+        offset=0x09,
+    )
+
+    dpilist = settings_templates.produce_dpi_list(
+        hidpp20_constants.SupportedFeature.EXTENDED_ADJUSTABLE_DPI, 0x20, 3, device, 0
+    )
+
+    assert len(dpilist) == 957
+    assert dpilist[0] == 100
+    assert dpilist[-1] == 44000
+    # Verify piecewise step transitions across split page boundaries
+    expected_transitions = [
+        (100, None, 1),
+        (200, 1, 2),
+        (500, 2, 5),
+        (1000, 5, 10),
+        (2000, 10, 20),
+        (5000, 20, 50),
+        (10000, 50, 100),
+        (20000, 100, 125),
+        (32000, 125, 200),
+        (44000, 200, None),
+    ]
+    for dpi, prev_step, next_step in expected_transitions:
+        idx = dpilist.index(dpi)
+        if prev_step is not None:
+            assert dpilist[idx] - dpilist[idx - 1] == prev_step
+        if next_step is not None:
+            assert dpilist[idx + 1] - dpilist[idx] == next_step
+
+
+@pytest.mark.parametrize(
+    "reply_hex, expected",
+    [
+        # Real G502 X LIGHTSPEED reply: dpiX=1600, defX=1600, dpiY=1600, defY=0xFFFF
+        ("00064006400640FFFF00", {0: 1600, 1: 1600}),
+        # dpiX == 0x0000 falls back to defX (regression test for bytes == 0 bug)
+        ("00000006400320FFFF00", {0: 1600, 1: 800}),
+        # dpiY == 0x0000 falls back to explicit defY
+        ("00064006400000032000", {0: 1600, 1: 800}),
+        # dpiY == 0x0000 with defY == 0xFFFF falls back to dpiX
+        ("00064006400000FFFF00", {0: 1600, 1: 1600}),
+        # Both dpiX and dpiY == 0x0000 with defY == 0xFFFF fall back to defX
+        ("00000006400000FFFF00", {0: 1600, 1: 1600}),
+        # dpiY == 0xFFFF falls back to dpiX
+        ("0006400640FFFFFFFF00", {0: 1600, 1: 1600}),
+    ],
+)
+def test_extended_adjustable_dpi_validate_read_fallbacks(reply_hex, expected):
+    """ExtendedAdjustableDpi.validate_read handles 0x0000 default fallbacks and defY=0xFFFF."""
+    responses = _g502x_extended_dpi_responses(offset=0x09) + [
+        fake_hidpp.Response(reply_hex, 0x0950),
+    ]
+    device = fake_hidpp.Device(
+        responses=responses,
+        feature=hidpp20_constants.SupportedFeature.EXTENDED_ADJUSTABLE_DPI,
+        offset=0x09,
+    )
+
+    setting = settings_templates.check_feature(device, settings_templates.ExtendedAdjustableDpi)
+    assert setting is not None
+    assert setting.read(cached=False) == expected
+    # Also verify non-50-step and >4000 DPI values validate and serialize for write
+    assert setting._validator.prepare_write({0: 125, 1: 44000}) == bytes.fromhex("00007DABE000")
