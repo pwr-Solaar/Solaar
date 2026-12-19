@@ -1,0 +1,9 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <path fill="#2e3436" fill-rule="evenodd" d="
+    M6 10V3Q6 2 7 2H17Q18 2 18 3V10H19Q20 10 20 11V19Q20 22 17 22H7Q4 22 4 19V11Q4 10 5 10Z
+    M8 4H16V10H8Z M9 5H11V8H9Z M13 5H15V8H13Z
+    M6.5 14Q12 9 17.5 14L16.1 15.4Q12 11.7 7.9 15.4Z
+    M9 16.5Q12 13.7 15 16.5L13.7 17.8Q12 16.2 10.3 17.8Z
+    M13 19.4a1 1 0 1 1 -2 0a1 1 0 1 1 2 0Z" />
+</svg>

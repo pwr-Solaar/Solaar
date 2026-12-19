@@ -29,6 +29,7 @@ def notifications_available():
         import gi
 
         gi.require_version("Notify", "0.7")
+        gi.require_version("Gdk", "3.0")
         gi.require_version("Gtk", "3.0")
 
         importlib.util.find_spec("gi.repository.GLib")
@@ -44,6 +45,7 @@ def notifications_available():
 available = notifications_available()
 
 if available:
+    from gi.repository import Gdk
     from gi.repository import GLib
     from gi.repository import Gtk
     from gi.repository import Notify
@@ -96,8 +98,10 @@ if available:
             # names of possible icons, in reverse order of likelihood
             # the theme will hopefully pick up the most appropriate
             icon_list = ["preferences-desktop-peripherals"]
-            kind = str(kind)
-            if kind:
+            if kind is None:
+                icon_list.append("solaar_receiver-symbolic")
+            elif kind:
+                kind = str(kind)
                 if kind == "numpad":
                     icon_list += ("input-keyboard", "input-dialpad")
                 elif kind == "touchpad":
@@ -111,7 +115,8 @@ if available:
         return icon_list
 
     def device_icon_name(name, kind=None):
-        _default_theme = Gtk.IconTheme.get_default()
+        screen = Gdk.Screen.get_default()
+        _default_theme = Gtk.IconTheme.get_for_screen(screen) if screen else Gtk.IconTheme.new()
         icon_list = device_icon_list(name, kind)
         for n in reversed(icon_list):
             if _default_theme.has_icon(n):

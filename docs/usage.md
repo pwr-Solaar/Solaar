@@ -49,13 +49,17 @@ To select a receiver or device click on it in the left side of the window.
 
 Closing the main window does not terminate Solaar (unless Solaar is not using the system tray).
 Clicking on “Quit Solaar” terminates the program, and “About Solaar” pops up a window with further information.
-The light bulb (or a similar icon) displays detailed information
-about the selected receiver or device (useful for debugging).
+Click **Details** beside the name of a receiver or device to show its technical
+information below the device list. Click it again to hide the information.
 
 ### Pairing and unpairing devices
 
-When a receiver is selected in the main window, you can pair a new device by
-clicking on the “Pair new device” button.
+Select a receiver to see how many devices are paired. When Solaar knows the
+receiver's capacity, each filled segment represents one paired device.
+Some receivers also report how many times they can still pair a device.
+This limit is separate from the number of open slots.
+
+Click **Pair new device** below the pairing information.
 Then turn on the device and it should pair with the receiver if that is possible
 and the device is not already paired with another active receiver.
 For multi-host devices first select the host position that you want.
@@ -64,7 +68,7 @@ To pair with a Bolt receiver you have to type a passcode followed by enter
 or click the left and right buttons in the correct sequence followed by
 clicking both buttons simultaneously.
 
-![Solaar-main-window-receiver](screenshots/Solaar-main-window-receiver.png)
+![Bolt Receiver with two of six pairing slots in use](screenshots/Solaar-main-window-receiver.png)
 
 When a device is selected you can unpair the device if your receiver supports
 unpairing. To unpair the device, just click on the “Unpair” button and
@@ -81,32 +85,48 @@ first need to unpair a device.
 Other receivers can only pair with certain kinds of devices.
 Most of these receivers do not allow unpairing - instead
 pairing a new device replaces an existing paired device of the same kind.
-Some receivers can only pair a limited number of times.
 
 ### Viewing and changing device settings
 
-When a device is selected you can see the approximate battery level of the
-device, if that is reported by the device, and the status of the link
-between the device and its receiver.
+The device list shows which devices are offline and groups paired devices
+under their receiver. Select a device to see how it connects.
+Solaar shows the battery level and wireless link status when the device
+reports them. Some devices report a level such as “good” or “low” instead
+of a percentage.
 
 You can also see and change the settings of devices.
 Changing settings is performed by clicking on buttons,
 moving sliders, or selecting from alternatives.
 
-![Solaar-main-window-keyboard](screenshots/Solaar-main-window-keyboard.png)
+![Keyboard settings with backlight controls](screenshots/Solaar-main-window-keyboard.png)
 
-![Solaar-main-window-mouse](screenshots/Solaar-main-window-mouse.png)
+Press **Ctrl+F** or click **Search settings** to filter the selected device's
+settings. Try `wheel` to find scrolling options, or `thumb wheel` to narrow
+the list. Each word can match the label, description or name used by
+`solaar config`. If a match depends on the description, Solaar shows it
+below the setting. Select **Show descriptions** to see all available
+descriptions in the list.
+
+Use the **All settings** menu to show only **Unlocked**, **Locked** or
+**Ignored** settings. You can combine this filter with a search and see
+how many settings match. Filtering leaves values and locks unchanged.
+
+Press **Esc** in the search box to clear the text and keep the lock filter.
+If nothing matches, click **Clear filters** to see all settings again.
+Selecting a different device also resets both filters.
+
+![Unlocked mouse settings matching “wheel” with descriptions visible](screenshots/Solaar-main-window-mouse.png)
 
 Device settings now have a clickable icon that determines whether the
 setting can be changed and whether the setting is ignored.
 
 ![Solaar-divert-back](screenshots/Solaar-main-window-back-divert.png)
 
-If the selected device that is paired with a receiver is powered down or
-otherwise disconnected its settings cannot be changed
-but it still can be unpaired if its receiver allows unpairing.
+When a device goes offline, you can still search its cached settings and
+read their descriptions. Editing is disabled until the device reconnects.
+You can still unpair it if the receiver supports unpairing.
 
-![Solaar-main-window-offline](screenshots/Solaar-main-window-offline.png)
+![Offline keyboard showing its last known battery level and disabled controls](screenshots/Solaar-main-window-offline.png)
 
 If a device is paired with a receiver but directly connected via USB or Bluetooth
 the receiver pairing will show up as well as the direct connection.

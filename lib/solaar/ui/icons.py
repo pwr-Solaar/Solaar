@@ -17,6 +17,9 @@
 
 import logging
 
+from pathlib import Path
+
+from gi.repository import Gdk
 from gi.repository import Gtk
 
 import solaar.gtk as gtk
@@ -37,7 +40,13 @@ def _init_icon_paths():
     global _default_theme, _has_level_icons, _has_padded_level_icons
     if _default_theme:
         return
-    _default_theme = Gtk.IconTheme.get_default()
+    # Notifications may need icon files even when GTK has no screen.
+    screen = Gdk.Screen.get_default()
+    _default_theme = Gtk.IconTheme.get_for_screen(screen) if screen else Gtk.IconTheme.new()
+    # Installed icons live in hicolor. Also find them when running from the source tree.
+    source_icons = Path(__file__).resolve().parents[3] / "share" / "solaar" / "icons"
+    if source_icons.is_dir() and str(source_icons) not in _default_theme.get_search_path():
+        _default_theme.append_search_path(str(source_icons))
     logger.debug("icon theme paths: %s", _default_theme.get_search_path())
     if gtk.battery_icons_style == "symbolic":
         global TRAY_OKAY
@@ -137,6 +146,9 @@ def device_icon_set(name="_", kind=None):
             elif str(kind) == "headset":
                 icon_set += ("audio-headphones", "audio-headset")
             icon_set += (f"input-{str(kind)}",)
+        elif kind is None:
+            # An underscore avoids GTK falling back to the app logo in the device tree.
+            icon_set.append("solaar_receiver-symbolic")
         # icon_set += (name.replace(' ', '-'),)
         _ICON_SETS[name] = icon_set
     return icon_set
@@ -152,14 +164,13 @@ def device_icon_name(name, kind=None):
     icon_set = device_icon_set(name, kind)
     assert icon_set
     for n in reversed(icon_set):
-        if _default_theme.has_icon(n):
+        # has_icon() misses unthemed icons in the source tree.
+        if _default_theme.lookup_icon(n, 16, 0):
             return n
 
 
 def icon_file(name, size=LARGE_SIZE):
     _init_icon_paths()
-    # has_icon() somehow returned False while lookup_icon returns non-None.
-    # I guess it happens because share/solaar/icons/ has no hicolor and resolution subdirs
     theme_icon = _default_theme.lookup_icon(name, size, 0)
     if theme_icon:
         file_name = theme_icon.get_filename()
