@@ -8,6 +8,7 @@ from logitech_receiver.common import BatteryLevelApproximation
 from logitech_receiver.common import NamedInt
 from solaar.i18n import _
 from solaar.ui import config_panel
+from solaar.ui import icons
 from solaar.ui import window
 
 
@@ -26,6 +27,13 @@ def test_battery_text_distinguishes_estimates_from_percentages():
     assert window._battery_text(NamedInt(20, "low")) == _("low")
     assert window._battery_text(50) == "50%"
     assert window._battery_text(0) == "0%"
+
+
+def test_receiver_icon_falls_back_to_peripherals(mocker):
+    theme = mocker.patch.object(icons, "_default_theme")
+    assert icons.device_icon_name("Bolt Receiver") == "solaar_receiver-symbolic"
+    theme.lookup_icon.side_effect = lambda name, size, flags: name == "preferences-desktop-peripherals"
+    assert icons.device_icon_name("Bolt Receiver") == "preferences-desktop-peripherals"
 
 
 def _device(path):
