@@ -143,6 +143,7 @@ class SliderControl(Gtk.Scale, Control):
         self.init(sbox, delegate)
         self.timer = None
         self.set_range(*self.sbox.setting.range)
+        self.set_size_request(120, -1)
         self.set_round_digits(0)
         self.set_digits(0)
         self.set_increments(1, 5)
@@ -807,7 +808,6 @@ _allowables_tooltips = {
     settings.SENSITIVITY_IGNORE: _("Ignore this setting"),
 }
 _next_allowable = {True: False, False: settings.SENSITIVITY_IGNORE, settings.SENSITIVITY_IGNORE: True}
-_icons_allowables = {v: k for k, v in _allowables_icons.items()}
 
 
 # clicking on the lock icon changes from changeable to unchangeable to ignore
@@ -949,13 +949,11 @@ def _apply_rgb_gates(device):
             _set_row_sensitive(device, name, not _gate_blocks(device, name))
 
 
-def _change_click(button, sbox):
-    icon = button.get_children()[0]
-    icon_name, _ = icon.get_icon_name()
-    allowed = _icons_allowables.get(icon_name, True)
+def _change_click(_button, sbox):
+    allowed = sbox._change_icon._allowed
     new_allowed = _next_allowable[allowed]
     sbox._control.set_sensitive(new_allowed is True)
-    _change_icon(new_allowed, icon)
+    _change_icon(new_allowed, sbox)
     if sbox.setting._device.persister:  # remember the new setting sensitivity
         sbox.setting._device.persister.set_sensitivity(sbox.setting.name, new_allowed)
     if allowed == settings.SENSITIVITY_IGNORE:  # update setting if it was being ignored
@@ -1000,37 +998,42 @@ def _change_click(button, sbox):
     return True
 
 
-def _change_icon(allowed, icon):
+def _change_icon(allowed, sbox):
     if allowed in _allowables_icons:
-        icon._allowed = allowed
-        icon.set_from_icon_name(_allowables_icons[allowed], Gtk.IconSize.LARGE_TOOLBAR)
-        icon.set_tooltip_text(_allowables_tooltips[allowed])
+        sbox._change_icon._allowed = allowed
+        sbox._change_icon.set_from_icon_name(_allowables_icons[allowed], Gtk.IconSize.BUTTON)
+        sbox._change.set_tooltip_text(_allowables_tooltips[allowed])
+        sbox._change.get_accessible().set_name(f"{sbox.setting.label} — {_allowables_tooltips[allowed]}")
 
 
 def _create_sbox(s, _device):
     if not s.display:
         return
-    sbox = Gtk.HBox(homogeneous=False, spacing=6)
+    sbox = Gtk.HBox(homogeneous=False, spacing=8)
+    sbox.set_margin_start(10)
+    sbox.set_margin_end(6)
+    sbox.set_margin_top(3)
+    sbox.set_margin_bottom(3)
     sbox.setting = s
     sbox.kind = s.kind
     if s.description:
         sbox.set_tooltip_text(s.description)
-    lbl = Gtk.Label(label=s.label)
+    lbl = Gtk.Label(label=s.label, xalign=0, wrap=True)
     label = Gtk.EventBox()
     label.add(lbl)
+    sbox._label = label
     spinner = Gtk.Spinner()
     spinner.set_tooltip_text(_("Working") + "...")
     sbox._spinner = spinner
     failed = Gtk.Image.new_from_icon_name("dialog-warning", Gtk.IconSize.SMALL_TOOLBAR)
     failed.set_tooltip_text(_("Read/write operation failed."))
     sbox._failed = failed
-    change_icon = Gtk.Image.new_from_icon_name("changes-prevent", Gtk.IconSize.LARGE_TOOLBAR)
-    sbox._change_icon = change_icon
-    _change_icon(False, change_icon)
+    sbox._change_icon = Gtk.Image()
     change = Gtk.Button()
+    sbox._change = change
     change.set_relief(Gtk.ReliefStyle.NONE)
-    change.add(change_icon)
-    change.set_sensitive(True)
+    change.add(sbox._change_icon)
+    _change_icon(False, sbox)
     change.connect(GtkSignal.CLICKED.value, _change_click, sbox)
 
     editor_path = getattr(s, "editor_class", None)
@@ -1073,6 +1076,7 @@ def _create_sbox(s, _device):
         return None
 
     control.set_sensitive(False)  # the first read will enable it
+    lbl.set_mnemonic_widget(control)
     control.layout(sbox, label, change, spinner, failed)
     sbox._control = control
     sbox.show_all()
@@ -1088,7 +1092,7 @@ def _update_setting_item(sbox, value, is_online=True, sensitive=True, null_okay=
     can_function = not _gate_blocks(sbox.setting._device, name)
     if value is None and not null_okay:
         sbox._control.set_sensitive(sensitive is True and can_function)
-        _change_icon(sensitive, sbox._change_icon)
+        _change_icon(sensitive, sbox)
         sbox._failed.set_visible(is_online)
         return
     sbox._failed.set_visible(False)
@@ -1098,7 +1102,7 @@ def _update_setting_item(sbox, value, is_online=True, sensitive=True, null_okay=
     except TypeError as e:
         logger.warning("%s: error setting control value (%s): %s", sbox.setting.name, sbox.setting._device, repr(e))
     sbox._control.set_sensitive(sensitive is True and can_function)
-    _change_icon(sensitive, sbox._change_icon)
+    _change_icon(sensitive, sbox)
     # rgb_control / rgb_zone_* gate per-key; headset_led_control and the
     # headset-onboard-effect gate the per-zone row — re-evaluate on a change.
     if name in ("rgb_control", "headset_led_control", "headset-onboard-effect") or name.startswith("rgb_zone_"):
@@ -1112,43 +1116,119 @@ def _disable_listbox_highlight_bg(lb):
         child.override_background_color(Gtk.StateFlags.PRELIGHT, colour)
 
 
-# config panel
-_box = None
+def _matches(setting, terms):
+    """Match translated text as well as the name used by solaar config."""
+    if not terms:
+        return True
+    text = f"{setting.label} {setting.name} {setting.description or ''}".casefold()
+    return all(term in text for term in terms)
+
+
+class _SettingsPanel(Gtk.Box):
+    def __init__(self):
+        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        self.device_id = None
+        self._current = set()
+        self._slider_labels = Gtk.SizeGroup(mode=Gtk.SizeGroupMode.HORIZONTAL)
+        self.search = Gtk.SearchEntry()
+        self.search.set_placeholder_text(_("Search settings"))
+        self.search.get_accessible().set_name(_("Search settings"))
+        self.search.set_tooltip_text(_("Search settings (Ctrl+F)"))
+        self.search.connect("stop-search", lambda entry: entry.set_text(""))
+        self.search.connect("changed", self._filter)
+
+        self._count = Gtk.Label()
+        self._count.get_style_context().add_class(Gtk.STYLE_CLASS_DIM_LABEL)
+        self._toolbar = Gtk.Box(spacing=12)
+        self._toolbar.pack_start(self.search, True, True, 0)
+        self._toolbar.pack_end(self._count, False, False, 0)
+        self.pack_start(self._toolbar, False, False, 0)
+
+        self.rows = Gtk.ListBox()
+        self.rows.set_selection_mode(Gtk.SelectionMode.NONE)
+        self.rows.set_header_func(self._separator)
+        self._empty = Gtk.Label()
+        self._empty.get_style_context().add_class(Gtk.STYLE_CLASS_DIM_LABEL)
+        self.rows.set_placeholder(self._empty)
+        self._empty.show()
+        self._scroll = Gtk.ScrolledWindow()
+        self._scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        self._scroll.set_shadow_type(Gtk.ShadowType.IN)
+        self._scroll.set_min_content_height(150)
+        self._scroll.add(self.rows)
+        self.pack_start(self._scroll, True, True, 0)
+
+    @staticmethod
+    def _separator(row, before):
+        if before is None:
+            row.set_header(None)
+        elif row.get_header() is None:
+            row.set_header(Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL))
+
+    def add_setting(self, sbox):
+        row = Gtk.ListBoxRow(activatable=False, selectable=False, can_focus=False)
+        row.set_no_show_all(True)
+        row.add(sbox)
+        self.rows.add(row)
+
+    def show_device(self, device_id, is_online, controls):
+        changed = self.device_id != device_id
+        self.device_id = device_id
+        for sbox in self._current - controls:
+            sbox.get_parent().hide()
+            if sbox.kind == settings.Kind.RANGE:
+                self._slider_labels.remove_widget(sbox._label)
+        for sbox in controls - self._current:
+            if sbox.kind == settings.Kind.RANGE:
+                self._slider_labels.add_widget(sbox._label)
+        self._current = controls
+        self.rows.set_sensitive(is_online)
+        self._toolbar.set_visible(bool(controls))
+        self._empty.set_text(_("No matching settings") if controls else _("No settings available for this device"))
+        if changed:
+            if self.search.get_text():
+                self.search.set_text("")  # emits changed
+                return
+            self._scroll.get_vadjustment().set_value(0)
+        self._filter()
+
+    def _filter(self, entry=None):
+        # Only change visibility. Settings reads and writes stay in their normal
+        # update paths, including while a row is hidden by the search.
+        terms = self.search.get_text().casefold().split()
+        shown = 0
+        for sbox in self._current:
+            visible = _matches(sbox.setting, terms)
+            sbox.get_parent().set_visible(visible)
+            shown += visible
+        total = len(self._current)
+        if terms:
+            self._count.set_text(_("%(shown)d of %(total)d") % {"shown": shown, "total": total})
+        else:
+            self._count.set_text(ngettext("%d setting", "%d settings", total) % total)
+        if entry is not None:
+            self._scroll.get_vadjustment().set_value(0)
+
+
+_panel = None
 _items = {}
 
 
 def create():
-    global _box
-    assert _box is None
-    _box = Gtk.VBox(homogeneous=False, spacing=4)
-    _box._last_device = None
-
-    config_scroll = Gtk.ScrolledWindow()
-    config_scroll.add(_box)
-    config_scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-    config_scroll.set_shadow_type(Gtk.ShadowType.NONE)  # was IN
-    config_scroll.set_size_request(0, 350)  # ask for enough vertical space for about eight settings
-
-    return config_scroll
+    global _panel
+    assert _panel is None
+    _panel = _SettingsPanel()
+    return _panel
 
 
 def update(device, is_online=None):
-    assert _box is not None
+    assert _panel is not None
     assert device
     device_id = (device.receiver.path if device.receiver else device.path, device.number)
     if is_online is None:
         is_online = bool(device.online)
 
-    # if the device changed since last update, clear the box first
-    if device_id != _box._last_device:
-        _box.set_visible(False)
-        _box._last_device = device_id
-
-    # hide controls belonging to other devices
-    for k, sbox in _items.items():
-        sbox = _items[k]
-        sbox.set_visible(k[0:2] == device_id)
-
+    controls = set()
     for s in device.settings:
         k = (device_id[0], device_id[1], s.name)
         if k in _items:
@@ -1159,29 +1239,31 @@ def update(device, is_online=None):
             if sbox is None:
                 continue
             _items[k] = sbox
-            _box.pack_start(sbox, False, False, 0)
+            _panel.add_setting(sbox)
+        controls.add(sbox)
         sensitive = device.persister.get_sensitivity(s.name) if device.persister else True
         _read_async(s, False, sbox, is_online, sensitive)
 
     _apply_rgb_gates(device)
-    _box.set_visible(True)
+    _panel.show_device(device_id, is_online, controls)
 
 
 def clean(device):
     """Remove the controls for a given device serial.
     Needed after the device has been unpaired.
     """
-    assert _box is not None
+    assert _panel is not None
     device_id = (device.receiver.path if device.receiver else device.path, device.number)
+    if _panel.device_id == device_id:
+        _panel.show_device(None, False, set())
     for k in list(_items.keys()):
         if k[0:2] == device_id:
-            _box.remove(_items[k])
-            del _items[k]
+            _panel.rows.remove(_items.pop(k).get_parent())
 
 
 def destroy():
-    global _box
-    _box = None
+    global _panel
+    _panel = None
     _items.clear()
 
 
