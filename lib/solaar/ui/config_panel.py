@@ -1000,20 +1000,19 @@ def _change_click(_button, sbox):
 
 def _change_icon(allowed, sbox):
     if allowed in _allowables_icons:
+        previous = getattr(sbox._change_icon, "_allowed", None)
         sbox._change_icon._allowed = allowed
         sbox._change_icon.set_from_icon_name(_allowables_icons[allowed], Gtk.IconSize.BUTTON)
         sbox._change.set_tooltip_text(_allowables_tooltips[allowed])
         sbox._change.get_accessible().set_name(f"{sbox.setting.label} — {_allowables_tooltips[allowed]}")
+        if previous is not None and previous != allowed and _panel is not None:
+            _panel.lock_changed(sbox)
 
 
-def _create_sbox(s, _device):
+def _create_sbox(s, sensitive):
     if not s.display:
         return
     sbox = Gtk.HBox(homogeneous=False, spacing=8)
-    sbox.set_margin_start(10)
-    sbox.set_margin_end(6)
-    sbox.set_margin_top(3)
-    sbox.set_margin_bottom(3)
     sbox.setting = s
     sbox.kind = s.kind
     if s.description:
@@ -1033,7 +1032,7 @@ def _create_sbox(s, _device):
     sbox._change = change
     change.set_relief(Gtk.ReliefStyle.NONE)
     change.add(sbox._change_icon)
-    _change_icon(False, sbox)
+    _change_icon(sensitive if sensitive in _allowables_icons else False, sbox)
     change.connect(GtkSignal.CLICKED.value, _change_click, sbox)
 
     editor_path = getattr(s, "editor_class", None)
@@ -1116,17 +1115,20 @@ def _disable_listbox_highlight_bg(lb):
         child.override_background_color(Gtk.StateFlags.PRELIGHT, colour)
 
 
-def _matches(setting, terms):
+def _matches(setting, terms, *, include_description=True):
     """Match translated text as well as the name used by solaar config."""
     if not terms:
         return True
-    text = f"{setting.label} {setting.name} {setting.description or ''}".casefold()
+    text = f"{setting.label} {setting.name}"
+    if include_description and setting.description:
+        text += f" {setting.description}"
+    text = text.casefold()
     return all(term in text for term in terms)
 
 
 class _SettingsPanel(Gtk.Box):
     def __init__(self):
-        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         self.device_id = None
         self._current = set()
         self._slider_labels = Gtk.SizeGroup(mode=Gtk.SizeGroupMode.HORIZONTAL)
@@ -1135,26 +1137,51 @@ class _SettingsPanel(Gtk.Box):
         self.search.get_accessible().set_name(_("Search settings"))
         self.search.set_tooltip_text(_("Search settings (Ctrl+F)"))
         self.search.connect("stop-search", lambda entry: entry.set_text(""))
-        self.search.connect("changed", self._filter)
+        self._search_changed = self.search.connect("changed", self._filter)
 
-        self._count = Gtk.Label()
-        self._count.get_style_context().add_class(Gtk.STYLE_CLASS_DIM_LABEL)
-        self._toolbar = Gtk.Box(spacing=12)
-        self._toolbar.pack_start(self.search, True, True, 0)
-        self._toolbar.pack_end(self._count, False, False, 0)
+        self._lock_filters = (
+            (None, _("All settings")),
+            (True, _("Unlocked")),
+            (False, _("Locked")),
+            (settings.SENSITIVITY_IGNORE, _("Ignored")),
+        )
+        self._locks = Gtk.ComboBoxText()
+        for _state, title in self._lock_filters:
+            self._locks.append_text(title)
+        self._locks.set_active(0)
+        self._locks.set_tooltip_text(_("Filter by lock state"))
+        self._locks.get_accessible().set_name(_("Filter by lock state"))
+        self._lock_changed = self._locks.connect("changed", self._filter)
+
+        self._descriptions = Gtk.CheckButton(label=_("Show descriptions"))
+        self._descriptions.connect("toggled", lambda _button: self._filter())
+        self._count = Gtk.Label(xalign=0)
+        heading = Gtk.Box(spacing=8)
+        heading.pack_start(self._count, True, True, 0)
+        heading.pack_end(self._descriptions, False, False, 0)
+        filters = Gtk.Box(spacing=8)
+        filters.pack_start(self.search, True, True, 0)
+        filters.pack_end(self._locks, False, False, 0)
+        self._toolbar = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        self._toolbar.add(heading)
+        self._toolbar.add(filters)
         self.pack_start(self._toolbar, False, False, 0)
 
         self.rows = Gtk.ListBox()
         self.rows.set_selection_mode(Gtk.SelectionMode.NONE)
         self.rows.set_header_func(self._separator)
-        self._empty = Gtk.Label()
-        self._empty.get_style_context().add_class(Gtk.STYLE_CLASS_DIM_LABEL)
-        self.rows.set_placeholder(self._empty)
-        self._empty.show()
+        placeholder = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10, valign=Gtk.Align.CENTER)
+        self._empty = Gtk.Label(wrap=True)
+        self._clear = Gtk.Button(label=_("Clear filters"), halign=Gtk.Align.CENTER)
+        self._clear.connect("clicked", self._clear_filters)
+        placeholder.add(self._empty)
+        placeholder.add(self._clear)
+        self.rows.set_placeholder(placeholder)
+        placeholder.show_all()
         self._scroll = Gtk.ScrolledWindow()
         self._scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-        self._scroll.set_shadow_type(Gtk.ShadowType.IN)
-        self._scroll.set_min_content_height(150)
+        self._scroll.get_style_context().add_class("settings-scroll")
+        self._scroll.set_min_content_height(120)
         self._scroll.add(self.rows)
         self.pack_start(self._scroll, True, True, 0)
 
@@ -1168,44 +1195,78 @@ class _SettingsPanel(Gtk.Box):
     def add_setting(self, sbox):
         row = Gtk.ListBoxRow(activatable=False, selectable=False, can_focus=False)
         row.set_no_show_all(True)
-        row.add(sbox)
+        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, margin_start=12, margin_end=8, margin_top=5, margin_bottom=5)
+        content.add(sbox)
+        description = Gtk.Label(xalign=0, wrap=True, margin_top=2, margin_bottom=4, margin_end=8)
+        description.get_style_context().add_class("setting-description")
+        content.add(description)
+        content.show()
+        row.add(content)
+        row.sbox = sbox
+        row.description = description
         self.rows.add(row)
 
-    def show_device(self, device_id, is_online, controls):
+    def show_device(self, device_id, is_online, rows):
         changed = self.device_id != device_id
         self.device_id = device_id
-        for sbox in self._current - controls:
-            sbox.get_parent().hide()
-            if sbox.kind == settings.Kind.RANGE:
-                self._slider_labels.remove_widget(sbox._label)
-        for sbox in controls - self._current:
-            if sbox.kind == settings.Kind.RANGE:
-                self._slider_labels.add_widget(sbox._label)
-        self._current = controls
-        self.rows.set_sensitive(is_online)
-        self._toolbar.set_visible(bool(controls))
-        self._empty.set_text(_("No matching settings") if controls else _("No settings available for this device"))
+        for row in self._current - rows:
+            row.hide()
+            if row.sbox.kind == settings.Kind.RANGE:
+                self._slider_labels.remove_widget(row.sbox._label)
+        for row in rows - self._current:
+            if row.sbox.kind == settings.Kind.RANGE:
+                self._slider_labels.add_widget(row.sbox._label)
+        self._current = rows
+        for row in rows:
+            row.sbox.set_sensitive(is_online)
+            row.description.set_text(row.sbox.setting.description or "")
+        self._toolbar.set_visible(bool(rows))
+        self._clear.set_visible(bool(rows))
+        self._empty.set_text(_("No matching settings") if rows else _("No settings available for this device"))
         if changed:
-            if self.search.get_text():
-                self.search.set_text("")  # emits changed
-                return
-            self._scroll.get_vadjustment().set_value(0)
+            self._clear_filters()
+        else:
+            self._filter()
+
+    def _clear_filters(self, button=None):
+        with self._locks.handler_block(self._lock_changed), self.search.handler_block(self._search_changed):
+            self._locks.set_active(0)
+            self.search.set_text("")
+        self._scroll.get_vadjustment().set_value(0)
         self._filter()
+        if button is not None:
+            self.search.grab_focus()
+
+    def lock_changed(self, sbox):
+        if self._locks.get_active() and sbox.get_ancestor(Gtk.ListBoxRow) in self._current:
+            self._filter()
 
     def _filter(self, entry=None):
         # Only change visibility. Settings reads and writes stay in their normal
         # update paths, including while a row is hidden by the search.
         terms = self.search.get_text().casefold().split()
+        lock, _title = self._lock_filters[self._locks.get_active()]
+        descriptions = self._descriptions.get_active()
         shown = 0
-        for sbox in self._current:
-            visible = _matches(sbox.setting, terms)
-            sbox.get_parent().set_visible(visible)
-            shown += visible
+        for row in self._current:
+            setting = row.sbox.setting
+            matches_lock = lock is None or row.sbox._change_icon._allowed == lock
+            visible = matches_lock and _matches(setting, terms)
+            row.set_visible(visible)
+            if visible:
+                # Reveal the help text when it explains a search result.
+                show_help = descriptions or not _matches(setting, terms, include_description=False)
+                row.description.set_visible(bool(setting.description) and show_help)
+                shown += 1
         total = len(self._current)
-        if terms:
-            self._count.set_text(_("%(shown)d of %(total)d") % {"shown": shown, "total": total})
+        if terms or lock is not None:
+            count = ngettext("%(shown)d of %(total)d setting", "%(shown)d of %(total)d settings", total) % {
+                "shown": shown,
+                "total": total,
+            }
         else:
-            self._count.set_text(ngettext("%d setting", "%d settings", total) % total)
+            count = ngettext("%d setting", "%d settings", total) % total
+        self._count.set_markup(f"<b>{GLib.markup_escape_text(count)}</b>")
         if entry is not None:
             self._scroll.get_vadjustment().set_value(0)
 
@@ -1228,24 +1289,24 @@ def update(device, is_online=None):
     if is_online is None:
         is_online = bool(device.online)
 
-    controls = set()
+    rows = set()
     for s in device.settings:
         k = (device_id[0], device_id[1], s.name)
+        sensitive = device.persister.get_sensitivity(s.name) if device.persister else True
         if k in _items:
             sbox = _items[k]
             sbox.setting = s  # use setting from current version of device
         else:
-            sbox = _create_sbox(s, device)
+            sbox = _create_sbox(s, sensitive)
             if sbox is None:
                 continue
             _items[k] = sbox
             _panel.add_setting(sbox)
-        controls.add(sbox)
-        sensitive = device.persister.get_sensitivity(s.name) if device.persister else True
+        rows.add(sbox.get_ancestor(Gtk.ListBoxRow))
         _read_async(s, False, sbox, is_online, sensitive)
 
     _apply_rgb_gates(device)
-    _panel.show_device(device_id, is_online, controls)
+    _panel.show_device(device_id, is_online, rows)
 
 
 def clean(device):
@@ -1258,7 +1319,7 @@ def clean(device):
         _panel.show_device(None, False, set())
     for k in list(_items.keys()):
         if k[0:2] == device_id:
-            _panel.rows.remove(_items.pop(k).get_parent())
+            _panel.rows.remove(_items.pop(k).get_ancestor(Gtk.ListBoxRow))
 
 
 def destroy():

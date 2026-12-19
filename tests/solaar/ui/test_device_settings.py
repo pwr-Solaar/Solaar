@@ -44,6 +44,7 @@ def _device(path):
         codename="Mouse",
         kind="mouse",
         receiver=None,
+        isDevice=True,
         bluetooth=True,
         online=True,
         link_encrypted=None,
@@ -70,7 +71,7 @@ def panel(mocker):
 
 
 def _visible(panel):
-    return [row.get_child() for row in panel.rows.get_children() if row.get_visible()]
+    return [row.sbox for row in panel.rows.get_children() if row.get_visible()]
 
 
 def test_filter_only_changes_visibility(panel):
@@ -98,9 +99,11 @@ def test_refresh_switch_and_unpair(panel):
     second.settings[1].display = False
     window.update(first)
     panel.search.set_text("thumb")
+    panel._locks.set_active(1)
     first.online = False
     window.update(first)
     assert panel.search.get_text() == "thumb"
+    assert panel._locks.get_active() == 1
     assert panel.search.is_sensitive()
     assert len(_visible(panel)) == 1
     assert not _visible(panel)[0].is_sensitive()
@@ -108,6 +111,7 @@ def test_refresh_switch_and_unpair(panel):
     window.update(second)
     window.select(second.path, second.number)
     assert panel.search.get_text() == ""
+    assert panel._locks.get_active() == 0
     assert [box.setting for box in _visible(panel)] == second.settings[:1]
     config_panel.clean(first)
     assert len(panel.rows.get_children()) == 1
@@ -128,6 +132,115 @@ def test_lock_button_tracks_the_setting_while_filtered(panel):
         assert thumb.setting.label in thumb._change.get_accessible().get_name()
         assert thumb._change.get_tooltip_text() == config_panel._allowables_tooltips[state]
     config_panel._write_async.assert_not_called()
+
+
+def test_lock_filter_follows_user_changes_and_delayed_reads(panel, mocker):
+    device = _device("mouse")
+    device.persister = mocker.Mock()
+    device.persister.get_sensitivity.side_effect = [True, settings.SENSITIVITY_IGNORE]
+    window.update(device)
+    scroll, thumb = _visible(panel)
+    panel._locks.set_active(3)
+    assert _visible(panel) == [thumb]
+    panel._locks.set_active(1)
+    assert _visible(panel) == [scroll]
+    scroll._change.clicked()
+    assert not _visible(panel)
+    panel._locks.set_active(2)
+    assert _visible(panel) == [scroll]
+    config_panel._update_setting_item(thumb, True, sensitive=False)
+    assert _visible(panel) == [scroll, thumb]
+    panel.search.set_text("thumb")
+    assert _visible(panel) == [thumb]
+    device.persister.set_sensitivity.assert_called_once_with(scroll.setting.name, False)
+    assert config_panel._read_async.call_count == 2
+    config_panel._write_async.assert_not_called()
+
+
+def test_inline_descriptions_explain_search_matches(panel):
+    device = _device("mouse")
+    device.settings[0].description = "Use <smooth> scrolling & gestures"
+    window.update(device)
+    scroll, thumb = panel.rows.get_children()
+    panel.search.set_text("wheel")
+    assert not scroll.description.get_visible()
+    panel.search.set_text("wheel GESTURES")
+    assert _visible(panel) == [scroll.sbox]
+    assert scroll.description.get_visible()
+    assert scroll.description.get_text() == device.settings[0].description
+    panel.search.emit("stop-search")
+    assert not scroll.description.get_visible()
+    panel._descriptions.set_active(True)
+    assert scroll.description.get_visible()
+    assert not thumb.description.get_visible()
+    config_panel._write_async.assert_not_called()
+
+
+def test_clear_filters_works_offline_without_enabling_controls(panel):
+    device = _device("mouse")
+    device.online = False
+    window.update(device)
+    panel._locks.set_active(3)
+    panel.search.set_text("thumb")
+    assert not _visible(panel)
+    assert panel._clear.is_sensitive()
+    panel._clear.clicked()
+    assert panel.search.get_text() == ""
+    assert panel._locks.get_active() == 0
+    assert len(_visible(panel)) == 2
+    assert all(not box.is_sensitive() for box in _visible(panel))
+    assert not window._info._unpair.get_visible()
+    assert config_panel._read_async.call_count == 2
+    config_panel._write_async.assert_not_called()
+
+
+def test_receiver_slots_and_pairing_limits(panel, mocker):
+    receiver = mocker.MagicMock(kind=None, path="receiver", isDevice=False, max_devices=6, re_pairs=False)
+    receiver.name = "Bolt Receiver"
+    receiver.__len__.return_value = 2
+    receiver.pairing.lock_open = False
+    receiver.remaining_pairings.return_value = 0
+    window.update(receiver)
+    window.select(receiver.path)
+    view = window._info._receiver
+    assert view._slots.get_value() == 2
+    assert view._slots.get_max_value() == 6
+    assert not view._pair.get_sensitive()
+    receiver.remaining_pairings.assert_called_once_with()
+    receiver.remaining_pairings.return_value = None
+    window.update(receiver)
+    assert view._pair.get_sensitive()
+    pair = mocker.patch.object(window.action, "pair")
+    view._pair.clicked()
+    pair.assert_called_once_with(window._window, receiver)
+    receiver.pairing.lock_open = True
+    window.update(receiver)
+    assert not view._pair.get_sensitive()
+    assert view._scanning.get_visible()
+    assert view._spinner.get_property("active")
+    receiver.pairing.lock_open = False
+    receiver.max_devices = 2
+    window.update(receiver)
+    assert not view._pair.get_sensitive()
+    receiver.re_pairs = True
+    receiver.max_devices = 0
+    window.update(receiver)
+    assert not view._slots.get_visible()
+    assert view._pair.get_sensitive()
+
+
+def test_sidebar_escapes_device_names_and_tracks_connection(panel):
+    device = _device("mouse")
+    device.codename = device.name
+    window.update(device)
+    model, item = window._tree.get_selection().get_selected()
+    cell = window.Gtk.CellRendererText()
+    window._device_name(None, cell, model, item)
+    assert cell.get_property("text") == f"{device.name}\nBluetooth"
+    device.online = False
+    window.update(device)
+    window._device_name(None, cell, model, item)
+    assert cell.get_property("text") == f"{device.name}\n{_('Offline')}"
 
 
 def test_battery_meter_tracks_available_data(panel):
