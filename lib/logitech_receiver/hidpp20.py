@@ -1139,22 +1139,41 @@ class Gestures:
 
 
 class Backlight:
-    """Information about the current settings of x1982 Backlight2 v3, but also works for previous versions"""
+    """Information about the current settings of x1982 Backlight2 v3/v4, and also works for previous versions"""
 
     def __init__(self, device):
         response = device.feature_request(SupportedFeature.BACKLIGHT2, 0x00)
         if not response:
             raise exceptions.FeatureCallError(msg="No reply from device.")
         self.device = device
+        self.version = device.features.get_feature_version(SupportedFeature.BACKLIGHT2) or 0
         self.enabled, self.options, supported, effects, self.level, self.dho, self.dhi, self.dpow = struct.unpack(
             "<BBBHBHHH", response[:12]
         )
+        self.d_v4 = struct.unpack("<H", response[12:14])[0] if len(response) >= 14 else 0
         self.auto_supported = supported & 0x08
         self.temp_supported = supported & 0x10
         self.perm_supported = supported & 0x20
         self.mode = (self.options >> 3) & 0x03
 
     def write(self):
+        if self.version >= 4:
+            self.options = (self.options & ~0x18) | ((self.mode & 0x03) << 3)
+            duration = self.d_v4 or self.dhi or self.dho or 1
+            self.dho = self.dhi = self.dpow = self.d_v4 = duration
+            level = self.level if (self.mode == 0x3 or not (self.auto_supported or self.perm_supported)) else 0
+            data_bytes = struct.pack(
+                "<BBBBHHHH4x",
+                int(bool(self.enabled)),
+                self.options,
+                0xFF,
+                level,
+                duration,
+                duration,
+                duration,
+                duration,
+            )
+            return self.device.feature_request(SupportedFeature.BACKLIGHT2, 0x10, data_bytes)
         self.options = (self.options & 0x07) | (self.mode << 3)
         level = self.level if self.mode == 0x3 else 0
         data_bytes = struct.pack("<BBBBHHH", self.enabled, self.options, 0xFF, level, self.dho, self.dhi, self.dpow)

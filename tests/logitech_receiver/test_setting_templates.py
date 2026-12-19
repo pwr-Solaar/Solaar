@@ -168,6 +168,11 @@ simple_tests = [
         fake_hidpp.Response("0118FF00200040001000", 0x0410, "0118FF00200040001000"),
     ),
     Setup(
+        FeatureTest(settings_templates.Backlight2DurationHandsOut, 15, 60, version=0x04),
+        fake_hidpp.Response("012545030002030006003C0006000000", 0x0400),
+        fake_hidpp.Response("00000000000000000000000000000000", 0x0410, "0125FF020C000C000C000C0000000000"),
+    ),
+    Setup(
         FeatureTest(settings_templates.Backlight3, 0x50, 0x70),
         fake_hidpp.Response("50", 0x0410),
         fake_hidpp.Response("70", 0x0420, "007009"),
@@ -394,6 +399,19 @@ simple_tests = [
         fake_hidpp.Response("011830000000000000000000", 0x0400),
         fake_hidpp.Response("05", 0x0420),
         fake_hidpp.Response("01180102000000000000", 0x0410, "0118FF02000000000000"),
+    ),
+    Setup(
+        FeatureTest(settings_templates.Backlight2, 0xFF, 0x00, version=0x04),
+        common.NamedInts(Disabled=0xFF, Enabled=0x00),
+        fake_hidpp.Response("002545030000030006003C0006000000", 0x0400),
+        fake_hidpp.Response("00000000000000000000000000000000", 0x0410, "0125FF00060006000600060000000000"),
+    ),
+    Setup(
+        FeatureTest(settings_templates.Backlight2Level, 0, 2, version=0x04),
+        [0, 7],
+        fake_hidpp.Response("012545030000030006003C0006000000", 0x0400),
+        fake_hidpp.Response("08000000030006003C00060000000000", 0x0420),
+        fake_hidpp.Response("00000000000000000000000000000000", 0x0410, "0125FF02060006000600060000000000"),
     ),
     Setup(
         FeatureTest(settings_templates.OnboardProfiles, 0, 1, offset=0x0C),

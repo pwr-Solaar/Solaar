@@ -658,6 +658,52 @@ def test_Backlight():
     assert result is not None
 
 
+responses_backlight_v4 = [
+    fake_hidpp.Response("002545030000030006003C0006000000", 0x0400),
+    fake_hidpp.Response(
+        "00000000000000000000000000000000",
+        0x0410,
+        "0125FF02060006000600060000000000",
+    ),
+    fake_hidpp.Response(
+        "00000000000000000000000000000000",
+        0x0410,
+        "0025FF02060006000600060000000000",
+    ),
+]
+
+device_backlight_v4 = fake_hidpp.Device(
+    "BACKLIGHT_V4",
+    responses=responses_backlight_v4,
+    feature=hidpp20_constants.SupportedFeature.BACKLIGHT2,
+    version=4,
+)
+
+
+def test_Backlight_v4():
+    backlight = _hidpp20.get_backlight(device_backlight_v4)
+
+    assert backlight
+    assert backlight.version == 4
+    assert backlight.options == 0x25
+    assert not backlight.auto_supported
+    assert not backlight.temp_supported
+    assert not backlight.perm_supported
+    assert backlight.dho == 0x0003
+    assert backlight.dhi == 0x0006
+    assert backlight.dpow == 0x003C
+    assert backlight.d_v4 == 0x0006
+
+    backlight.enabled = True
+    backlight.level = 2
+    assert backlight.write() is not None
+    assert backlight.options == 0x25
+    assert backlight.dho == backlight.dhi == backlight.dpow == backlight.d_v4 == 0x0006
+
+    backlight.enabled = False
+    assert backlight.write() is not None
+
+
 @pytest.mark.parametrize(
     "hex, ID, color, speed, period, intensity, ramp, form",
     [
