@@ -404,7 +404,10 @@ class Backlight2Duration(settings.Setting):
             backlight = device.backlight
             new_duration = (int.from_bytes(data_bytes, byteorder="big") + 4) // 5  # use ceiling in 5-second units
             if new_duration != getattr(backlight, self.field):
-                setattr(backlight, self.field, new_duration)
+                if backlight.version >= 4:
+                    backlight.dho = backlight.dhi = backlight.dpow = backlight.d_v4 = new_duration
+                else:
+                    setattr(backlight, self.field, new_duration)
                 backlight.write()
             return True
 
