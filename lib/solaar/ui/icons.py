@@ -24,6 +24,10 @@ import solaar.gtk as gtk
 logger = logging.getLogger(__name__)
 
 LARGE_SIZE = Gtk.IconSize.DIALOG  # was 64
+# Pixel size for icon files handed to external programs (the notification daemon).
+# Gtk.IconTheme.lookup_icon takes pixels, not a Gtk.IconSize: passing LARGE_SIZE (6)
+# picked the smallest raster available, e.g. a 16x16 PNG, which then shows up blurry.
+FILE_SIZE = 128
 TRAY_INIT = "solaar-init"
 TRAY_OKAY = "solaar"
 TRAY_ATTENTION = "solaar-attention"
@@ -142,7 +146,7 @@ def device_icon_set(name="_", kind=None):
     return icon_set
 
 
-def device_icon_file(name, kind=None, size=LARGE_SIZE):
+def device_icon_file(name, kind=None, size=FILE_SIZE):
     icon_name = device_icon_name(name, kind)
     return _default_theme.lookup_icon(icon_name, size, 0).get_filename() if icon_name is not None else None
 
@@ -156,7 +160,7 @@ def device_icon_name(name, kind=None):
             return n
 
 
-def icon_file(name, size=LARGE_SIZE):
+def icon_file(name, size=FILE_SIZE):
     _init_icon_paths()
     # has_icon() somehow returned False while lookup_icon returns non-None.
     # I guess it happens because share/solaar/icons/ has no hicolor and resolution subdirs
