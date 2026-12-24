@@ -1,8 +1,11 @@
 import threading
 
+from unittest import mock
+
 import pytest
 
 from logitech_receiver import base
+from logitech_receiver import device
 from logitech_receiver import exceptions
 from logitech_receiver import listener
 
@@ -154,3 +157,30 @@ def test_handle_untouched_when_lock_not_acquired(monkeypatch):
 
     assert hidapi_mock.written_handles == []
     assert hidapi_mock.closed_handles == []
+
+
+def test_centurion_handle_usable_after_failed_write(monkeypatch):
+    native_handle = 1000
+    hidapi_mock = HidapiMock()
+    monkeypatch.setattr(base, "hidapi", hidapi_mock)
+    monkeypatch.setitem(base._centurion_handles, native_handle, base.CenturionHandleState())
+
+    hidapi_mock.is_write_failing = True
+    with pytest.raises(exceptions.NoReceiver):
+        base.write_centurion_cpl(native_handle, b"\x00")
+
+    assert hidapi_mock.closed_handles == []
+
+
+def test_centurion_bridge_request_skipped_when_lock_not_acquired(monkeypatch):
+    native_handle = 1000
+    hidapi_mock = HidapiMock()
+    monkeypatch.setattr(base, "hidapi", hidapi_mock)
+    monkeypatch.setattr(base, "handle_lock", lambda _handle: BusyLockMock())
+    monkeypatch.setitem(base._centurion_handles, native_handle, base.CenturionHandleState())
+    centurion_device = mock.Mock(
+        centurion=True, _centurion_bridge_index=1, handle=native_handle, _BRIDGE_FIRST_CHUNK=50, _BRIDGE_CONT_CHUNK=50
+    )
+
+    assert device.Device.centurion_bridge_request(centurion_device, 1, no_reply=True) is None
+    assert hidapi_mock.written_handles == []
