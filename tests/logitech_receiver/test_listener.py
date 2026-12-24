@@ -133,3 +133,44 @@ def test_events_listener_retries_start(monkeypatch, failed_start_count, expected
     assert events_listener.stop_count == 1
     assert is_closed_by_listener == is_receiver_closed
     assert hidapi_mock.closed_handles == [1000]
+
+
+def test_requests_return_none_when_reopen_fails(monkeypatch):
+    def raise_open_error(_path):
+        raise OSError("Device is gone")
+
+    monkeypatch.setattr(base, "hidapi", HidapiMock())
+    monkeypatch.setattr(base, "open_path", raise_open_error)
+    threaded_handle = listener._ThreadedHandle(threading.Thread(), "path", 1000)
+    replies = []
+
+    def send_requests():
+        replies.append(base.request(threaded_handle, 1, 0x0100))
+        replies.append(base.ping(threaded_handle, 1))
+
+    other_thread = threading.Thread(target=send_requests)
+    other_thread.start()
+    other_thread.join()
+    threaded_handle.close()
+
+    assert replies == [None, None]
+
+
+class BusyLockMock:
+    def acquire(self, timeout):
+        return False
+
+
+def test_handle_untouched_when_lock_not_acquired(monkeypatch):
+    hidapi_mock = HidapiMock()
+    monkeypatch.setattr(base, "hidapi", hidapi_mock)
+    monkeypatch.setattr(base, "handle_lock", lambda _handle: BusyLockMock())
+    monkeypatch.setattr(base, "_PING_TIMEOUT", 0)
+    threaded_handle = listener._ThreadedHandle(threading.Thread(), "path", 1000)
+
+    assert base.request(threaded_handle, 1, 0x0100, no_reply=True) is None
+    assert base.ping(threaded_handle, 1) is None
+    threaded_handle.close()
+
+    assert hidapi_mock.written_handles == []
+    assert hidapi_mock.closed_handles == []

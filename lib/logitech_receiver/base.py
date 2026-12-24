@@ -308,7 +308,7 @@ def write(handle, devnumber, data, long_message=False):
 
     :raises NoReceiver: if the receiver is no longer available, i.e. has
     been physically removed from the machine, or the kernel driver has been
-    unloaded. The handle will be closed automatically.
+    unloaded. The caller must close the handle.
     """
     # the data is padded to either 5 or 18 bytes
     assert data is not None
@@ -346,7 +346,7 @@ def read(handle, timeout=DEFAULT_TIMEOUT):
 
     :raises NoReceiver: if the receiver is no longer available, i.e. has
     been physically removed from the machine, or the kernel driver has been
-    unloaded. The handle will be closed automatically.
+    unloaded. The caller must close the handle.
     """
     reply = _read(handle, timeout)
     if reply:
@@ -384,7 +384,7 @@ def _read(handle, timeout) -> tuple[int, int, bytes]:
 
     :raises NoReceiver: if the receiver is no longer available, i.e. has
     been physically removed from the machine, or the kernel driver has been
-    unloaded. The handle will be closed automatically.
+    unloaded. The caller must close the handle.
     """
     try:
         # convert timeout to milliseconds, the hidapi expects it
@@ -463,7 +463,7 @@ def acquire_timeout(lock, handle, timeout):
     result = lock.acquire(timeout=timeout)
     try:
         if not result:
-            logger.error("lock on handle %d not acquired, probably due to timeout", int(handle))
+            logger.error("lock on handle %r not acquired, probably due to timeout", handle)
         yield result
     finally:
         if result:
@@ -501,7 +501,10 @@ def request(
     :param params: parameters for the feature call, 3 to 16 bytes.
     :returns: the reply data, or ``None`` if some error occurred. or no reply expected
     """
-    with acquire_timeout(handle_lock(handle), handle, 10.0):
+    with acquire_timeout(handle_lock(handle), handle, 10.0) as is_acquired:
+        if not is_acquired:
+            return None
+
         assert isinstance(request_id, int)
         if (devnumber != 0xFF or protocol >= 2.0) and request_id < 0x8000:
             # Always set the most significant bit (8) in SoftwareId,
@@ -618,7 +621,10 @@ def ping(handle, devnumber, long_message: bool = False):
     """
     if logger.isEnabledFor(logging.DEBUG):
         logger.debug("(%s) pinging device %d", handle, devnumber)
-    with acquire_timeout(handle_lock(handle), handle, 10.0):
+    with acquire_timeout(handle_lock(handle), handle, 10.0) as is_acquired:
+        if not is_acquired:
+            return None
+
         notifications_hook = getattr(handle, "notifications_hook", None)
         try:
             ihandle = int(handle)

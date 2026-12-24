@@ -47,7 +47,11 @@ class _ThreadedHandle:
         self._handles = [handle]
 
     def _open(self):
-        handle = base.open_path(self.path)
+        try:
+            handle = base.open_path(self.path)
+        except Exception as reason:
+            logger.error("%r failed to open new handle: %s", self, reason)
+            raise exceptions.NoReceiver(reason=reason) from reason
         if handle is None:
             logger.error("%r failed to open new handle", self)
         else:
@@ -60,7 +64,9 @@ class _ThreadedHandle:
     def close(self):
         if self._local:
             self._local = None
-            with base.acquire_timeout(base.handle_lock(self), self, 10.0):
+            with base.acquire_timeout(base.handle_lock(self), self, 10.0) as is_acquired:
+                if not is_acquired:
+                    return
                 handles, self._handles = self._handles, []
                 if logger.isEnabledFor(logging.DEBUG):
                     logger.debug("%r closing %s", self, handles)
