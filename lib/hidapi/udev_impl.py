@@ -201,10 +201,19 @@ def _match(action: str, device, filter_func: typing.Callable[[int, int, int, boo
         return d_info
 
 
+def _hid_property(device, name: str) -> str | None:
+    """Get a property of the HID parent of a hidraw device.
+
+    A device that is unplugged while it is being looked at has no HID parent any more.
+    """
+    hid_parent = device.find_parent("hid")
+    return hid_parent.get(name) if hid_parent is not None else None
+
+
 def find_paired_node(receiver_path: str, index: int, timeout: int):
     """Find the node of a device paired with a receiver"""
     context = pyudev.Context()
-    receiver_phys = pyudev.Devices.from_device_file(context, receiver_path).find_parent("hid").get("HID_PHYS")
+    receiver_phys = _hid_property(pyudev.Devices.from_device_file(context, receiver_path), "HID_PHYS")
 
     if not receiver_phys:
         return None
@@ -214,7 +223,7 @@ def find_paired_node(receiver_path: str, index: int, timeout: int):
     delta = time()
     while delta < timeout:
         for dev in context.list_devices(subsystem="hidraw"):
-            dev_phys = dev.find_parent("hid").get("HID_PHYS")
+            dev_phys = _hid_property(dev, "HID_PHYS")
             if dev_phys and dev_phys == phys:
                 return dev.device_node
         delta = time()
@@ -225,19 +234,19 @@ def find_paired_node(receiver_path: str, index: int, timeout: int):
 def find_paired_node_wpid(receiver_path: str, index: int):
     """Find the node of a device paired with a receiver, get wpid from udev"""
     context = pyudev.Context()
-    receiver_phys = pyudev.Devices.from_device_file(context, receiver_path).find_parent("hid").get("HID_PHYS")
+    receiver_phys = _hid_property(pyudev.Devices.from_device_file(context, receiver_path), "HID_PHYS")
 
     if not receiver_phys:
         return None
 
     phys = f"{receiver_phys}:{index}"  # noqa: E231
     for dev in context.list_devices(subsystem="hidraw"):
-        dev_phys = dev.find_parent("hid").get("HID_PHYS")
+        dev_phys = _hid_property(dev, "HID_PHYS")
         if dev_phys and dev_phys == phys:
             # get hid id like 0003:0000046D:00000065
-            hid_id = dev.find_parent("hid").get("HID_ID")
+            hid_id = _hid_property(dev, "HID_ID")
             # get wpid - last 4 symbols
-            udev_wpid = hid_id[-4:]
+            udev_wpid = hid_id[-4:] if hid_id else None
             return udev_wpid
 
     return None
