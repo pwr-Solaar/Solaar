@@ -8,6 +8,7 @@ if [ -z "${SOLAAR_RESOLVED_PATH}" ]; then
     echo "Error: '${SOLAAR_PATH}' not found" >&2
     exit 1
 fi
+echo "Using ${SOLAAR_RESOLVED_PATH}"
 
 LAUNCH_AGENT_DIR="${HOME}/Library/LaunchAgents"
 LAUNCH_AGENT_PLIST="${LAUNCH_AGENT_DIR}/io.github.pwr-solaar.solaar.plist"
