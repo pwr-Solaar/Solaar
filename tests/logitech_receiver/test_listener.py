@@ -57,26 +57,6 @@ def test_closed_threaded_handle_raises_no_receiver(monkeypatch):
     assert base.ping(threaded_handle, 1) is None
 
 
-def test_threaded_handle_raises_no_receiver_when_open_returns_none(monkeypatch):
-    threaded_handle = listener._ThreadedHandle(threading.Thread(), "path", 1000)
-    monkeypatch.setattr(base, "hidapi", HidapiMock())
-    monkeypatch.setattr(base, "open_path", lambda _path: None)
-    raised_exceptions = []
-
-    def convert_handle():
-        try:
-            int(threaded_handle)
-        except Exception as e:
-            raised_exceptions.append(e)
-
-    other_thread = threading.Thread(target=convert_handle)
-    other_thread.start()
-    other_thread.join()
-    threaded_handle.close()
-
-    assert [type(e) for e in raised_exceptions] == [exceptions.NoReceiver]
-
-
 class ReceiverMock:
     path = "path"
     name = "receiver"

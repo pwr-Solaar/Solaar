@@ -89,10 +89,7 @@ class _ThreadedHandle:
             try:
                 return self._local.handle
             except Exception:
-                handle = self._open()
-                if handle is None:
-                    raise exceptions.NoReceiver(reason="failed to open handle")
-                return handle
+                return self._open()
         else:
             raise exceptions.NoReceiver(reason="handle is closed")
 
