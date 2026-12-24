@@ -18,6 +18,7 @@
 import logging
 import queue
 import threading
+import time
 
 from . import base
 from . import exceptions
@@ -114,6 +115,9 @@ class _ThreadedHandle:
 # Forcibly closing the file handle on another thread does _not_ interrupt the read on Linux systems.
 _EVENT_READ_TIMEOUT = 1.0  # in seconds
 
+_START_ATTEMPT_COUNT = 30
+_START_RETRY_DELAY_SECONDS = 1.0
+
 
 class EventsListener(threading.Thread):
     """Listener thread for notifications from the Unifying Receiver.
@@ -138,9 +142,9 @@ class EventsListener(threading.Thread):
         self.receiver.handle = _ThreadedHandle(self, self.receiver.path, self.receiver.handle)
         if logger.isEnabledFor(logging.INFO):
             logger.info("started with %s (%d)", self.receiver, int(self.receiver.handle))
-        self.has_started()
+        self._start_with_retries()
 
-        if self.receiver.isDevice:  # ping (wired or BT) devices to see if they are really online
+        if self._active and self.receiver.isDevice:  # ping (wired or BT) devices to see if they are really online
             if self.receiver.ping():
                 self.receiver.changed(active=True, reason="initialization")
 
@@ -164,6 +168,21 @@ class EventsListener(threading.Thread):
 
         del self._queued_notifications
         self.has_stopped()
+
+    def _start_with_retries(self):
+        for attempt in range(1, _START_ATTEMPT_COUNT + 1):
+            try:
+                self.has_started()
+                return
+            except exceptions.NoReceiver as e:
+                logger.warning("%s: start attempt %d/%d failed: %s", self.receiver.name, attempt, _START_ATTEMPT_COUNT, e)
+            if not self._active:
+                return
+            if attempt < _START_ATTEMPT_COUNT:
+                time.sleep(_START_RETRY_DELAY_SECONDS)
+        logger.error("%s: failed to start, closing", self.receiver.name)
+        self.receiver.close()
+        self.stop()
 
     def stop(self):
         """Tells the listener to stop as soon as possible."""

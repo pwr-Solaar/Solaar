@@ -75,3 +75,61 @@ def test_threaded_handle_raises_no_receiver_when_open_returns_none(monkeypatch):
     threaded_handle.close()
 
     assert [type(e) for e in raised_exceptions] == [exceptions.NoReceiver]
+
+
+class ReceiverMock:
+    path = "path"
+    name = "receiver"
+    isDevice = False
+
+    def __init__(self):
+        self.handle = 1000
+
+    def close(self):
+        handle, self.handle = self.handle, None
+        if handle:
+            base.close(handle)
+
+
+class EventsListenerMock(listener.EventsListener):
+    def __init__(self, receiver, failed_start_count):
+        super().__init__(receiver, lambda _notification: None)
+        self.failed_start_count = failed_start_count
+        self.start_count = 0
+        self.stop_count = 0
+
+    def has_started(self):
+        self.start_count += 1
+        if self.start_count <= self.failed_start_count:
+            raise exceptions.NoReceiver(reason="write failed")
+        self.stop()
+
+    def has_stopped(self):
+        self.stop_count += 1
+
+
+@pytest.mark.parametrize(
+    "failed_start_count, expected_start_count, is_receiver_closed",
+    [
+        (0, 1, False),
+        (2, 3, False),
+        (100, listener._START_ATTEMPT_COUNT, True),
+    ],
+)
+def test_events_listener_retries_start(monkeypatch, failed_start_count, expected_start_count, is_receiver_closed):
+    hidapi_mock = HidapiMock()
+    monkeypatch.setattr(base, "hidapi", hidapi_mock)
+    monkeypatch.setattr(listener, "_START_RETRY_DELAY_SECONDS", 0, raising=False)
+    receiver = ReceiverMock()
+    events_listener = EventsListenerMock(receiver, failed_start_count)
+
+    events_listener.start()
+    events_listener.join(timeout=5)
+    is_closed_by_listener = receiver.handle is None
+    receiver.close()
+
+    assert not events_listener.is_alive()
+    assert events_listener.start_count == expected_start_count
+    assert events_listener.stop_count == 1
+    assert is_closed_by_listener == is_receiver_closed
+    assert hidapi_mock.closed_handles == [1000]
