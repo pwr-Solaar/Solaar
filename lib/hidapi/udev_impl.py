@@ -321,7 +321,8 @@ def open_path(device_path):
 
     :param device_path: the path of a ``DeviceInfo`` tuple returned by enumerate().
 
-    :returns: an opaque device handle, or ``None``.
+    :returns: an opaque device handle.
+    :raises OSError: if the device cannot be opened; permission errors are retried first.
     """
     assert device_path
     assert device_path.startswith("/dev/hidraw")
@@ -334,7 +335,7 @@ def open_path(device_path):
             return os.open(device_path, os.O_RDWR | os.O_SYNC)
         except OSError as e:
             logger.info("OPEN PATH FAILED %s ERROR %s %s", device_path, e.errno, e)
-            if e.errno == errno.EACCES:
+            if e.errno == errno.EACCES and retrycount < 3:
                 sleep(0.1)
             else:
                 raise e
