@@ -420,12 +420,12 @@ class TestBytesUI(ConditionUI):
                 TestBytesElement("minimum", _("minimum"), _global_min, _global_max),  # uint32
                 TestBytesElement("maximum", _("maximum"), _global_min, _global_max),
             ],
-            lambda e: _("bytes %(0)d to %(1)d, ranging from %(2)d to %(3)d" % {str(i): v for i, v in enumerate(e)}),
+            lambda e: _("bytes %(0)d to %(1)d, ranging from %(2)d to %(3)d") % {str(i): v for i, v in enumerate(e)},
         ),
         "mask": TestBytesMode(
             _("mask"),
             _common_elements + [TestBytesElement("mask", _("mask"), _global_min, _global_max)],
-            lambda e: _("bytes %(0)d to %(1)d, mask %(2)d" % {str(i): v for i, v in enumerate(e)}),
+            lambda e: _("bytes %(0)d to %(1)d, mask %(2)d") % {str(i): v for i, v in enumerate(e)},
         ),
     }
 

@@ -1297,6 +1297,7 @@ class ChangeHost(settings.Setting):
     label = _("Change Host")
     description = _("Switch connection to a different host")
     persist = False  # persisting this setting is harmful
+    translate_choices = False
     feature = _F.CHANGE_HOST
     rw_options = {"read_fnid": 0x00, "write_fnid": 0x10, "no_reply": True}
     choices_universe = common.NamedInts(**{"Host " + str(i + 1): i for i in range(3)})
@@ -2267,6 +2268,7 @@ class HeadsetActiveEQPreset(settings.Setting):
     name = "headset-eq-active-preset"
     label = _("EQ Preset")
     description = _("Switch the active EQ preset. Factory presets are read-only.")
+    translate_choices = False
     feature = _F.HEADSET_ADVANCED_PARA_EQ
     rw_options = {"read_fnid": 0x30, "write_fnid": 0x40, "prefix": b"\x00"}
     validator_class = settings_validator.ChoicesValidator

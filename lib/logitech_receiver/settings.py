@@ -61,6 +61,9 @@ class Setting:
     validator_class = None
     validator_options = {}
     display = True  # display setting in UI
+    # Set False for settings whose choice labels come from device/user data
+    # (e.g. EQ preset names or host names) and must not be passed through gettext.
+    translate_choices = True
     # Set False for settings whose value cannot be read back from the device
     # (e.g. PerKeyLighting — the 0x8081 protocol has no GetIndividualRgbZones).
     # `solaar show` uses this to suppress the "(live)" output line that would
