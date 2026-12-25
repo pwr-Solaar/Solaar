@@ -50,6 +50,10 @@ _DUMMY = (
     _("device not supported"),
     _("too many devices"),
     _("sequence timeout"),
+    _("failed"),
+    _("discovery did not start"),
+    _("the pairing lock did not open"),
+    _("failed to open pairing lock"),
     # firmware kinds
     _("Firmware"),
     _("Bootloader"),
@@ -77,4 +81,8 @@ _DUMMY = (
     # key/button statuses
     _("pressed"),
     _("released"),
+    # lift-off distance (LOD) levels
+    _("LOW"),
+    _("MEDIUM"),
+    _("HIGH"),
 )

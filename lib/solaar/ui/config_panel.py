@@ -182,14 +182,28 @@ def _create_choice_control(sbox, delegate=None, choices=None):
         return ChoiceControlBig(sbox, choices=choices, delegate=delegate)
 
 
+def _choice_labels(raw_labels, translate=True):
+    raw_labels = list(raw_labels)
+    if not translate:
+        return raw_labels
+    labels = [_(raw) for raw in raw_labels]
+    while True:
+        raw_by_label = {}
+        for raw, label in zip(raw_labels, labels):
+            raw_by_label.setdefault(label, set()).add(raw)
+        next_labels = [raw if len(raw_by_label[label]) > 1 else label for raw, label in zip(raw_labels, labels)]
+        if next_labels == labels:
+            break
+        labels = next_labels
+    return labels
+
+
 # GTK boxes have property lists, but the keys must be strings
 class ChoiceControlLittle(Gtk.ComboBoxText, Control):
     def __init__(self, sbox, delegate=None, choices=None):
         super().__init__(halign=Gtk.Align.FILL)
         self.init(sbox, delegate)
-        self.choices = choices if choices is not None else sbox.setting.choices
-        for entry in self.choices:
-            self.append(str(int(entry)), str(entry))
+        self.set_choices(choices if choices is not None else sbox.setting.choices)
         self.connect(GtkSignal.CHANGED.value, self.changed)
 
     def get_value(self):
@@ -204,9 +218,13 @@ class ChoiceControlLittle(Gtk.ComboBoxText, Control):
         return next((x for x in self.choices if x == id), None)
 
     def set_choices(self, choices):
+        self.choices = choices
         self.remove_all()
-        for choice in choices:
-            self.append(str(int(choice)), _(str(choice)))
+        setting = getattr(self.sbox, "setting", self.sbox)
+        translate = getattr(setting, "translate_choices", True)
+        entries = list(choices)
+        for choice, label in zip(entries, _choice_labels([str(choice) for choice in entries], translate)):
+            self.append(str(int(choice)), label)
 
 
 class ChoiceControlBig(Gtk.Entry, Control):
@@ -271,8 +289,9 @@ class MapChoiceControl(Gtk.HBox, Control):
         super().__init__(homogeneous=False, spacing=6)
         self.init(sbox, delegate)
         self.keyBox = Gtk.ComboBoxText()
-        for entry in sbox.setting.choices:
-            self.keyBox.append(str(int(entry)), _(str(entry)))
+        keys = list(sbox.setting.choices)
+        for entry, label in zip(keys, _choice_labels([str(entry) for entry in keys])):
+            self.keyBox.append(str(int(entry)), label)
         self.keyBox.set_active(0)
         key_choice = int(self.keyBox.get_active_id())
         self.value_choices = self.sbox.setting.choices[key_choice]
