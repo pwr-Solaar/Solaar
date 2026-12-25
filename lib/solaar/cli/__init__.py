@@ -137,6 +137,9 @@ def _receivers(dev_path=None):
             logger.debug("[%s] => %s", dev_info.path, r)
             if r:
                 yield r
+        except PermissionError as e:
+            # keep going, so that one inaccessible device does not hide the others
+            sys.stderr.write(f"{NAME.lower()}: warning: {str(e)}\n")
         except Exception as e:
             logger.exception("opening " + str(dev_info))
             sys.exit(f"{NAME.lower()}: error: {str(e)}")
@@ -162,6 +165,9 @@ def _receivers_and_devices(dev_path=None):
             logger.debug("[%s] => %s", dev_info.path, d)
             if d is not None:
                 yield d
+        except PermissionError as e:
+            # keep going, so that one inaccessible device does not hide the others
+            sys.stderr.write(f"{NAME.lower()}: warning: {str(e)}\n")
         except Exception as e:
             logger.exception("opening " + str(dev_info))
             sys.exit(f"{NAME.lower()}: error: {str(e)}")
