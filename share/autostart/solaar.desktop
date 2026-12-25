@@ -13,7 +13,7 @@ Comment[sv]=Kringutrustningshanterare för Logitech Unifying-mottagare
 Comment[it]=Gestore di periferiche per i ricevitori Logitech Unifying
 Comment[ca]=Gestor de perifèrics per als receptors Logitech Unifying
 Comment[zh_CN]=罗技优联设备管理器
-Comment[zh_TW]=羅技Unifying 裝置管理器
+Comment[zh_TW]=羅技 Unifying 接收器周邊裝置管理員
 Comment[zh_HK]=羅技Unifying 裝置管理器
 Exec=solaar --window=hide
 Icon=solaar

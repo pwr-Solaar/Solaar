@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: solaar 0.9.2\n"
+"Project-Id-Version: solaar 1.1.20\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-01 21:43+0300\n"
-"PO-Revision-Date: 2025-12-07 07:17+0800\n"
+"POT-Creation-Date: 2026-08-16 13:42+0200\n"
+"PO-Revision-Date: 2026-12-25 17:18+0800\n"
 "Last-Translator: Peter Dave Hello <hsu@peterdavehello.org>\n"
 "Language-Team: Peter Dave Hello <hsu@peterdavehello.org>\n"
 "Language: zh_TW\n"
@@ -16,9 +16,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.0\n"
 "X-Language: zh_TW\n"
 "X-Source-Language: C\n"
-"X-Generator: Poedit 3.0\n"
 
 #: lib/logitech_receiver/base_usb.py:52
 msgid "Bolt Receiver"
@@ -37,120 +37,122 @@ msgstr "Nano 接收器"
 msgid "Lightspeed Receiver"
 msgstr "Lightspeed 接收器"
 
-#: lib/logitech_receiver/base_usb.py:135
+# Correct the displayed frequency unit to MHz; source msgid and device
+# identifiers are unchanged.
+#: lib/logitech_receiver/base_usb.py:136
 msgid "EX100 Receiver 27 Mhz"
-msgstr "EX100 27 Mhz 接收器"
+msgstr "EX100 27 MHz 接收器"
 
-#: lib/logitech_receiver/common.py:649
+#: lib/logitech_receiver/common.py:698
 #, python-format
 msgid "Battery: %(level)s (%(status)s)"
-msgstr "電量：%(level)s (%(status)s)"
+msgstr "電量：%(level)s（%(status)s）"
 
-#: lib/logitech_receiver/common.py:652
+#: lib/logitech_receiver/common.py:701
 #, python-format
 msgid "Battery: %(percent)d%% (%(status)s)"
-msgstr "電量：%(percent)d%% (%(status)s)"
+msgstr "電量：%(percent)d%%（%(status)s）"
 
-#: lib/logitech_receiver/hidpp20.py:1048
-#: lib/logitech_receiver/settings_templates.py:299
+#: lib/logitech_receiver/hidpp20.py:1218
+#: lib/logitech_receiver/settings_templates.py:344
 msgid "Disabled"
 msgstr "已停用"
 
-#: lib/logitech_receiver/hidpp20.py:1049
+#: lib/logitech_receiver/hidpp20.py:1219
 msgid "Static"
 msgstr "靜態"
 
-#: lib/logitech_receiver/hidpp20.py:1050
+#: lib/logitech_receiver/hidpp20.py:1220
 msgid "Pulse"
 msgstr "脈衝"
 
-#: lib/logitech_receiver/hidpp20.py:1051
+#: lib/logitech_receiver/hidpp20.py:1189 lib/logitech_receiver/hidpp20.py:1222
+#: lib/logitech_receiver/hidpp20.py:1250
 msgid "Cycle"
 msgstr "循環"
 
-#: lib/logitech_receiver/hidpp20.py:1052
+#: lib/logitech_receiver/hidpp20.py:1233
 msgid "Boot"
 msgstr "開機"
 
-#: lib/logitech_receiver/hidpp20.py:1053
+#: lib/logitech_receiver/hidpp20.py:1234
 msgid "Demo"
 msgstr "示範"
 
-#: lib/logitech_receiver/hidpp20.py:1055
+#: lib/logitech_receiver/hidpp20.py:1236
 msgid "Breathe"
 msgstr "呼吸"
 
-#: lib/logitech_receiver/hidpp20.py:1058
+#: lib/logitech_receiver/hidpp20.py:1241 lib/logitech_receiver/hidpp20.py:1262
 msgid "Ripple"
 msgstr "漣漪"
 
-#: lib/logitech_receiver/hidpp20.py:1059
+#: lib/logitech_receiver/hidpp20.py:1246
 msgid "Decomposition"
 msgstr "分解"
 
-#: lib/logitech_receiver/hidpp20.py:1060
+#: lib/logitech_receiver/hidpp20.py:1247
 msgid "Signature1"
-msgstr "簽名樣式 1"
+msgstr "特色燈效 1"
 
-#: lib/logitech_receiver/hidpp20.py:1061
+#: lib/logitech_receiver/hidpp20.py:1248
 msgid "Signature2"
-msgstr "簽名樣式 2"
+msgstr "特色燈效 2"
 
-#: lib/logitech_receiver/hidpp20.py:1062
-msgid "CycleS"
-msgstr "循環式"
-
-#: lib/logitech_receiver/hidpp20.py:1126
+#: lib/logitech_receiver/hidpp20.py:1340
 msgid "Unknown Location"
 msgstr "未知位置"
 
-#: lib/logitech_receiver/hidpp20.py:1127
+#: lib/logitech_receiver/hidpp20.py:1341
+#: lib/logitech_receiver/settings_templates.py:2619
+#: lib/logitech_receiver/settings_templates.py:2907
+#: lib/logitech_receiver/settings_templates.py:3647
 msgid "Primary"
 msgstr "主要"
 
-#: lib/logitech_receiver/hidpp20.py:1128
+#: lib/logitech_receiver/hidpp20.py:1342
 msgid "Logo"
-msgstr "Logo"
+msgstr "標誌"
 
-#: lib/logitech_receiver/hidpp20.py:1129
+#: lib/logitech_receiver/hidpp20.py:1343
 msgid "Left Side"
 msgstr "左側"
 
-#: lib/logitech_receiver/hidpp20.py:1130
+#: lib/logitech_receiver/hidpp20.py:1344
 msgid "Right Side"
 msgstr "右側"
 
-#: lib/logitech_receiver/hidpp20.py:1131
+#: lib/logitech_receiver/hidpp20.py:1345
 msgid "Combined"
-msgstr "結合"
+msgstr "合併"
 
-#: lib/logitech_receiver/hidpp20.py:1132
+#: lib/logitech_receiver/hidpp20.py:1346
 msgid "Primary 1"
 msgstr "主要 1"
 
-#: lib/logitech_receiver/hidpp20.py:1133
+#: lib/logitech_receiver/hidpp20.py:1347
 msgid "Primary 2"
 msgstr "主要 2"
 
-#: lib/logitech_receiver/hidpp20.py:1134
+#: lib/logitech_receiver/hidpp20.py:1348
 msgid "Primary 3"
 msgstr "主要 3"
 
-#: lib/logitech_receiver/hidpp20.py:1135
+#: lib/logitech_receiver/hidpp20.py:1349
 msgid "Primary 4"
 msgstr "主要 4"
 
-#: lib/logitech_receiver/hidpp20.py:1136
+#: lib/logitech_receiver/hidpp20.py:1350
 msgid "Primary 5"
 msgstr "主要 5"
 
-#: lib/logitech_receiver/hidpp20.py:1137
+#: lib/logitech_receiver/hidpp20.py:1351
 msgid "Primary 6"
 msgstr "主要 6"
 
 #: lib/logitech_receiver/i18n.py:28
 msgid "empty"
-msgstr "電池已耗盡"
+msgstr "耗盡"
 
 #: lib/logitech_receiver/i18n.py:29
 msgid "critical"
@@ -180,7 +182,7 @@ msgstr "放電中"
 msgid "recharging"
 msgstr "充電中"
 
-#: lib/logitech_receiver/i18n.py:37 lib/solaar/ui/window.py:700
+#: lib/logitech_receiver/i18n.py:37 lib/solaar/ui/window.py:706
 msgid "charging"
 msgstr "充電中"
 
@@ -238,9 +240,9 @@ msgstr "裝置數量太多"
 
 #: lib/logitech_receiver/i18n.py:52
 msgid "sequence timeout"
-msgstr "序列逾時"
+msgstr "配對程序逾時"
 
-#: lib/logitech_receiver/i18n.py:54 lib/solaar/ui/window.py:555
+#: lib/logitech_receiver/i18n.py:54 lib/solaar/ui/window.py:561
 msgid "Firmware"
 msgstr "韌體"
 
@@ -257,10 +259,12 @@ msgid "Other"
 msgstr "其他"
 
 #: lib/logitech_receiver/i18n.py:59
+#: lib/logitech_receiver/settings_templates.py:4336
 msgid "Left Button"
 msgstr "左鍵"
 
 #: lib/logitech_receiver/i18n.py:60
+#: lib/logitech_receiver/settings_templates.py:4336
 msgid "Right Button"
 msgstr "右鍵"
 
@@ -282,7 +286,7 @@ msgstr "滑鼠手勢鍵"
 
 #: lib/logitech_receiver/i18n.py:65
 msgid "Smart Shift"
-msgstr "智慧切換"
+msgstr "SmartShift"
 
 #: lib/logitech_receiver/i18n.py:66
 msgid "DPI Switch"
@@ -298,11 +302,11 @@ msgstr "向右傾斜"
 
 #: lib/logitech_receiver/i18n.py:69
 msgid "Left Click"
-msgstr "左鍵"
+msgstr "按一下左鍵"
 
 #: lib/logitech_receiver/i18n.py:70
 msgid "Right Click"
-msgstr "右鍵"
+msgstr "按一下右鍵"
 
 #: lib/logitech_receiver/i18n.py:71
 msgid "Mouse Middle Button"
@@ -322,11 +326,11 @@ msgstr "手勢按鈕導覽"
 
 #: lib/logitech_receiver/i18n.py:75
 msgid "Mouse Scroll Left Button"
-msgstr "滑鼠滾輪向左按鈕"
+msgstr "滑鼠向左捲動按鈕"
 
 #: lib/logitech_receiver/i18n.py:76
 msgid "Mouse Scroll Right Button"
-msgstr "滑鼠滾輪向右按鈕"
+msgstr "滑鼠向右捲動按鈕"
 
 #: lib/logitech_receiver/i18n.py:78
 msgid "pressed"
@@ -336,67 +340,67 @@ msgstr "按下"
 msgid "released"
 msgstr "放開"
 
-#: lib/logitech_receiver/notifications.py:156 lib/solaar/listener.py:243
+#: lib/logitech_receiver/notifications.py:157 lib/solaar/listener.py:350
 msgid "connected"
 msgstr "已連線"
 
-#: lib/logitech_receiver/notifications.py:156 lib/solaar/listener.py:243
+#: lib/logitech_receiver/notifications.py:157 lib/solaar/listener.py:350
 msgid "disconnected"
 msgstr "已斷線"
 
-#: lib/logitech_receiver/notifications.py:182
+#: lib/logitech_receiver/notifications.py:183
 msgid "unpaired"
-msgstr "未配對"
+msgstr "已取消配對"
 
-#: lib/logitech_receiver/notifications.py:231
+#: lib/logitech_receiver/notifications.py:232
 msgid "powered on"
-msgstr "已啟動"
+msgstr "已開啟電源"
 
-#: lib/logitech_receiver/notifications.py:283
+#: lib/logitech_receiver/notifications.py:284
 msgid "ADC measurement notification"
 msgstr "ADC 量測通知"
 
-#: lib/logitech_receiver/notifications.py:428
-#: lib/logitech_receiver/notifications.py:483
+#: lib/logitech_receiver/notifications.py:486
+#: lib/logitech_receiver/notifications.py:542
 msgid "pairing lock is closed"
 msgstr "配對鎖已關閉"
 
-#: lib/logitech_receiver/notifications.py:428
-#: lib/logitech_receiver/notifications.py:483
+#: lib/logitech_receiver/notifications.py:486
+#: lib/logitech_receiver/notifications.py:542
 msgid "pairing lock is open"
 msgstr "配對鎖已開啟"
 
-#: lib/logitech_receiver/notifications.py:446
+#: lib/logitech_receiver/notifications.py:505
 msgid "discovery lock is closed"
 msgstr "探索鎖已關閉"
 
-#: lib/logitech_receiver/notifications.py:446
+#: lib/logitech_receiver/notifications.py:505
 msgid "discovery lock is open"
 msgstr "探索鎖已開啟"
 
-#: lib/logitech_receiver/receiver.py:437
+#: lib/logitech_receiver/receiver.py:467
 msgid "No paired devices."
 msgstr "沒有已配對的裝置。"
 
-#: lib/logitech_receiver/receiver.py:439 lib/solaar/ui/window.py:606
+#: lib/logitech_receiver/receiver.py:469 lib/solaar/ui/window.py:612
 #, python-format
 msgid "%(count)s paired device."
 msgid_plural "%(count)s paired devices."
 msgstr[0] "%(count)s 個已配對裝置。"
 
-#: lib/logitech_receiver/settings.py:602
+#: lib/logitech_receiver/settings.py:621
 msgid "register"
 msgstr "暫存器"
 
-#: lib/logitech_receiver/settings.py:616 lib/logitech_receiver/settings.py:654
+#: lib/logitech_receiver/settings.py:635 lib/logitech_receiver/settings.py:673
 msgid "feature"
 msgstr "功能"
 
-#: lib/logitech_receiver/settings_templates.py:138
+#: lib/logitech_receiver/settings_templates.py:183
 msgid "Swap Fx function"
 msgstr "互換 Fx 鍵功能"
 
-#: lib/logitech_receiver/settings_templates.py:141
+#: lib/logitech_receiver/settings_templates.py:186
 msgid ""
 "When set, the F1..F12 keys will activate their special function,\n"
 "and you must hold the FN key to activate their standard function."
@@ -404,7 +408,7 @@ msgstr ""
 "啟用後，F1 到 F12 鍵將會啟動特殊功能，\n"
 "若要使用標準功能請同時按住 FN 鍵。"
 
-#: lib/logitech_receiver/settings_templates.py:146
+#: lib/logitech_receiver/settings_templates.py:191
 msgid ""
 "When unset, the F1..F12 keys will activate their standard function,\n"
 "and you must hold the FN key to activate their special function."
@@ -412,791 +416,777 @@ msgstr ""
 "停用後，F1 到 F12 鍵將會啟動標準功能，\n"
 "若要使用特殊功能請同時按住 FN 鍵。"
 
-#: lib/logitech_receiver/settings_templates.py:154
+#: lib/logitech_receiver/settings_templates.py:199
 msgid "Hand Detection"
-msgstr "手掌偵測"
+msgstr "手部偵測"
 
-#: lib/logitech_receiver/settings_templates.py:155
+#: lib/logitech_receiver/settings_templates.py:200
 msgid "Turn on illumination when the hands hover over the keyboard."
-msgstr "當手掌置於在鍵盤上方時開啟照明。"
+msgstr "手靠近鍵盤上方時開啟照明。"
 
-#: lib/logitech_receiver/settings_templates.py:162
+#: lib/logitech_receiver/settings_templates.py:207
 msgid "Scroll Wheel Smooth Scrolling"
 msgstr "滾輪平滑捲動"
 
-#: lib/logitech_receiver/settings_templates.py:163
-#: lib/logitech_receiver/settings_templates.py:410
-#: lib/logitech_receiver/settings_templates.py:439
+#: lib/logitech_receiver/settings_templates.py:208
+#: lib/logitech_receiver/settings_templates.py:455
+#: lib/logitech_receiver/settings_templates.py:484
 msgid "High-sensitivity mode for vertical scroll with the wheel."
 msgstr "滾輪垂直捲動的高靈敏度模式。"
 
-#: lib/logitech_receiver/settings_templates.py:170
+#: lib/logitech_receiver/settings_templates.py:215
 msgid "Side Scrolling"
-msgstr "側邊捲動"
+msgstr "水平捲動"
 
-#: lib/logitech_receiver/settings_templates.py:172
+#: lib/logitech_receiver/settings_templates.py:217
 msgid ""
 "When disabled, pushing the wheel sideways sends custom button events\n"
 "instead of the standard side-scrolling events."
 msgstr ""
-"停用後，向側邊推動滾輪將會傳送自訂按鈕事件，\n"
-"而非標準的側邊捲動事件。"
+"停用後，向側邊推動滾輪會傳送自訂按鈕事件，\n"
+"而非標準的水平捲動事件。"
 
-#: lib/logitech_receiver/settings_templates.py:182
+#: lib/logitech_receiver/settings_templates.py:227
 msgid "Sensitivity (DPI - older mice)"
 msgstr "靈敏度（DPI - 較舊的滑鼠）"
 
-#: lib/logitech_receiver/settings_templates.py:183
-#: lib/logitech_receiver/settings_templates.py:1019
-#: lib/logitech_receiver/settings_templates.py:1047
+#: lib/logitech_receiver/settings_templates.py:228
+#: lib/logitech_receiver/settings_templates.py:1064
+#: lib/logitech_receiver/settings_templates.py:1092
 msgid "Mouse movement sensitivity"
 msgstr "滑鼠移動靈敏度"
 
-#: lib/logitech_receiver/settings_templates.py:256
+#: lib/logitech_receiver/settings_templates.py:301
 msgid "Backlight Timed"
-msgstr "背光計時"
+msgstr "背光持續時間"
 
-#: lib/logitech_receiver/settings_templates.py:257
-#: lib/logitech_receiver/settings_templates.py:397
+#: lib/logitech_receiver/settings_templates.py:302
+#: lib/logitech_receiver/settings_templates.py:442
 msgid "Set illumination time for keyboard."
 msgstr "設定鍵盤的照明時間。"
 
-#: lib/logitech_receiver/settings_templates.py:268
+#: lib/logitech_receiver/settings_templates.py:313
 msgid "Backlight"
 msgstr "背光"
 
-#: lib/logitech_receiver/settings_templates.py:269
+#: lib/logitech_receiver/settings_templates.py:314
 msgid ""
 "Illumination level on keyboard.  Changes made are only applied in Manual "
 "mode."
-msgstr "鍵盤上的亮度等級。僅在手動模式下適用。"
+msgstr "鍵盤的照明亮度。變更僅在手動模式下套用。"
 
-#: lib/logitech_receiver/settings_templates.py:301
+#: lib/logitech_receiver/settings_templates.py:346
 msgid "Automatic"
 msgstr "自動"
 
-#: lib/logitech_receiver/settings_templates.py:303
+#: lib/logitech_receiver/settings_templates.py:348
 msgid "Manual"
 msgstr "手動"
 
-#: lib/logitech_receiver/settings_templates.py:305
+#: lib/logitech_receiver/settings_templates.py:350
 msgid "Enabled"
 msgstr "已啟用"
 
-#: lib/logitech_receiver/settings_templates.py:311
+#: lib/logitech_receiver/settings_templates.py:356
 msgid "Backlight Level"
-msgstr "背光等級"
+msgstr "背光亮度"
 
-#: lib/logitech_receiver/settings_templates.py:312
+#: lib/logitech_receiver/settings_templates.py:357
 msgid "Illumination level on keyboard when in Manual mode."
-msgstr "手動模式下的鍵盤照明等級。"
+msgstr "手動模式下的鍵盤照明亮度。"
 
-#: lib/logitech_receiver/settings_templates.py:369
+#: lib/logitech_receiver/settings_templates.py:414
 msgid "Backlight Delay Hands Out"
 msgstr "手離開後背光延遲"
 
-#: lib/logitech_receiver/settings_templates.py:370
+#: lib/logitech_receiver/settings_templates.py:415
 msgid ""
 "Delay in seconds until backlight fades out with hands away from keyboard."
 msgstr "手離開鍵盤後，背光淡出的延遲秒數。"
 
-#: lib/logitech_receiver/settings_templates.py:378
+#: lib/logitech_receiver/settings_templates.py:423
 msgid "Backlight Delay Hands In"
-msgstr "手靠近後背光延遲"
+msgstr "手靠近時背光延遲"
 
-#: lib/logitech_receiver/settings_templates.py:379
+#: lib/logitech_receiver/settings_templates.py:424
 msgid "Delay in seconds until backlight fades out with hands near keyboard."
-msgstr "手靠近鍵盤後，背光淡出的延遲秒數。"
+msgstr "手靠近鍵盤時，背光淡出的延遲秒數。"
 
-#: lib/logitech_receiver/settings_templates.py:387
+#: lib/logitech_receiver/settings_templates.py:432
 msgid "Backlight Delay Powered"
-msgstr "供電後背光延遲"
+msgstr "外部供電時背光延遲"
 
-#: lib/logitech_receiver/settings_templates.py:388
+#: lib/logitech_receiver/settings_templates.py:433
 msgid "Delay in seconds until backlight fades out with external power."
 msgstr "外部供電時，背光淡出的延遲秒數。"
 
-#: lib/logitech_receiver/settings_templates.py:396
+#: lib/logitech_receiver/settings_templates.py:441
 msgid "Backlight (Seconds)"
 msgstr "背光（秒）"
 
-#: lib/logitech_receiver/settings_templates.py:408
+#: lib/logitech_receiver/settings_templates.py:453
 msgid "Scroll Wheel High Resolution"
 msgstr "滾輪高解析度"
 
-#: lib/logitech_receiver/settings_templates.py:412
-#: lib/logitech_receiver/settings_templates.py:441
+#: lib/logitech_receiver/settings_templates.py:457
+#: lib/logitech_receiver/settings_templates.py:486
 msgid "Set to ignore if scrolling is abnormally fast or slow"
-msgstr "若捲動速度異常快或慢，設定為忽略"
+msgstr "若捲動速度過快或過慢，請設為「忽略此設定」"
 
-#: lib/logitech_receiver/settings_templates.py:419
-#: lib/logitech_receiver/settings_templates.py:450
+#: lib/logitech_receiver/settings_templates.py:464
+#: lib/logitech_receiver/settings_templates.py:495
 msgid "Scroll Wheel Diversion"
-msgstr "滾輪轉向"
+msgstr "滾輪事件轉送"
 
-#: lib/logitech_receiver/settings_templates.py:421
+#: lib/logitech_receiver/settings_templates.py:466
 msgid ""
-"Make scroll wheel send LOWRES_WHEEL HID++ notifications (which trigger "
-"Solaar rules but are otherwise ignored)."
-msgstr ""
-"使輪傳送 LOWRES_WHEEL HID++ 通知（會觸發 Solaar 規則，但其他情況下會被忽"
-"略）。"
+"Make scroll wheel send LOWRES_WHEEL HID++ notifications (which trigger Solaar"
+" rules but are otherwise ignored)."
+msgstr "讓滾輪改送 LOWRES_WHEEL HID++ 通知（可觸發 Solaar 規則，否則不會有作用）。"
 
-#: lib/logitech_receiver/settings_templates.py:428
+#: lib/logitech_receiver/settings_templates.py:473
 msgid "Scroll Wheel Direction"
 msgstr "滾輪方向"
 
-#: lib/logitech_receiver/settings_templates.py:429
+#: lib/logitech_receiver/settings_templates.py:474
 msgid "Invert direction for vertical scroll with wheel."
 msgstr "反轉滾輪的垂直捲動方向。"
 
-#: lib/logitech_receiver/settings_templates.py:437
+#: lib/logitech_receiver/settings_templates.py:482
 msgid "Scroll Wheel Resolution"
 msgstr "滾輪解析度"
 
-#: lib/logitech_receiver/settings_templates.py:452
+#: lib/logitech_receiver/settings_templates.py:497
 msgid ""
 "Make scroll wheel send HIRES_WHEEL HID++ notifications (which trigger Solaar "
 "rules but are otherwise ignored)."
-msgstr ""
-"讓滾輪傳送 HIRES_WHEEL HID++ 通知（會觸發 Solaar 規則，但其他情況下會被忽"
-"略）。"
+msgstr "讓滾輪改送 HIRES_WHEEL HID++ 通知（可觸發 Solaar 規則，否則不會有作用）。"
 
-#: lib/logitech_receiver/settings_templates.py:461
+#: lib/logitech_receiver/settings_templates.py:506
 msgid "Sensitivity (Pointer Speed)"
 msgstr "靈敏度（指標速度）"
 
-#: lib/logitech_receiver/settings_templates.py:462
+#: lib/logitech_receiver/settings_templates.py:507
 msgid "Speed multiplier for mouse (256 is normal multiplier)."
 msgstr "滑鼠速度倍數（256 為正常倍數）。"
 
-#: lib/logitech_receiver/settings_templates.py:472
+#: lib/logitech_receiver/settings_templates.py:517
 msgid "Thumb Wheel Diversion"
-msgstr "拇指滾輪轉向"
+msgstr "拇指滾輪事件轉送"
 
-#: lib/logitech_receiver/settings_templates.py:474
+#: lib/logitech_receiver/settings_templates.py:519
 msgid ""
 "Make thumb wheel send THUMB_WHEEL HID++ notifications (which trigger Solaar "
 "rules but are otherwise ignored)."
-msgstr ""
-"讓拇指滾輪傳送 THUMB_WHEEL HID++ 通知（會觸發 Solaar 規則，但其他情況下會被忽"
-"略）。"
+msgstr "讓拇指滾輪改送 THUMB_WHEEL HID++ 通知（可觸發 Solaar 規則，否則不會有作用）。"
 
-#: lib/logitech_receiver/settings_templates.py:483
+#: lib/logitech_receiver/settings_templates.py:528
 msgid "Thumb Wheel Direction"
 msgstr "拇指滾輪方向"
 
-#: lib/logitech_receiver/settings_templates.py:484
+#: lib/logitech_receiver/settings_templates.py:529
 msgid "Invert thumb wheel scroll direction."
 msgstr "反轉拇指滾輪捲動方向。"
 
-#: lib/logitech_receiver/settings_templates.py:504
+#: lib/logitech_receiver/settings_templates.py:549
 msgid "Onboard Profiles"
 msgstr "內建設定檔"
 
-#: lib/logitech_receiver/settings_templates.py:505
+#: lib/logitech_receiver/settings_templates.py:550
 msgid ""
 "Enable an onboard profile, which controls report rate, sensitivity, and "
 "button actions"
-msgstr "啟用內建設定檔，可控制回報速率、靈敏度和按鈕動作"
+msgstr "啟用內建設定檔，可控制回報間隔、靈敏度和按鈕動作"
 
-#: lib/logitech_receiver/settings_templates.py:549
-#: lib/logitech_receiver/settings_templates.py:582
+#: lib/logitech_receiver/settings_templates.py:594
+#: lib/logitech_receiver/settings_templates.py:627
 msgid "Report Rate"
-msgstr "回報速率"
+msgstr "回報間隔"
 
-#: lib/logitech_receiver/settings_templates.py:551
-#: lib/logitech_receiver/settings_templates.py:584
+#: lib/logitech_receiver/settings_templates.py:596
+#: lib/logitech_receiver/settings_templates.py:629
 msgid "Frequency of device movement reports"
-msgstr "裝置移動回報的頻率"
+msgstr "裝置回報移動資訊的時間間隔"
 
-#: lib/logitech_receiver/settings_templates.py:551
-#: lib/logitech_receiver/settings_templates.py:584
-#: lib/logitech_receiver/settings_templates.py:1019
-#: lib/logitech_receiver/settings_templates.py:1047
-#: lib/logitech_receiver/settings_templates.py:1421
-#: lib/logitech_receiver/settings_templates.py:1452
+#: lib/logitech_receiver/settings_templates.py:596
+#: lib/logitech_receiver/settings_templates.py:629
+#: lib/logitech_receiver/settings_templates.py:1064
+#: lib/logitech_receiver/settings_templates.py:1092
+#: lib/logitech_receiver/settings_templates.py:1471
+#: lib/logitech_receiver/settings_templates.py:1502
 msgid "May need Onboard Profiles set to Disable to be effective."
-msgstr "可能需要將內建設定檔設為停用才能生效。"
+msgstr "可能需要停用「內建設定檔」才能生效。"
 
-#: lib/logitech_receiver/settings_templates.py:612
+#: lib/logitech_receiver/settings_templates.py:657
 msgid "Divert crown events"
-msgstr "轉向多功能旋鈕事件"
+msgstr "轉送多功能旋鈕事件"
 
-#: lib/logitech_receiver/settings_templates.py:613
+#: lib/logitech_receiver/settings_templates.py:658
 msgid ""
-"Make crown send CROWN HID++ notifications (which trigger Solaar rules but "
-"are otherwise ignored)."
-msgstr ""
-"讓多功能旋鈕傳送 CROWN HID++ 通知（會觸發 Solaar 規則，但其他情況下會被忽"
-"略）。"
+"Make crown send CROWN HID++ notifications (which trigger Solaar rules but are"
+" otherwise ignored)."
+msgstr "讓多功能旋鈕改送 CROWN HID++ 通知（可觸發 Solaar 規則，否則不會有作用）。"
 
-#: lib/logitech_receiver/settings_templates.py:621
+#: lib/logitech_receiver/settings_templates.py:666
 msgid "Crown smooth scroll"
 msgstr "多功能旋鈕平滑捲動"
 
-#: lib/logitech_receiver/settings_templates.py:622
+#: lib/logitech_receiver/settings_templates.py:667
 msgid "Set crown smooth scroll"
 msgstr "設定多功能旋鈕平滑捲動"
 
-#: lib/logitech_receiver/settings_templates.py:630
+#: lib/logitech_receiver/settings_templates.py:675
 msgid "Divert G and M Keys"
-msgstr "轉向 G 鍵和 M 鍵"
+msgstr "轉送 G 鍵和 M 鍵事件"
 
-#: lib/logitech_receiver/settings_templates.py:631
+#: lib/logitech_receiver/settings_templates.py:676
 msgid ""
 "Make G and M keys send HID++ notifications (which trigger Solaar rules but "
 "are otherwise ignored)."
-msgstr ""
-"讓 G 鍵和 M 鍵傳送 HID++ 通知（會觸發 Solaar 規則，但其他情況下會被忽略）。"
+msgstr "讓 G 鍵和 M 鍵改送 HID++ 通知（可觸發 Solaar 規則，否則不會有作用）。"
 
-#: lib/logitech_receiver/settings_templates.py:645
+#: lib/logitech_receiver/settings_templates.py:690
 msgid "Scroll Wheel Ratcheted"
-msgstr "滾輪棘輪"
+msgstr "滾輪棘輪模式"
 
-#: lib/logitech_receiver/settings_templates.py:646
+#: lib/logitech_receiver/settings_templates.py:691
 msgid ""
 "Switch the mouse wheel between speed-controlled ratcheting and always "
 "freespin."
-msgstr "在速度控制的棘輪模式和永遠自由捲動之間切換滑鼠滾輪。"
+msgstr "在依速度切換的棘輪模式與固定自由捲動模式之間切換滑鼠滾輪。"
 
-#: lib/logitech_receiver/settings_templates.py:648
+#: lib/logitech_receiver/settings_templates.py:693
 msgid "Freespinning"
 msgstr "自由捲動"
 
-#: lib/logitech_receiver/settings_templates.py:648
+#: lib/logitech_receiver/settings_templates.py:693
 msgid "Ratcheted"
-msgstr "棘輪式"
+msgstr "棘輪模式"
 
-#: lib/logitech_receiver/settings_templates.py:655
+#: lib/logitech_receiver/settings_templates.py:700
 msgid "Scroll Wheel Ratchet Speed"
-msgstr "滾輪棘輪速度"
+msgstr "滾輪棘輪切換速度"
 
-#: lib/logitech_receiver/settings_templates.py:657
+#: lib/logitech_receiver/settings_templates.py:702
 msgid ""
 "Use the mouse wheel speed to switch between ratcheted and freespinning.\n"
 "The mouse wheel is always ratcheted at 50."
 msgstr ""
-"使用滑鼠滾輪速度在棘輪和自由捲動之間切換。\n"
-"滾輪在 50 時永遠處於棘輪狀態。"
+"依滑鼠滾輪速度切換棘輪與自由捲動模式。\n"
+"設定值為 50 時，滾輪會固定使用棘輪模式。"
 
-#: lib/logitech_receiver/settings_templates.py:707
+#: lib/logitech_receiver/settings_templates.py:752
 msgid "Scroll Wheel Ratchet Torque"
 msgstr "滾輪棘輪扭矩"
 
-#: lib/logitech_receiver/settings_templates.py:708
+#: lib/logitech_receiver/settings_templates.py:753
 msgid "Change the torque needed to overcome the ratchet."
 msgstr "變更克服棘輪所需的扭矩。"
 
-#: lib/logitech_receiver/settings_templates.py:743
+#: lib/logitech_receiver/settings_templates.py:788
 msgid "Key/Button Actions"
-msgstr "鍵/按鈕動作"
+msgstr "按鍵／按鈕動作"
 
-#: lib/logitech_receiver/settings_templates.py:745
+#: lib/logitech_receiver/settings_templates.py:790
 msgid "Change the action for the key or button."
 msgstr "變更按鍵或按鈕的動作。"
 
-#: lib/logitech_receiver/settings_templates.py:747
+#: lib/logitech_receiver/settings_templates.py:792
 msgid "Overridden by diversion."
-msgstr "已被轉向覆寫。"
+msgstr "啟用事件轉送時，此動作設定將被覆寫。"
 
-#: lib/logitech_receiver/settings_templates.py:749
+#: lib/logitech_receiver/settings_templates.py:794
 msgid ""
 "Changing important actions (such as for the left mouse button) can result in "
 "an unusable system."
 msgstr "變更重要動作（例如滑鼠左鍵）可能會導致系統無法使用。"
 
-#: lib/logitech_receiver/settings_templates.py:924
+#: lib/logitech_receiver/settings_templates.py:969
 msgid "Key/Button Diversion"
-msgstr "鍵/按鈕轉換"
+msgstr "按鍵／按鈕事件轉送"
 
-#: lib/logitech_receiver/settings_templates.py:925
+#: lib/logitech_receiver/settings_templates.py:970
 msgid ""
 "Make the key or button send HID++ notifications (Diverted) or initiate Mouse "
 "Gestures or Sliding DPI"
-msgstr "讓按鍵或按鈕傳送 HID++ 通知（已轉向）或啟動滑鼠手勢或滑動 DPI。"
+msgstr "讓按鍵或按鈕改送 HID++ 通知（事件轉送），或啟動滑鼠手勢或滑動調整 DPI"
 
-#: lib/logitech_receiver/settings_templates.py:928
-#: lib/logitech_receiver/settings_templates.py:929
-#: lib/logitech_receiver/settings_templates.py:930
+#: lib/logitech_receiver/settings_templates.py:973
+#: lib/logitech_receiver/settings_templates.py:974
+#: lib/logitech_receiver/settings_templates.py:975
 msgid "Diverted"
-msgstr "已轉向"
+msgstr "事件轉送"
 
-#: lib/logitech_receiver/settings_templates.py:928
-#: lib/logitech_receiver/settings_templates.py:929
+#: lib/logitech_receiver/settings_templates.py:973
+#: lib/logitech_receiver/settings_templates.py:974
 msgid "Mouse Gestures"
 msgstr "滑鼠手勢"
 
-#: lib/logitech_receiver/settings_templates.py:928
-#: lib/logitech_receiver/settings_templates.py:929
-#: lib/logitech_receiver/settings_templates.py:930
+#: lib/logitech_receiver/settings_templates.py:973
+#: lib/logitech_receiver/settings_templates.py:974
+#: lib/logitech_receiver/settings_templates.py:975
 msgid "Regular"
 msgstr "一般"
 
-#: lib/logitech_receiver/settings_templates.py:928
+#: lib/logitech_receiver/settings_templates.py:973
 msgid "Sliding DPI"
-msgstr "滑動 DPI"
+msgstr "滑動調整 DPI"
 
-#: lib/logitech_receiver/settings_templates.py:1018
-#: lib/logitech_receiver/settings_templates.py:1046
+#: lib/logitech_receiver/settings_templates.py:1063
+#: lib/logitech_receiver/settings_templates.py:1091
 msgid "Sensitivity (DPI)"
-msgstr "靈敏度 (DPI)"
+msgstr "靈敏度（DPI）"
 
-#: lib/logitech_receiver/settings_templates.py:1123
+#: lib/logitech_receiver/settings_templates.py:1173
 msgid "Sensitivity Switching"
 msgstr "靈敏度切換"
 
-#: lib/logitech_receiver/settings_templates.py:1125
+#: lib/logitech_receiver/settings_templates.py:1175
 msgid ""
-"Switch the current sensitivity and the remembered sensitivity when the key "
-"or button is pressed.\n"
+"Switch the current sensitivity and the remembered sensitivity when the key or button is pressed.\n"
 "If there is no remembered sensitivity, just remember the current sensitivity"
 msgstr ""
 "按下按鍵或按鈕時，切換目前靈敏度和已記憶的靈敏度。\n"
 "若沒有已記憶的靈敏度，則僅記住目前的靈敏度"
 
-#: lib/logitech_receiver/settings_templates.py:1129
+#: lib/logitech_receiver/settings_templates.py:1179
 msgid "Off"
 msgstr "關閉"
 
-#: lib/logitech_receiver/settings_templates.py:1160
+#: lib/logitech_receiver/settings_templates.py:1210
 msgid "Disable keys"
 msgstr "停用按鍵"
 
-#: lib/logitech_receiver/settings_templates.py:1161
+#: lib/logitech_receiver/settings_templates.py:1211
 msgid "Disable specific keyboard keys."
 msgstr "停用特定鍵盤按鍵。"
 
-#: lib/logitech_receiver/settings_templates.py:1164
+#: lib/logitech_receiver/settings_templates.py:1214
 #, python-format
 msgid "Disables the %s key."
 msgstr "停用 %s 鍵。"
 
-#: lib/logitech_receiver/settings_templates.py:1177
-#: lib/logitech_receiver/settings_templates.py:1234
+#: lib/logitech_receiver/settings_templates.py:1227
+#: lib/logitech_receiver/settings_templates.py:1284
 msgid "Set OS"
 msgstr "設定作業系統"
 
-#: lib/logitech_receiver/settings_templates.py:1178
-#: lib/logitech_receiver/settings_templates.py:1235
+#: lib/logitech_receiver/settings_templates.py:1228
+#: lib/logitech_receiver/settings_templates.py:1285
 msgid "Change keys to match OS."
 msgstr "變更按鍵以符合作業系統。"
 
-#: lib/logitech_receiver/settings_templates.py:1247
+#: lib/logitech_receiver/settings_templates.py:1297
 msgid "Change Host"
 msgstr "變更主機"
 
-#: lib/logitech_receiver/settings_templates.py:1248
+#: lib/logitech_receiver/settings_templates.py:1298
 msgid "Switch connection to a different host"
 msgstr "切換連線到不同的主機"
 
-#: lib/logitech_receiver/settings_templates.py:1272
+#: lib/logitech_receiver/settings_templates.py:1322
 msgid "Performs a left click."
-msgstr "執行左鍵點選。"
+msgstr "按一下滑鼠左鍵。"
 
-#: lib/logitech_receiver/settings_templates.py:1272
+#: lib/logitech_receiver/settings_templates.py:1322
 msgid "Single tap"
-msgstr "單次點選"
+msgstr "輕點一下"
 
-#: lib/logitech_receiver/settings_templates.py:1273
+#: lib/logitech_receiver/settings_templates.py:1323
 msgid "Performs a right click."
-msgstr "執行右鍵點選。"
+msgstr "按一下滑鼠右鍵。"
 
-#: lib/logitech_receiver/settings_templates.py:1273
+#: lib/logitech_receiver/settings_templates.py:1323
 msgid "Single tap with two fingers"
-msgstr "用兩根手指單次點選"
+msgstr "雙指輕點一下"
 
-#: lib/logitech_receiver/settings_templates.py:1274
+#: lib/logitech_receiver/settings_templates.py:1324
 msgid "Single tap with three fingers"
-msgstr "用三根手指單次點選"
+msgstr "三指輕點一下"
 
-#: lib/logitech_receiver/settings_templates.py:1278
+#: lib/logitech_receiver/settings_templates.py:1328
 msgid "Double tap"
-msgstr "點兩下"
+msgstr "輕點兩下"
 
-#: lib/logitech_receiver/settings_templates.py:1278
+#: lib/logitech_receiver/settings_templates.py:1328
 msgid "Performs a double click."
-msgstr "執行點兩下。"
+msgstr "滑鼠連按兩下。"
 
-#: lib/logitech_receiver/settings_templates.py:1279
+#: lib/logitech_receiver/settings_templates.py:1329
 msgid "Double tap with two fingers"
-msgstr "用兩根手指點兩下"
+msgstr "雙指輕點兩下"
 
-#: lib/logitech_receiver/settings_templates.py:1280
+#: lib/logitech_receiver/settings_templates.py:1330
 msgid "Double tap with three fingers"
-msgstr "用三根手指點兩下"
+msgstr "三指輕點兩下"
 
-#: lib/logitech_receiver/settings_templates.py:1283
+#: lib/logitech_receiver/settings_templates.py:1333
 msgid "Drags items by dragging the finger after double tapping."
-msgstr "點兩下後拖曳手指來拖曳項目。"
+msgstr "輕點兩下後移動手指，即可拖曳項目。"
 
-#: lib/logitech_receiver/settings_templates.py:1283
+#: lib/logitech_receiver/settings_templates.py:1333
 msgid "Tap and drag"
-msgstr "點選並拖曳"
+msgstr "輕點並拖曳"
 
-#: lib/logitech_receiver/settings_templates.py:1285
+#: lib/logitech_receiver/settings_templates.py:1335
 msgid "Tap and drag with two fingers"
-msgstr "用兩根手指點兩下並拖曳"
+msgstr "雙指輕點並拖曳"
 
-#: lib/logitech_receiver/settings_templates.py:1286
+#: lib/logitech_receiver/settings_templates.py:1336
 msgid "Drags items by dragging the fingers after double tapping."
-msgstr "點兩下後拖曳手指來拖曳項目。"
+msgstr "輕點兩下後移動手指，即可拖曳項目。"
 
-#: lib/logitech_receiver/settings_templates.py:1288
+#: lib/logitech_receiver/settings_templates.py:1338
 msgid "Tap and drag with three fingers"
-msgstr "用三根手指點選並拖曳"
+msgstr "三指輕點並拖曳"
 
-#: lib/logitech_receiver/settings_templates.py:1291
+#: lib/logitech_receiver/settings_templates.py:1341
 msgid "Suppress tap and edge gestures"
-msgstr "停用輕觸和邊緣手勢"
+msgstr "停用輕點與邊緣手勢"
 
-#: lib/logitech_receiver/settings_templates.py:1292
+#: lib/logitech_receiver/settings_templates.py:1342
 msgid "Disables tap and edge gestures (equivalent to pressing Fn+LeftClick)."
-msgstr "停用輕觸和邊緣手勢（相當於按下 Fn+左鍵點選）。"
+msgstr "停用輕點與邊緣手勢（相當於按下 Fn+滑鼠左鍵）。"
 
-#: lib/logitech_receiver/settings_templates.py:1294
+#: lib/logitech_receiver/settings_templates.py:1344
 msgid "Scroll with one finger"
 msgstr "用一根手指捲動"
 
-#: lib/logitech_receiver/settings_templates.py:1294
-#: lib/logitech_receiver/settings_templates.py:1295
-#: lib/logitech_receiver/settings_templates.py:1298
+#: lib/logitech_receiver/settings_templates.py:1344
+#: lib/logitech_receiver/settings_templates.py:1345
+#: lib/logitech_receiver/settings_templates.py:1348
 msgid "Scrolls."
 msgstr "捲動。"
 
-#: lib/logitech_receiver/settings_templates.py:1295
-#: lib/logitech_receiver/settings_templates.py:1298
+#: lib/logitech_receiver/settings_templates.py:1345
+#: lib/logitech_receiver/settings_templates.py:1348
 msgid "Scroll with two fingers"
 msgstr "用兩根手指捲動"
 
-#: lib/logitech_receiver/settings_templates.py:1296
+#: lib/logitech_receiver/settings_templates.py:1346
 msgid "Scroll horizontally with two fingers"
 msgstr "用兩根手指水平捲動"
 
-#: lib/logitech_receiver/settings_templates.py:1296
+#: lib/logitech_receiver/settings_templates.py:1346
 msgid "Scrolls horizontally."
 msgstr "水平捲動。"
 
-#: lib/logitech_receiver/settings_templates.py:1297
+#: lib/logitech_receiver/settings_templates.py:1347
 msgid "Scroll vertically with two fingers"
 msgstr "用兩根手指垂直捲動"
 
-#: lib/logitech_receiver/settings_templates.py:1297
+#: lib/logitech_receiver/settings_templates.py:1347
 msgid "Scrolls vertically."
 msgstr "垂直捲動。"
 
-#: lib/logitech_receiver/settings_templates.py:1299
+#: lib/logitech_receiver/settings_templates.py:1349
 msgid "Inverts the scrolling direction."
 msgstr "反轉捲動方向。"
 
-#: lib/logitech_receiver/settings_templates.py:1299
+#: lib/logitech_receiver/settings_templates.py:1349
 msgid "Natural scrolling"
 msgstr "自然捲動"
 
-#: lib/logitech_receiver/settings_templates.py:1300
+#: lib/logitech_receiver/settings_templates.py:1350
 msgid "Enables the thumbwheel."
 msgstr "啟用拇指滾輪。"
 
-#: lib/logitech_receiver/settings_templates.py:1300
+#: lib/logitech_receiver/settings_templates.py:1350
 msgid "Thumbwheel"
 msgstr "拇指滾輪"
 
-#: lib/logitech_receiver/settings_templates.py:1311
-#: lib/logitech_receiver/settings_templates.py:1315
+#: lib/logitech_receiver/settings_templates.py:1361
+#: lib/logitech_receiver/settings_templates.py:1365
 msgid "Swipe from the top edge"
 msgstr "從上緣滑動"
 
-#: lib/logitech_receiver/settings_templates.py:1312
+#: lib/logitech_receiver/settings_templates.py:1362
 msgid "Swipe from the left edge"
 msgstr "從左緣滑動"
 
-#: lib/logitech_receiver/settings_templates.py:1313
+#: lib/logitech_receiver/settings_templates.py:1363
 msgid "Swipe from the right edge"
 msgstr "從右緣滑動"
 
-#: lib/logitech_receiver/settings_templates.py:1314
+#: lib/logitech_receiver/settings_templates.py:1364
 msgid "Swipe from the bottom edge"
 msgstr "從下緣滑動"
 
-#: lib/logitech_receiver/settings_templates.py:1316
+#: lib/logitech_receiver/settings_templates.py:1366
 msgid "Swipe two fingers from the left edge"
-msgstr "從左緣滑動兩根手指"
+msgstr "用兩根手指從左緣滑動"
 
-#: lib/logitech_receiver/settings_templates.py:1317
+#: lib/logitech_receiver/settings_templates.py:1367
 msgid "Swipe two fingers from the right edge"
-msgstr "從右緣滑動兩根手指"
+msgstr "用兩根手指從右緣滑動"
 
-#: lib/logitech_receiver/settings_templates.py:1318
+#: lib/logitech_receiver/settings_templates.py:1368
 msgid "Swipe two fingers from the bottom edge"
-msgstr "從下緣滑動兩根手指"
+msgstr "用兩根手指從下緣滑動"
 
-#: lib/logitech_receiver/settings_templates.py:1319
+#: lib/logitech_receiver/settings_templates.py:1369
 msgid "Swipe two fingers from the top edge"
-msgstr "從上緣滑動兩根手指"
+msgstr "用兩根手指從上緣滑動"
 
-#: lib/logitech_receiver/settings_templates.py:1320
-#: lib/logitech_receiver/settings_templates.py:1324
+#: lib/logitech_receiver/settings_templates.py:1370
+#: lib/logitech_receiver/settings_templates.py:1374
 msgid "Pinch to zoom out; spread to zoom in."
-msgstr "捏合以縮小；張開以放大。"
+msgstr "雙指合攏以縮小；張開以放大。"
 
-#: lib/logitech_receiver/settings_templates.py:1320
+#: lib/logitech_receiver/settings_templates.py:1370
 msgid "Zoom with two fingers."
 msgstr "用兩根手指縮放。"
 
-#: lib/logitech_receiver/settings_templates.py:1321
+#: lib/logitech_receiver/settings_templates.py:1371
 msgid "Pinch to zoom out."
-msgstr "捏合以縮小。"
+msgstr "雙指合攏以縮小。"
 
-#: lib/logitech_receiver/settings_templates.py:1322
+#: lib/logitech_receiver/settings_templates.py:1372
 msgid "Spread to zoom in."
 msgstr "張開以放大。"
 
-#: lib/logitech_receiver/settings_templates.py:1323
+#: lib/logitech_receiver/settings_templates.py:1373
 msgid "Zoom with three fingers."
 msgstr "用三根手指縮放。"
 
-#: lib/logitech_receiver/settings_templates.py:1324
+#: lib/logitech_receiver/settings_templates.py:1374
 msgid "Zoom with two fingers"
 msgstr "用兩根手指縮放"
 
-#: lib/logitech_receiver/settings_templates.py:1342
+#: lib/logitech_receiver/settings_templates.py:1392
 msgid "Pixel zone"
 msgstr "像素區域"
 
-#: lib/logitech_receiver/settings_templates.py:1343
+#: lib/logitech_receiver/settings_templates.py:1393
 msgid "Ratio zone"
 msgstr "比例區域"
 
-#: lib/logitech_receiver/settings_templates.py:1344
+#: lib/logitech_receiver/settings_templates.py:1394
 msgid "Scale factor"
 msgstr "縮放係數"
 
-#: lib/logitech_receiver/settings_templates.py:1344
+#: lib/logitech_receiver/settings_templates.py:1394
 msgid "Sets the cursor speed."
-msgstr "設定游標速度。"
+msgstr "設定指標速度。"
 
-#: lib/logitech_receiver/settings_templates.py:1348
+#: lib/logitech_receiver/hidpp20.py:1195
+#: lib/logitech_receiver/settings_templates.py:1398
 msgid "Left"
 msgstr "左"
 
-#: lib/logitech_receiver/settings_templates.py:1348
+#: lib/logitech_receiver/settings_templates.py:1398
 msgid "Left-most coordinate."
 msgstr "最左邊的座標。"
 
-#: lib/logitech_receiver/settings_templates.py:1349
+#: lib/logitech_receiver/settings_templates.py:1399
 msgid "Bottom"
 msgstr "底部"
 
-#: lib/logitech_receiver/settings_templates.py:1349
+#: lib/logitech_receiver/settings_templates.py:1399
 msgid "Bottom coordinate."
 msgstr "底部座標。"
 
-#: lib/logitech_receiver/settings_templates.py:1350
+#: lib/logitech_receiver/settings_templates.py:1400
 msgid "Width"
 msgstr "寬度"
 
-#: lib/logitech_receiver/settings_templates.py:1350
+#: lib/logitech_receiver/settings_templates.py:1400
 msgid "Width."
 msgstr "寬度。"
 
-#: lib/logitech_receiver/settings_templates.py:1351
+#: lib/logitech_receiver/settings_templates.py:1401
 msgid "Height"
 msgstr "高度"
 
-#: lib/logitech_receiver/settings_templates.py:1351
+#: lib/logitech_receiver/settings_templates.py:1401
 msgid "Height."
 msgstr "高度。"
 
-#: lib/logitech_receiver/settings_templates.py:1352
+#: lib/logitech_receiver/settings_templates.py:1402
 msgid "Cursor speed."
-msgstr "游標速度。"
+msgstr "指標速度。"
 
-#: lib/logitech_receiver/settings_templates.py:1352
+#: lib/logitech_receiver/settings_templates.py:1402
 msgid "Scale"
 msgstr "縮放"
 
-#: lib/logitech_receiver/settings_templates.py:1358
+#: lib/logitech_receiver/settings_templates.py:1408
 msgid "Gestures"
 msgstr "手勢"
 
-#: lib/logitech_receiver/settings_templates.py:1359
+#: lib/logitech_receiver/settings_templates.py:1409
 msgid "Tweak the mouse/touchpad behaviour."
-msgstr "調整滑鼠/觸控板行為。"
+msgstr "調整滑鼠／觸控板行為。"
 
-#: lib/logitech_receiver/settings_templates.py:1375
+#: lib/logitech_receiver/settings_templates.py:1425
 msgid "Gestures Diversion"
-msgstr "手勢轉換"
+msgstr "手勢事件轉送"
 
-#: lib/logitech_receiver/settings_templates.py:1376
+#: lib/logitech_receiver/settings_templates.py:1426
 msgid "Divert mouse/touchpad gestures."
-msgstr "轉換滑鼠/觸控板手勢。"
+msgstr "轉送滑鼠／觸控板的手勢事件。"
 
-#: lib/logitech_receiver/settings_templates.py:1392
+#: lib/logitech_receiver/settings_templates.py:1442
 msgid "Gesture params"
 msgstr "手勢參數"
 
-#: lib/logitech_receiver/settings_templates.py:1393
+#: lib/logitech_receiver/settings_templates.py:1443
 msgid "Change numerical parameters of a mouse/touchpad."
-msgstr "變更滑鼠/觸控板的數值參數。"
+msgstr "變更滑鼠／觸控板的數值參數。"
 
-#: lib/logitech_receiver/settings_templates.py:1417
+#: lib/logitech_receiver/settings_templates.py:1467
 msgid "M-Key LEDs"
 msgstr "M 鍵 LED"
 
-#: lib/logitech_receiver/settings_templates.py:1419
+#: lib/logitech_receiver/settings_templates.py:1469
 msgid "Control the M-Key LEDs."
 msgstr "控制 M 鍵 LED。"
 
-#: lib/logitech_receiver/settings_templates.py:1423
-#: lib/logitech_receiver/settings_templates.py:1454
+#: lib/logitech_receiver/settings_templates.py:1473
+#: lib/logitech_receiver/settings_templates.py:1504
 msgid "May need G Keys diverted to be effective."
-msgstr "可能需要轉向 G 鍵才能生效。"
+msgstr "可能需要啟用 G 鍵事件轉送才能生效。"
 
-#: lib/logitech_receiver/settings_templates.py:1429
+#: lib/logitech_receiver/settings_templates.py:1479
 #, python-format
 msgid "Lights up the %s key."
 msgstr "點亮 %s 鍵。"
 
-#: lib/logitech_receiver/settings_templates.py:1448
+#: lib/logitech_receiver/settings_templates.py:1498
 msgid "MR-Key LED"
 msgstr "MR 鍵 LED"
 
-#: lib/logitech_receiver/settings_templates.py:1450
+#: lib/logitech_receiver/settings_templates.py:1500
 msgid "Control the MR-Key LED."
 msgstr "控制 MR 鍵 LED。"
 
-#: lib/logitech_receiver/settings_templates.py:1471
+#: lib/logitech_receiver/settings_templates.py:1521
 msgid "Persistent Key/Button Mapping"
-msgstr "持久按鍵/按鈕對應"
+msgstr "永久按鍵／按鈕對應"
 
-#: lib/logitech_receiver/settings_templates.py:1473
+#: lib/logitech_receiver/settings_templates.py:1523
 msgid "Permanently change the mapping for the key or button."
-msgstr "永久變更按鍵或按鈕的對應。"
+msgstr "將按鍵或按鈕的對應永久儲存至裝置。"
 
-#: lib/logitech_receiver/settings_templates.py:1475
+#: lib/logitech_receiver/settings_templates.py:1525
 msgid ""
 "Changing important keys or buttons (such as for the left mouse button) can "
 "result in an unusable system."
 msgstr "變更重要的按鍵或按鈕（例如滑鼠左鍵）可能會導致系統無法使用。"
 
-#: lib/logitech_receiver/settings_templates.py:1532
+#: lib/logitech_receiver/settings_templates.py:1582
 msgid "Sidetone"
 msgstr "側音"
 
-#: lib/logitech_receiver/settings_templates.py:1533
+#: lib/logitech_receiver/settings_templates.py:1583
 msgid "Set sidetone level."
 msgstr "設定側音等級。"
 
-#: lib/logitech_receiver/settings_templates.py:1542
+#: lib/logitech_receiver/settings_templates.py:1592
 msgid "Equalizer"
-msgstr "均衡器"
+msgstr "等化器"
 
-#: lib/logitech_receiver/settings_templates.py:1543
+#: lib/logitech_receiver/settings_templates.py:1593
+#: lib/logitech_receiver/settings_templates.py:1902
 msgid "Set equalizer levels."
-msgstr "設定等化器等級。"
+msgstr "調整等化器各頻段的增益。"
 
-#: lib/logitech_receiver/settings_templates.py:1565
+#: lib/logitech_receiver/settings_templates.py:1615
+#: lib/logitech_receiver/settings_templates.py:1930
+#: lib/logitech_receiver/settings_templates.py:2056
+#: lib/logitech_receiver/settings_templates.py:2058
 msgid "Hz"
 msgstr "Hz"
 
-#: lib/logitech_receiver/settings_templates.py:1571
+#: lib/logitech_receiver/settings_templates.py:1621
 msgid "Power Management"
 msgstr "電源管理"
 
-#: lib/logitech_receiver/settings_templates.py:1572
+#: lib/logitech_receiver/settings_templates.py:1622
 msgid "Power off in minutes (0 for never)."
 msgstr "幾分鐘後關機（0 表示永不關機）。"
 
-#: lib/logitech_receiver/settings_templates.py:1584
+#: lib/logitech_receiver/settings_templates.py:3134
 msgid "Brightness Control"
 msgstr "亮度控制"
 
-#: lib/logitech_receiver/settings_templates.py:1585
+#: lib/logitech_receiver/settings_templates.py:3135
 msgid "Control overall brightness"
 msgstr "控制整體亮度"
 
-#: lib/logitech_receiver/settings_templates.py:1628
-#: lib/logitech_receiver/settings_templates.py:1681
+#: lib/logitech_receiver/settings_templates.py:2429
+#: lib/logitech_receiver/settings_templates.py:3206
+#: lib/logitech_receiver/settings_templates.py:3298
 msgid "LED Control"
 msgstr "LED 控制"
 
-#: lib/logitech_receiver/settings_templates.py:1629
-#: lib/logitech_receiver/settings_templates.py:1682
-msgid "Switch control of LED zones between device and Solaar"
-msgstr "在裝置與 Solaar 之間切換 LED 區域控制"
-
-#: lib/logitech_receiver/settings_templates.py:1644
-#: lib/logitech_receiver/settings_templates.py:1692
+#: lib/logitech_receiver/settings_templates.py:3230
+#: lib/logitech_receiver/settings_templates.py:3744
 msgid "LED Zone Effects"
 msgstr "LED 區域效果"
 
-#: lib/logitech_receiver/settings_templates.py:1645
-#: lib/logitech_receiver/settings_templates.py:1693
-msgid "LED Control needs to be set to Solaar to be effective."
-msgstr "需要將 LED 控制設為 Solaar 才能生效。"
-
-#: lib/logitech_receiver/settings_templates.py:1645
-#: lib/logitech_receiver/settings_templates.py:1693
+#: lib/logitech_receiver/settings_templates.py:3231
+#: lib/logitech_receiver/settings_templates.py:3745
 msgid "Set effect for LED Zone"
 msgstr "設定 LED 區域的效果"
 
-#: lib/logitech_receiver/settings_templates.py:1647
+#: lib/logitech_receiver/settings_templates.py:3233
 msgid "Color"
 msgstr "顏色"
 
-#: lib/logitech_receiver/settings_templates.py:1648
+#: lib/logitech_receiver/settings_templates.py:2621
+#: lib/logitech_receiver/settings_templates.py:3234
 msgid "Speed"
 msgstr "速度"
 
-#: lib/logitech_receiver/settings_templates.py:1649
+#: lib/logitech_receiver/settings_templates.py:2914
+#: lib/logitech_receiver/settings_templates.py:3238
 msgid "Period"
 msgstr "週期"
 
-#: lib/logitech_receiver/settings_templates.py:1650
+#: lib/logitech_receiver/settings_templates.py:2909
+#: lib/logitech_receiver/settings_templates.py:3243
 msgid "Intensity"
 msgstr "強度"
 
-#: lib/logitech_receiver/settings_templates.py:1651
+#: lib/logitech_receiver/settings_templates.py:3244
 msgid "Ramp"
 msgstr "漸變"
 
-#: lib/logitech_receiver/settings_templates.py:1666
+#: lib/logitech_receiver/settings_templates.py:3279
 msgid "LEDs"
 msgstr "LED 燈"
 
-#: lib/logitech_receiver/settings_templates.py:1703
+#: lib/logitech_receiver/settings_templates.py:3847
+#: lib/solaar/ui/perkey/dialog.py:87
 msgid "Per-key Lighting"
 msgstr "單鍵照明"
 
-#: lib/logitech_receiver/settings_templates.py:1704
+#: lib/logitech_receiver/settings_templates.py:3849
 msgid "Control per-key lighting."
 msgstr "控制單鍵照明。"
 
-#: lib/logitech_receiver/settings_templates.py:1786
+#: lib/logitech_receiver/settings_templates.py:4182
 msgid "Force Sensing Buttons"
 msgstr "力道感測按鈕"
 
-#: lib/logitech_receiver/settings_templates.py:1787
+#: lib/logitech_receiver/settings_templates.py:4183
 msgid "Change the force required to activate button."
 msgstr "調整觸發按鈕所需的力道。"
 
-#: lib/logitech_receiver/settings_templates.py:1804
+#: lib/logitech_receiver/settings_templates.py:4200
 msgid "Force Sensing Button"
 msgstr "力道感測按鈕"
 
-#: lib/logitech_receiver/settings_templates.py:1814
-msgid "Haptic Feeback Level"
-msgstr "觸覺回饋等級"
-
-#: lib/logitech_receiver/settings_templates.py:1815
+#: lib/logitech_receiver/settings_templates.py:4372
 msgid "Change power of haptic feedback.  (Zero to turn off.)"
-msgstr "變更觸覺回饋的力度，設為 0 可關閉。"
+msgstr "變更觸覺回饋的強度。（設為 0 可關閉。）"
 
-#: lib/logitech_receiver/settings_templates.py:1857
+#: lib/logitech_receiver/settings_templates.py:4414
 msgid "Play Haptic Waveform"
 msgstr "播放觸覺波形"
 
-#: lib/logitech_receiver/settings_templates.py:1858
+#: lib/logitech_receiver/settings_templates.py:4415
 msgid "Tell device to play a haptic waveform."
 msgstr "指示裝置播放觸覺波形。"
 
@@ -1210,21 +1200,21 @@ msgid ""
 "keyboards, mice, and tablets."
 msgstr ""
 "管理羅技接收器、\n"
-"鍵盤、滑鼠和平板電腦。"
+"鍵盤、滑鼠和繪圖板。"
 
-#: lib/solaar/ui/about/model.py:63
+#: lib/solaar/ui/about/model.py:64
 msgid "Additional Programming"
 msgstr "額外程式設計"
 
-#: lib/solaar/ui/about/model.py:64
+#: lib/solaar/ui/about/model.py:65
 msgid "GUI design"
 msgstr "圖形介面設計"
 
-#: lib/solaar/ui/about/model.py:66
+#: lib/solaar/ui/about/model.py:67
 msgid "Testing"
 msgstr "測試"
 
-#: lib/solaar/ui/about/model.py:74
+#: lib/solaar/ui/about/model.py:75
 msgid "Logitech documentation"
 msgstr "羅技說明文件"
 
@@ -1233,7 +1223,7 @@ msgstr "羅技說明文件"
 msgid "Unpair"
 msgstr "取消配對"
 
-#: lib/solaar/ui/action.py:91 lib/solaar/ui/diversion_rules.py:141
+#: lib/solaar/ui/action.py:91 lib/solaar/ui/diversion_rules.py:142
 msgid "Cancel"
 msgstr "取消"
 
@@ -1244,19 +1234,19 @@ msgstr "權限錯誤"
 #: lib/solaar/ui/common.py:44
 #, python-format
 msgid ""
-"Found a Logitech receiver or device (%s), but did not have permission to "
-"open it."
-msgstr "找到羅技接收器或裝置 (%s)，但沒有權限開啟。"
+"Found a Logitech receiver or device (%s), but did not have permission to open"
+" it."
+msgstr "找到羅技接收器或裝置（%s），但沒有權限開啟。"
 
 #: lib/solaar/ui/common.py:46
 msgid ""
-"If you've just installed Solaar, try disconnecting the receiver or device "
-"and then reconnecting it."
+"If you've just installed Solaar, try disconnecting the receiver or device and"
+" then reconnecting it."
 msgstr "若剛安裝 Solaar，請嘗試中斷接收器或裝置的連線，然後重新連接。"
 
 #: lib/solaar/ui/common.py:49
 msgid "Cannot connect to device error"
-msgstr "無法連接到裝置錯誤"
+msgstr "裝置連線錯誤"
 
 #: lib/solaar/ui/common.py:51
 #, python-format
@@ -1275,352 +1265,356 @@ msgstr "請嘗試中斷裝置連線然後重新連接，或將其關閉後再開
 msgid "Unpairing failed"
 msgstr "取消配對失敗"
 
+# The source uses str.format(): {device} and {receiver} are the placeholders;
+# the preceding literal percent signs are unintended and omitted from the
+# translation.
 #: lib/solaar/ui/common.py:58
 #, python-brace-format
 msgid "Failed to unpair %{device} from %{receiver}."
-msgstr "無法取消 %{device} 與 %{receiver} 的配對。"
+msgstr "無法取消 {device} 與 {receiver} 的配對。"
 
 #: lib/solaar/ui/common.py:63
 msgid "The receiver returned an error, with no further details."
 msgstr "接收器傳回錯誤，未提供進一步詳細資訊。"
 
-#: lib/solaar/ui/config_panel.py:245
+#: lib/solaar/ui/config_panel.py:254
 msgid "Complete - ENTER to change"
 msgstr "完成 - 按 ENTER 鍵變更"
 
-#: lib/solaar/ui/config_panel.py:245
+#: lib/solaar/ui/config_panel.py:254
 msgid "Incomplete"
 msgstr "未完成"
 
-#: lib/solaar/ui/config_panel.py:491 lib/solaar/ui/config_panel.py:543
+#: lib/solaar/ui/config_panel.py:500 lib/solaar/ui/config_panel.py:552
+#: lib/solaar/ui/config_panel.py:619
 #, python-format
 msgid "%d value"
 msgid_plural "%d values"
 msgstr[0] "%d 個值"
 
-#: lib/solaar/ui/config_panel.py:642
+#: lib/solaar/ui/config_panel.py:805
 msgid "Changes allowed"
 msgstr "允許變更"
 
-#: lib/solaar/ui/config_panel.py:643
+#: lib/solaar/ui/config_panel.py:806
 msgid "No changes allowed"
 msgstr "不允許變更"
 
-#: lib/solaar/ui/config_panel.py:644
+#: lib/solaar/ui/config_panel.py:807
 msgid "Ignore this setting"
 msgstr "忽略此設定"
 
-#: lib/solaar/ui/config_panel.py:690
+#: lib/solaar/ui/config_panel.py:1022
 msgid "Working"
-msgstr "工作中"
+msgstr "處理中"
 
-#: lib/solaar/ui/config_panel.py:693
+#: lib/solaar/ui/config_panel.py:1025
 msgid "Read/write operation failed."
-msgstr "讀取/寫入操作失敗。"
+msgstr "讀取／寫入操作失敗。"
 
 #: lib/solaar/ui/desktop_notifications.py:112
 msgid "unspecified reason"
 msgstr "未指定原因"
 
-#: lib/solaar/ui/diversion_rules.py:103
+#: lib/solaar/ui/diversion_rules.py:104
 msgid "Built-in rules"
 msgstr "內建規則"
 
-#: lib/solaar/ui/diversion_rules.py:103
+#: lib/solaar/ui/diversion_rules.py:104
 msgid "User-defined rules"
 msgstr "使用者定義規則"
 
-#: lib/solaar/ui/diversion_rules.py:105 lib/solaar/ui/diversion_rules.py:1126
+#: lib/solaar/ui/diversion_rules.py:106 lib/solaar/ui/diversion_rules.py:1127
 msgid "Rule"
 msgstr "規則"
 
-#: lib/solaar/ui/diversion_rules.py:106 lib/solaar/ui/diversion_rules.py:382
-#: lib/solaar/ui/diversion_rules.py:509
+#: lib/solaar/ui/diversion_rules.py:107 lib/solaar/ui/diversion_rules.py:383
+#: lib/solaar/ui/diversion_rules.py:510
 msgid "Sub-rule"
 msgstr "子規則"
 
-#: lib/solaar/ui/diversion_rules.py:108
+#: lib/solaar/ui/diversion_rules.py:109
 msgid "[empty]"
 msgstr "[空白]"
 
-#: lib/solaar/ui/diversion_rules.py:132
+#: lib/solaar/ui/diversion_rules.py:133
 msgid "Make changes permanent?"
 msgstr "要永久套用變更嗎？"
 
-#: lib/solaar/ui/diversion_rules.py:137
+#: lib/solaar/ui/diversion_rules.py:138
 msgid "Yes"
 msgstr "是"
 
-#: lib/solaar/ui/diversion_rules.py:139
+#: lib/solaar/ui/diversion_rules.py:140
 msgid "No"
 msgstr "否"
 
-#: lib/solaar/ui/diversion_rules.py:144
+#: lib/solaar/ui/diversion_rules.py:145
 msgid "If you choose No, changes will be lost when Solaar is closed."
-msgstr "若選擇否，關閉 Solaar 時將會遺失變更。"
+msgstr "若選擇「否」，關閉 Solaar 時將會遺失變更。"
 
-#: lib/solaar/ui/diversion_rules.py:273
+#: lib/solaar/ui/diversion_rules.py:274
 msgid "Paste here"
 msgstr "在此貼上"
 
-#: lib/solaar/ui/diversion_rules.py:275
+#: lib/solaar/ui/diversion_rules.py:276
 msgid "Paste above"
 msgstr "在上方貼上"
 
-#: lib/solaar/ui/diversion_rules.py:277
+#: lib/solaar/ui/diversion_rules.py:278
 msgid "Paste below"
 msgstr "在下方貼上"
 
-#: lib/solaar/ui/diversion_rules.py:283
+#: lib/solaar/ui/diversion_rules.py:284
 msgid "Paste rule here"
 msgstr "在此貼上規則"
 
-#: lib/solaar/ui/diversion_rules.py:285
+#: lib/solaar/ui/diversion_rules.py:286
 msgid "Paste rule above"
 msgstr "在上方貼上規則"
 
-#: lib/solaar/ui/diversion_rules.py:287
+#: lib/solaar/ui/diversion_rules.py:288
 msgid "Paste rule below"
 msgstr "在下方貼上規則"
 
-#: lib/solaar/ui/diversion_rules.py:291
+#: lib/solaar/ui/diversion_rules.py:292
 msgid "Paste rule"
 msgstr "貼上規則"
 
-#: lib/solaar/ui/diversion_rules.py:306
+#: lib/solaar/ui/diversion_rules.py:307
 msgid "Insert here"
 msgstr "在此插入"
 
-#: lib/solaar/ui/diversion_rules.py:308
+#: lib/solaar/ui/diversion_rules.py:309
 msgid "Insert above"
 msgstr "在上方插入"
 
-#: lib/solaar/ui/diversion_rules.py:310
+#: lib/solaar/ui/diversion_rules.py:311
 msgid "Insert below"
 msgstr "在下方插入"
 
-#: lib/solaar/ui/diversion_rules.py:316
+#: lib/solaar/ui/diversion_rules.py:317
 msgid "Insert new rule here"
 msgstr "在此插入新規則"
 
-#: lib/solaar/ui/diversion_rules.py:318
+#: lib/solaar/ui/diversion_rules.py:319
 msgid "Insert new rule above"
 msgstr "在上方插入新規則"
 
-#: lib/solaar/ui/diversion_rules.py:320
+#: lib/solaar/ui/diversion_rules.py:321
 msgid "Insert new rule below"
 msgstr "在下方插入新規則"
 
-#: lib/solaar/ui/diversion_rules.py:347
+#: lib/solaar/ui/diversion_rules.py:348
 msgid "Flatten"
-msgstr "平面化"
+msgstr "移除外層結構"
 
-#: lib/solaar/ui/diversion_rules.py:380
+#: lib/solaar/ui/diversion_rules.py:381
 msgid "Insert"
 msgstr "插入"
 
-#: lib/solaar/ui/diversion_rules.py:383 lib/solaar/ui/diversion_rules.py:511
-#: lib/solaar/ui/diversion_rules.py:1158
+#: lib/solaar/ui/diversion_rules.py:384 lib/solaar/ui/diversion_rules.py:512
+#: lib/solaar/ui/diversion_rules.py:1159
 msgid "Or"
 msgstr "或"
 
-#: lib/solaar/ui/diversion_rules.py:384 lib/solaar/ui/diversion_rules.py:510
-#: lib/solaar/ui/diversion_rules.py:1144
+#: lib/solaar/ui/diversion_rules.py:385 lib/solaar/ui/diversion_rules.py:511
+#: lib/solaar/ui/diversion_rules.py:1145
 msgid "And"
 msgstr "且"
 
-#: lib/solaar/ui/diversion_rules.py:386
+#: lib/solaar/ui/diversion_rules.py:387
 msgid "Condition"
 msgstr "條件"
 
-#: lib/solaar/ui/diversion_rules.py:388 lib/solaar/ui/rule_conditions.py:154
+#: lib/solaar/ui/diversion_rules.py:389 lib/solaar/ui/rule_conditions.py:154
 msgid "Feature"
 msgstr "功能"
 
-#: lib/solaar/ui/diversion_rules.py:389 lib/solaar/ui/rule_conditions.py:188
+#: lib/solaar/ui/diversion_rules.py:390 lib/solaar/ui/rule_conditions.py:188
 msgid "Report"
 msgstr "回報"
 
-#: lib/solaar/ui/diversion_rules.py:390 lib/solaar/ui/rule_conditions.py:69
+#: lib/solaar/ui/diversion_rules.py:391 lib/solaar/ui/rule_conditions.py:69
 msgid "Process"
 msgstr "處理程序"
 
-#: lib/solaar/ui/diversion_rules.py:391
+#: lib/solaar/ui/diversion_rules.py:392
 msgid "Mouse process"
-msgstr "滑鼠處理程序"
+msgstr "滑鼠指向的處理程序"
 
-#: lib/solaar/ui/diversion_rules.py:392 lib/solaar/ui/rule_conditions.py:225
+#: lib/solaar/ui/diversion_rules.py:393 lib/solaar/ui/rule_conditions.py:225
 msgid "Modifiers"
 msgstr "修飾鍵"
 
-#: lib/solaar/ui/diversion_rules.py:393 lib/solaar/ui/rule_conditions.py:277
+#: lib/solaar/ui/diversion_rules.py:394 lib/solaar/ui/rule_conditions.py:277
 msgid "Key"
 msgstr "按鍵"
 
-#: lib/solaar/ui/diversion_rules.py:394 lib/solaar/ui/rule_conditions.py:318
+#: lib/solaar/ui/diversion_rules.py:395 lib/solaar/ui/rule_conditions.py:318
 msgid "KeyIsDown"
 msgstr "按鍵處於按下狀態"
 
-#: lib/solaar/ui/diversion_rules.py:395 lib/solaar/ui/diversion_rules.py:1432
+#: lib/solaar/ui/diversion_rules.py:396 lib/solaar/ui/diversion_rules.py:1433
 msgid "Active"
 msgstr "使用中"
 
-#: lib/solaar/ui/diversion_rules.py:396 lib/solaar/ui/diversion_rules.py:1390
-#: lib/solaar/ui/diversion_rules.py:1441 lib/solaar/ui/diversion_rules.py:1487
+#: lib/solaar/ui/diversion_rules.py:397 lib/solaar/ui/diversion_rules.py:1391
+#: lib/solaar/ui/diversion_rules.py:1442 lib/solaar/ui/diversion_rules.py:1488
 msgid "Device"
 msgstr "裝置"
 
-#: lib/solaar/ui/diversion_rules.py:397 lib/solaar/ui/diversion_rules.py:1467
+#: lib/solaar/ui/diversion_rules.py:398 lib/solaar/ui/diversion_rules.py:1468
 msgid "Host"
 msgstr "主機"
 
-#: lib/solaar/ui/diversion_rules.py:398 lib/solaar/ui/diversion_rules.py:1506
+#: lib/solaar/ui/diversion_rules.py:399 lib/solaar/ui/diversion_rules.py:1507
 msgid "Setting"
 msgstr "設定"
 
-#: lib/solaar/ui/diversion_rules.py:399 lib/solaar/ui/rule_conditions.py:333
+#: lib/solaar/ui/diversion_rules.py:400 lib/solaar/ui/rule_conditions.py:333
 #: lib/solaar/ui/rule_conditions.py:382
 msgid "Test"
 msgstr "測試"
 
-#: lib/solaar/ui/diversion_rules.py:400 lib/solaar/ui/rule_conditions.py:507
+#: lib/solaar/ui/diversion_rules.py:401 lib/solaar/ui/rule_conditions.py:507
 msgid "Test bytes"
 msgstr "測試位元組"
 
-#: lib/solaar/ui/diversion_rules.py:401 lib/solaar/ui/rule_conditions.py:608
+#: lib/solaar/ui/diversion_rules.py:402 lib/solaar/ui/rule_conditions.py:608
 msgid "Mouse Gesture"
 msgstr "滑鼠手勢"
 
-#: lib/solaar/ui/diversion_rules.py:405
+#: lib/solaar/ui/diversion_rules.py:406
 msgid "Action"
 msgstr "動作"
 
-#: lib/solaar/ui/diversion_rules.py:407 lib/solaar/ui/rule_actions.py:138
+#: lib/solaar/ui/diversion_rules.py:408 lib/solaar/ui/rule_actions.py:138
 msgid "Key press"
-msgstr "按鍵按下"
+msgstr "模擬按鍵"
 
-#: lib/solaar/ui/diversion_rules.py:408 lib/solaar/ui/rule_actions.py:191
+#: lib/solaar/ui/diversion_rules.py:409 lib/solaar/ui/rule_actions.py:191
 msgid "Mouse scroll"
 msgstr "滑鼠捲動"
 
-#: lib/solaar/ui/diversion_rules.py:409 lib/solaar/ui/rule_actions.py:256
+#: lib/solaar/ui/diversion_rules.py:410 lib/solaar/ui/rule_actions.py:256
 msgid "Mouse click"
-msgstr "滑鼠點選"
+msgstr "滑鼠點按"
 
-#: lib/solaar/ui/diversion_rules.py:410
+#: lib/solaar/ui/diversion_rules.py:411
 msgid "Set"
-msgstr "設定"
+msgstr "變更設定"
 
-#: lib/solaar/ui/diversion_rules.py:411 lib/solaar/ui/rule_actions.py:328
+#: lib/solaar/ui/diversion_rules.py:412 lib/solaar/ui/rule_actions.py:328
 msgid "Execute"
 msgstr "執行"
 
-#: lib/solaar/ui/diversion_rules.py:412 lib/solaar/ui/diversion_rules.py:1189
+#: lib/solaar/ui/diversion_rules.py:413 lib/solaar/ui/diversion_rules.py:1190
 msgid "Later"
 msgstr "稍後"
 
-#: lib/solaar/ui/diversion_rules.py:441
+#: lib/solaar/ui/diversion_rules.py:442
 msgid "Insert new rule"
 msgstr "插入新規則"
 
-#: lib/solaar/ui/diversion_rules.py:461 lib/solaar/ui/rule_actions.py:82
+#: lib/solaar/ui/diversion_rules.py:462 lib/solaar/ui/rule_actions.py:82
 #: lib/solaar/ui/rule_actions.py:287 lib/solaar/ui/rule_conditions.py:556
 msgid "Delete"
 msgstr "刪除"
 
-#: lib/solaar/ui/diversion_rules.py:483
+#: lib/solaar/ui/diversion_rules.py:484
 msgid "Negate"
 msgstr "否定"
 
-#: lib/solaar/ui/diversion_rules.py:507
+#: lib/solaar/ui/diversion_rules.py:508
 msgid "Wrap with"
-msgstr "包裝為"
+msgstr "加上外層"
 
-#: lib/solaar/ui/diversion_rules.py:537
+#: lib/solaar/ui/diversion_rules.py:538
 msgid "Cut"
 msgstr "剪下"
 
-#: lib/solaar/ui/diversion_rules.py:553
+#: lib/solaar/ui/diversion_rules.py:554
 msgid "Paste"
 msgstr "貼上"
 
-#: lib/solaar/ui/diversion_rules.py:559
+#: lib/solaar/ui/diversion_rules.py:560
 msgid "Copy"
 msgstr "複製"
 
-#: lib/solaar/ui/diversion_rules.py:568
+#: lib/solaar/ui/diversion_rules.py:569
 msgid "Solaar Rule Editor"
 msgstr "Solaar 規則編輯器"
 
-#: lib/solaar/ui/diversion_rules.py:668
+#: lib/solaar/ui/diversion_rules.py:669
 msgid "Save changes"
 msgstr "儲存變更"
 
-#: lib/solaar/ui/diversion_rules.py:673
+#: lib/solaar/ui/diversion_rules.py:674
 msgid "Discard changes"
 msgstr "捨棄變更"
 
-#: lib/solaar/ui/diversion_rules.py:1104
+#: lib/solaar/ui/diversion_rules.py:1105
 msgid "This editor does not support the selected rule component yet."
 msgstr "此編輯器尚未支援所選的規則元件。"
 
-#: lib/solaar/ui/diversion_rules.py:1169
+#: lib/solaar/ui/diversion_rules.py:1170
 msgid ""
 "Number of seconds to delay.  Delay between 0 and 1 is done with higher "
 "precision."
 msgstr "延遲的秒數。0 到 1 秒之間的延遲會以較高的精確度執行。"
 
-#: lib/solaar/ui/diversion_rules.py:1207
+#: lib/solaar/ui/diversion_rules.py:1208
 msgid "Not"
 msgstr "非"
 
-#: lib/solaar/ui/diversion_rules.py:1238
+#: lib/solaar/ui/diversion_rules.py:1239
 msgid "Toggle"
 msgstr "切換"
 
-#: lib/solaar/ui/diversion_rules.py:1239
+#: lib/solaar/ui/diversion_rules.py:1240
 msgid "True"
 msgstr "真"
 
-#: lib/solaar/ui/diversion_rules.py:1240
+#: lib/solaar/ui/diversion_rules.py:1241
 msgid "False"
 msgstr "假"
 
-#: lib/solaar/ui/diversion_rules.py:1253
+#: lib/solaar/ui/diversion_rules.py:1254
 msgid "Unsupported setting"
 msgstr "不支援的設定"
 
-#: lib/solaar/ui/diversion_rules.py:1396 lib/solaar/ui/diversion_rules.py:1415
-#: lib/solaar/ui/diversion_rules.py:1493 lib/solaar/ui/diversion_rules.py:1748
-#: lib/solaar/ui/diversion_rules.py:1766
+#: lib/solaar/ui/diversion_rules.py:1397 lib/solaar/ui/diversion_rules.py:1416
+#: lib/solaar/ui/diversion_rules.py:1494 lib/solaar/ui/diversion_rules.py:1758
+#: lib/solaar/ui/diversion_rules.py:1776
 msgid "Originating device"
 msgstr "來源裝置"
 
-#: lib/solaar/ui/diversion_rules.py:1428
+#: lib/solaar/ui/diversion_rules.py:1429
 msgid "Device is active and its settings can be changed."
 msgstr "裝置處於使用中狀態，可以變更其設定。"
 
-#: lib/solaar/ui/diversion_rules.py:1437
+#: lib/solaar/ui/diversion_rules.py:1438
 msgid "Device that originated the current notification."
 msgstr "產生目前通知的裝置。"
 
-#: lib/solaar/ui/diversion_rules.py:1450
+#: lib/solaar/ui/diversion_rules.py:1451
 msgid "Name of host computer."
 msgstr "主機電腦名稱。"
 
-#: lib/solaar/ui/diversion_rules.py:1520
+#: lib/solaar/ui/diversion_rules.py:1521
 msgid "Value"
 msgstr "值"
 
-#: lib/solaar/ui/diversion_rules.py:1529
+#: lib/solaar/ui/diversion_rules.py:1530
 msgid "Item"
 msgstr "項目"
 
-#: lib/solaar/ui/diversion_rules.py:1808
+#: lib/solaar/ui/diversion_rules.py:1818
 msgid "Change setting on device"
 msgstr "變更裝置上的設定"
 
-#: lib/solaar/ui/diversion_rules.py:1824
+#: lib/solaar/ui/diversion_rules.py:1834
 msgid "Setting on device"
 msgstr "裝置上的設定"
 
@@ -1643,11 +1637,11 @@ msgstr "Unifying 接收器僅相容於 Unifying 裝置。"
 
 #: lib/solaar/ui/pair_window.py:53
 msgid "Other receivers are only compatible with a few devices."
-msgstr "其他接收器僅支援少數裝置。"
+msgstr "其他接收器僅相容於少數裝置。"
 
 #: lib/solaar/ui/pair_window.py:55
 msgid "For most devices, turn on the device you want to pair."
-msgstr "多數裝置只要開啟想要配對的裝置即可。"
+msgstr "對大多數裝置，只要將要配對的裝置開啟電源即可。"
 
 #: lib/solaar/ui/pair_window.py:56
 msgid "If the device is already turned on, turn it off and on again."
@@ -1655,14 +1649,12 @@ msgstr "若裝置已開啟，請將其關閉後再重新開啟。"
 
 #: lib/solaar/ui/pair_window.py:58
 msgid "The device must not be paired with a nearby powered-on receiver."
-msgstr "裝置不得與附近已開啟的接收器配對。"
+msgstr "請確認裝置未與附近已開啟電源的接收器配對。"
 
 #: lib/solaar/ui/pair_window.py:61
 msgid ""
-"For devices with multiple channels, press, hold, and release the button for "
-"the channel you wish to pair\n"
-"or use the channel switch button to select a channel and then press, hold, "
-"and release the channel switch button."
+"For devices with multiple channels, press, hold, and release the button for the channel you wish to pair\n"
+"or use the channel switch button to select a channel and then press, hold, and release the channel switch button."
 msgstr ""
 "對於有多個通道的裝置，請按住並放開想要配對通道的按鈕，\n"
 "或使用通道切換按鈕選擇通道後，再按住並放開通道切換按鈕。"
@@ -1697,7 +1689,7 @@ msgstr ""
 #: lib/solaar/ui/pair_window.py:168
 #, python-format
 msgid "Enter passcode on %(name)s."
-msgstr "請在 %(name)s 上輸入密碼。"
+msgstr "請在 %(name)s 上輸入配對碼。"
 
 #: lib/solaar/ui/pair_window.py:171
 #, python-format
@@ -1706,11 +1698,11 @@ msgstr "請輸入 %(passcode)s，然後按 Enter 鍵。"
 
 #: lib/solaar/ui/pair_window.py:176
 msgid "left"
-msgstr "左"
+msgstr "左鍵"
 
 #: lib/solaar/ui/pair_window.py:176
 msgid "right"
-msgstr "右"
+msgstr "右鍵"
 
 #: lib/solaar/ui/pair_window.py:178
 #, python-format
@@ -1718,7 +1710,7 @@ msgid ""
 "Press %(code)s\n"
 "and then press left and right buttons simultaneously."
 msgstr ""
-"請按下 %(code)s\n"
+"請依序按下 %(code)s\n"
 "然後同時按下左鍵和右鍵。"
 
 #: lib/solaar/ui/pair_window.py:221
@@ -1754,8 +1746,8 @@ msgid ""
 "Simulate a chorded key click or depress or release.\n"
 "On Wayland requires write access to /dev/uinput."
 msgstr ""
-"模擬組合鍵點選或按下或放開。\n"
-"在 Wayland 上需要對 /dev/uinput 的寫入權限。"
+"模擬組合鍵的按下並放開、僅按下或僅放開。\n"
+"在 Wayland 下需要 /dev/uinput 的寫入權限。"
 
 #: lib/solaar/ui/rule_actions.py:60
 msgid "Add key"
@@ -1763,7 +1755,7 @@ msgstr "新增按鍵"
 
 #: lib/solaar/ui/rule_actions.py:63
 msgid "Click"
-msgstr "點選"
+msgstr "按下並放開"
 
 #: lib/solaar/ui/rule_actions.py:66
 msgid "Depress"
@@ -1779,15 +1771,15 @@ msgid ""
 "On Wayland requires write access to /dev/uinput."
 msgstr ""
 "模擬滑鼠捲動。\n"
-"在 Wayland 上需要對 /dev/uinput 的寫入權限。"
+"在 Wayland 下需要 /dev/uinput 的寫入權限。"
 
 #: lib/solaar/ui/rule_actions.py:211
 msgid ""
 "Simulate a mouse click.\n"
 "On Wayland requires write access to /dev/uinput."
 msgstr ""
-"模擬滑鼠點選。\n"
-"在 Wayland 上需要對 /dev/uinput 的寫入權限。"
+"模擬滑鼠點按。\n"
+"在 Wayland 下需要 /dev/uinput 的寫入權限。"
 
 #: lib/solaar/ui/rule_actions.py:216
 msgid "Button"
@@ -1795,11 +1787,11 @@ msgstr "按鈕"
 
 #: lib/solaar/ui/rule_actions.py:218
 msgid "Action (and Count, if click)"
-msgstr "動作（若為點選則含次數）"
+msgstr "動作（若為點按則包含次數）"
 
 #: lib/solaar/ui/rule_actions.py:269
 msgid "Execute a command with arguments."
-msgstr "執行帶有參數的命令。"
+msgstr "使用指定參數執行指令。"
 
 #: lib/solaar/ui/rule_actions.py:273
 msgid "Add argument"
@@ -1811,19 +1803,19 @@ msgstr "X11 使用中處理程序。僅適用於 X11。"
 
 #: lib/solaar/ui/rule_conditions.py:82
 msgid "X11 mouse process. For use in X11 only."
-msgstr "X11 滑鼠處理程序。僅適用於 X11。"
+msgstr "X11 中滑鼠指標所在視窗的處理程序。僅適用於 X11。"
 
 #: lib/solaar/ui/rule_conditions.py:99
 msgid "MouseProcess"
-msgstr "滑鼠處理程序"
+msgstr "滑鼠指向的處理程序"
 
 #: lib/solaar/ui/rule_conditions.py:123
 msgid "Feature name of notification triggering rule processing."
-msgstr "觸發規則處理的通知功能名稱。"
+msgstr "觸發規則處理之通知的功能名稱。"
 
 #: lib/solaar/ui/rule_conditions.py:169
 msgid "Report number of notification triggering rule processing."
-msgstr "回報觸發規則處理的通知數量。"
+msgstr "觸發規則處理之通知的回報編號。"
 
 #: lib/solaar/ui/rule_conditions.py:201
 msgid "Active keyboard modifiers. Not always available in Wayland."
@@ -1832,11 +1824,10 @@ msgstr "使用中的鍵盤修飾鍵。在 Wayland 中並非總是可用。"
 #: lib/solaar/ui/rule_conditions.py:241
 msgid ""
 "Diverted key or button depressed or released.\n"
-"Use the Key/Button Diversion and Divert G Keys settings to divert keys and "
-"buttons."
+"Use the Key/Button Diversion and Divert G Keys settings to divert keys and buttons."
 msgstr ""
-"轉向按鍵或按鈕被按下或放開。\n"
-"使用按鍵/按鈕轉向和轉向 G 鍵設定來轉向按鍵和按鈕。"
+"已啟用事件轉送的按鍵或按鈕被按下或放開。\n"
+"請使用「按鍵／按鈕事件轉送」與「轉送 G 鍵和 M 鍵事件」設定，啟用按鍵及按鈕的事件轉送。"
 
 #: lib/solaar/ui/rule_conditions.py:250
 msgid "Key down"
@@ -1844,20 +1835,19 @@ msgstr "按鍵按下"
 
 #: lib/solaar/ui/rule_conditions.py:253
 msgid "Key up"
-msgstr "按鍵鬆開"
+msgstr "按鍵放開"
 
 #: lib/solaar/ui/rule_conditions.py:293
 msgid ""
 "Diverted key or button is currently down.\n"
-"Use the Key/Button Diversion and Divert G Keys settings to divert keys and "
-"buttons."
+"Use the Key/Button Diversion and Divert G Keys settings to divert keys and buttons."
 msgstr ""
-"轉向按鍵或按鈕目前處於按下狀態。\n"
-"使用按鍵/按鈕轉向和轉向 G 鍵設定來轉向按鍵和按鈕。"
+"已啟用事件轉送的按鍵或按鈕目前處於按下狀態。\n"
+"請使用「按鍵／按鈕事件轉送」與「轉送 G 鍵和 M 鍵事件」設定，啟用按鍵及按鈕的事件轉送。"
 
 #: lib/solaar/ui/rule_conditions.py:331
 msgid "Test condition on notification triggering rule processing."
-msgstr "在通知觸發規則處理上測試條件。"
+msgstr "對觸發規則處理的通知測試條件。"
 
 #: lib/solaar/ui/rule_conditions.py:335
 msgid "Parameter"
@@ -1901,7 +1891,7 @@ msgstr "位元組 %(0)d 到 %(1)d，遮罩 %(2)d"
 msgid ""
 "Bit or range test on bytes in notification message triggering rule "
 "processing."
-msgstr "在通知訊息觸發規則處理中對位元組進行位元或範圍測試。"
+msgstr "對觸發規則處理之通知訊息的位元組進行位元或範圍測試。"
 
 #: lib/solaar/ui/rule_conditions.py:447
 msgid "type"
@@ -1911,7 +1901,7 @@ msgstr "類型"
 msgid ""
 "Mouse gesture with optional initiating button followed by zero or more mouse "
 "movements."
-msgstr "滑鼠手勢，可選擇性地帶有起始按鈕，後接零個或多個滑鼠移動。"
+msgstr "滑鼠手勢：可指定起始按鈕，接著進行零次或多次滑鼠移動。"
 
 #: lib/solaar/ui/rule_conditions.py:541
 msgid "Add movement"
@@ -1936,7 +1926,7 @@ msgid "no receiver"
 msgstr "無接收器"
 
 #: lib/solaar/ui/tray.py:294 lib/solaar/ui/tray.py:299
-#: lib/solaar/ui/window.py:728
+#: lib/solaar/ui/window.py:734
 msgid "offline"
 msgstr "離線"
 
@@ -1958,7 +1948,7 @@ msgstr "無線連線"
 
 #: lib/solaar/ui/window.py:148
 msgid "Lighting"
-msgstr "亮度"
+msgstr "環境照度"
 
 #: lib/solaar/ui/window.py:182
 msgid "Show Technical Details"
@@ -1985,7 +1975,7 @@ msgid "USB ID"
 msgstr "USB ID"
 
 #: lib/solaar/ui/window.py:527 lib/solaar/ui/window.py:529
-#: lib/solaar/ui/window.py:544 lib/solaar/ui/window.py:546
+#: lib/solaar/ui/window.py:550 lib/solaar/ui/window.py:552
 msgid "Serial"
 msgstr "序號"
 
@@ -2001,100 +1991,559 @@ msgstr "無線 PID"
 msgid "Product ID"
 msgstr "產品 ID"
 
-#: lib/solaar/ui/window.py:539
+#: lib/solaar/ui/window.py:541 lib/solaar/ui/window.py:543
+#: lib/solaar/ui/window.py:545
 msgid "Protocol"
 msgstr "通訊協定"
 
-#: lib/solaar/ui/window.py:539
+#: lib/solaar/ui/window.py:545
 msgid "Unknown"
 msgstr "不明"
 
-#: lib/solaar/ui/window.py:541
+#: lib/solaar/ui/window.py:547
 msgid "Polling rate"
-msgstr "輪詢速率"
+msgstr "輪詢間隔"
 
-#: lib/solaar/ui/window.py:548
+#: lib/solaar/ui/window.py:554
 msgid "Unit ID"
-msgstr "單位 ID"
+msgstr "裝置個體 ID"
 
-#: lib/solaar/ui/window.py:559
+#: lib/solaar/ui/window.py:565
 msgid "none"
 msgstr "無"
 
-#: lib/solaar/ui/window.py:560
+#: lib/solaar/ui/window.py:566
 msgid "Notifications"
 msgstr "通知"
 
-#: lib/solaar/ui/window.py:604
+#: lib/solaar/ui/window.py:610
 msgid "No device paired."
 msgstr "沒有已配對的裝置。"
 
-#: lib/solaar/ui/window.py:613
+#: lib/solaar/ui/window.py:619
 #, python-format
 msgid "Up to %(max_count)s device can be paired to this receiver."
 msgid_plural "Up to %(max_count)s devices can be paired to this receiver."
 msgstr[0] "此接收器最多可配對 %(max_count)s 個裝置。"
 
-#: lib/solaar/ui/window.py:620
+#: lib/solaar/ui/window.py:626
 msgid "Only one device can be paired to this receiver."
-msgstr "此接收器只能配對一個裝置"
+msgstr "此接收器只能配對一個裝置。"
 
-#: lib/solaar/ui/window.py:624
+#: lib/solaar/ui/window.py:630
 #, python-format
 msgid "This receiver has %d pairing remaining."
 msgid_plural "This receiver has %d pairings remaining."
 msgstr[0] "此接收器剩餘 %d 次配對。"
 
-#: lib/solaar/ui/window.py:681
+#: lib/solaar/ui/window.py:687
 msgid "Battery Voltage"
 msgstr "電池電壓"
 
-#: lib/solaar/ui/window.py:683
+#: lib/solaar/ui/window.py:689
 msgid "Voltage reported by battery"
 msgstr "電池回報的電壓"
 
-#: lib/solaar/ui/window.py:685
+#: lib/solaar/ui/window.py:691
 msgid "Battery Level"
 msgstr "電池電量"
 
-#: lib/solaar/ui/window.py:687
+#: lib/solaar/ui/window.py:693
 msgid "Approximate level reported by battery"
 msgstr "電池回報的大約電量"
 
-#: lib/solaar/ui/window.py:694 lib/solaar/ui/window.py:696
+# Full-width colon replaces the English trailing word-separating space when
+# concatenated before the next battery level value.
+#: lib/solaar/ui/window.py:700 lib/solaar/ui/window.py:702
 msgid "next reported "
-msgstr "下一次回報的 "
+msgstr "下一次回報："
 
-#: lib/solaar/ui/window.py:697
+# Chinese comma replaces the English leading word-separating space when
+# appended to the preceding battery tooltip.
+#: lib/solaar/ui/window.py:703
 msgid " and next level to be reported."
-msgstr " 以及下一個將回報的等級。"
+msgstr "，以及下一次將回報的電量。"
 
-#: lib/solaar/ui/window.py:702
+#: lib/solaar/ui/window.py:708
 msgid "last known"
-msgstr "最後已知"
+msgstr "最後已知值"
 
-#: lib/solaar/ui/window.py:713
+#: lib/solaar/ui/window.py:719
 msgid "encrypted"
 msgstr "已加密"
 
-#: lib/solaar/ui/window.py:715
+#: lib/solaar/ui/window.py:721
 msgid "The wireless link between this device and its receiver is encrypted."
 msgstr "此裝置與其接收器之間的無線連線已加密。"
 
-#: lib/solaar/ui/window.py:717
+#: lib/solaar/ui/window.py:723
 msgid "not encrypted"
 msgstr "未加密"
 
-#: lib/solaar/ui/window.py:721
+#: lib/solaar/ui/window.py:727
 msgid ""
 "The wireless link between this device and its receiver is not encrypted.\n"
-"This is a security issue for pointing devices, and a major security issue "
-"for text-input devices."
+"This is a security issue for pointing devices, and a major security issue for text-input devices."
 msgstr ""
 "此裝置與其接收器之間的無線連線未加密。\n"
-"這對指向型裝置僅是安全性問題，對文字輸入裝置則是重大的安全性問題。"
+"這會對指標裝置造成安全性風險，對文字輸入裝置則會造成重大安全性風險。"
 
-#: lib/solaar/ui/window.py:737
+#: lib/solaar/ui/window.py:743
 #, python-format
 msgid "%(light_level)d lux"
 msgstr "%(light_level)d lux"
+
+#: lib/logitech_receiver/hidpp20.py:1190
+msgid "Right"
+msgstr "右"
+
+#: lib/logitech_receiver/hidpp20.py:1191
+msgid "Down"
+msgstr "下"
+
+#: lib/logitech_receiver/hidpp20.py:1192
+msgid "Center Out"
+msgstr "由中心向外"
+
+#: lib/logitech_receiver/hidpp20.py:1193
+msgid "In"
+msgstr "向內"
+
+#: lib/logitech_receiver/hidpp20.py:1194
+msgid "Out"
+msgstr "向外"
+
+#: lib/logitech_receiver/hidpp20.py:1196
+msgid "Up"
+msgstr "上"
+
+#: lib/logitech_receiver/hidpp20.py:1197
+msgid "Center In"
+msgstr "向中心匯聚"
+
+#: lib/logitech_receiver/hidpp20.py:1229 lib/logitech_receiver/hidpp20.py:1255
+msgid "Wave"
+msgstr "波浪"
+
+#: lib/logitech_receiver/hidpp20.py:1268
+msgid "Dim"
+msgstr "調暗"
+
+#: lib/logitech_receiver/settings_templates.py:1634
+msgid "Eco Mode"
+msgstr "省電模式"
+
+#: lib/logitech_receiver/settings_templates.py:1635
+msgid "Battery saver mode."
+msgstr "節省電池用量的模式。"
+
+#: lib/logitech_receiver/settings_templates.py:1653
+msgid "Do Not Disturb"
+msgstr "勿擾模式"
+
+#: lib/logitech_receiver/settings_templates.py:1654
+msgid "Suppress notification sounds."
+msgstr "關閉通知音效。"
+
+#: lib/logitech_receiver/settings_templates.py:1661
+msgid "Mic Mute"
+msgstr "麥克風靜音"
+
+#: lib/logitech_receiver/settings_templates.py:1662
+msgid "Mute the microphone."
+msgstr "將麥克風設為靜音。"
+
+#: lib/logitech_receiver/settings_templates.py:1681
+msgid "Mic SNR"
+msgstr "麥克風訊噪比（SNR）"
+
+#: lib/logitech_receiver/settings_templates.py:1682
+msgid "Microphone signal-to-noise ratio enhancement."
+msgstr "增強麥克風的訊噪比。"
+
+#: lib/logitech_receiver/settings_templates.py:1689
+msgid "AI Noise Reduction"
+msgstr "AI 降噪"
+
+#: lib/logitech_receiver/settings_templates.py:1690
+msgid "Enable AI noise reduction."
+msgstr "啟用 AI 降噪。"
+
+#: lib/logitech_receiver/settings_templates.py:1697
+msgid "AI Noise Reduction Level"
+msgstr "AI 降噪強度"
+
+#: lib/logitech_receiver/settings_templates.py:1698
+msgid "AI noise reduction intensity."
+msgstr "AI 降噪的強度。"
+
+#: lib/logitech_receiver/settings_templates.py:1707
+msgid "Headset Sidetone"
+msgstr "耳機側音"
+
+#: lib/logitech_receiver/settings_templates.py:1708
+msgid "Sidetone level (0 = off, 100 = max)."
+msgstr "側音等級（0 = 關閉，100 = 最大）。"
+
+#: lib/logitech_receiver/settings_templates.py:1771
+msgid "Mic Gain"
+msgstr "麥克風增益"
+
+#: lib/logitech_receiver/settings_templates.py:1772
+msgid "Microphone gain level."
+msgstr "麥克風的增益等級。"
+
+#: lib/logitech_receiver/settings_templates.py:1824
+msgid "Audio Mix Balance"
+msgstr "音訊混音平衡"
+
+#: lib/logitech_receiver/settings_templates.py:1825
+msgid "Balance between game and chat audio."
+msgstr "調整遊戲與語音聊天音訊之間的平衡。"
+
+#: lib/logitech_receiver/settings_templates.py:1876
+msgid "Auto Sleep Timeout"
+msgstr "自動睡眠等待時間"
+
+#: lib/logitech_receiver/settings_templates.py:1877
+msgid ""
+"Idle time in minutes before the headset enters sleep mode (0 = disabled)."
+msgstr "耳機進入睡眠模式前的閒置分鐘數（0 = 停用）。"
+
+#: lib/logitech_receiver/settings_templates.py:1901
+msgid "Headset Equalizer"
+msgstr "耳機等化器"
+
+#: lib/logitech_receiver/settings_templates.py:1996
+msgid "Headset Advanced EQ"
+msgstr "耳機進階等化器"
+
+#: lib/logitech_receiver/settings_templates.py:1997
+msgid "Per-band gain for the headset's active parametric EQ."
+msgstr "耳機目前使用的參數式等化器中，各頻段的增益。"
+
+#: lib/logitech_receiver/settings_templates.py:2268
+msgid "EQ Preset"
+msgstr "等化器預設組"
+
+#: lib/logitech_receiver/settings_templates.py:2269
+msgid "Switch the active EQ preset. Factory presets are read-only."
+msgstr "切換目前使用的等化器預設組。原廠預設組為唯讀。"
+
+#: lib/logitech_receiver/settings_templates.py:2294
+msgid "Slot"
+msgstr "設定組"
+
+#: lib/logitech_receiver/settings_templates.py:2296
+msgid "(factory)"
+msgstr "（原廠）"
+
+#: lib/logitech_receiver/settings_templates.py:2430
+msgid "Allow Solaar to control the headset LED zones."
+msgstr "允許 Solaar 控制耳機的 LED 區域。"
+
+#: lib/logitech_receiver/settings_templates.py:2478
+msgid "Per-zone Lighting"
+msgstr "分區照明"
+
+# HeadsetLEDControl is a BooleanValidator (Gtk.Switch), not a dropdown; phrase
+# the requirement as enabling LED Control while preserving the Solaar context.
+#: lib/logitech_receiver/settings_templates.py:2480
+msgid ""
+"Override individual zone colors. 'No change' inherits the LEDs Primary color.\n"
+"LED Control needs to be set to Solaar to be effective."
+msgstr ""
+"覆寫個別區域的顏色。「不變更」會沿用 LED 燈的主要顏色。\n"
+"必須啟用「LED 控制」（由 Solaar 控制）才能生效。"
+
+#: lib/logitech_receiver/settings_templates.py:2498
+msgid "Zone"
+msgstr "區域"
+
+#: lib/logitech_receiver/settings_templates.py:2620
+#: lib/logitech_receiver/settings_templates.py:2908
+#: lib/logitech_receiver/settings_templates.py:3648
+msgid "Secondary"
+msgstr "次要"
+
+#: lib/logitech_receiver/settings_templates.py:2688
+msgid "Startup Effect"
+msgstr "啟動燈效"
+
+#: lib/logitech_receiver/settings_templates.py:2690
+msgid "Firmware lighting effect played when the headset powers on or wakes."
+msgstr "耳機開機或喚醒時，由韌體播放的燈光效果。"
+
+#: lib/logitech_receiver/settings_templates.py:2692
+#: lib/logitech_receiver/settings_templates.py:2703
+msgid "Device default: Primary #00B8FC, Secondary #FF00AB, Speed 100."
+msgstr "裝置預設值：主要顏色 #00B8FC、次要顏色 #FF00AB、速度 100。"
+
+#: lib/logitech_receiver/settings_templates.py:2699
+msgid "Shutdown Effect"
+msgstr "關機燈效"
+
+#: lib/logitech_receiver/settings_templates.py:2701
+msgid "Firmware lighting effect played when the headset powers off or sleeps."
+msgstr "耳機關機或進入睡眠模式時，由韌體播放的燈光效果。"
+
+#: lib/logitech_receiver/settings_templates.py:2710
+msgid "Passive Effect"
+msgstr "待機燈效"
+
+#: lib/logitech_receiver/settings_templates.py:2712
+msgid "Firmware lighting effect played while the headset is idle."
+msgstr "耳機閒置時，由韌體播放的燈光效果。"
+
+#: lib/logitech_receiver/settings_templates.py:2714
+msgid "Device default: Primary #00B8FC, Secondary #FF00AB, Speed 75."
+msgstr "裝置預設值：主要顏色 #00B8FC、次要顏色 #FF00AB、速度 75。"
+
+#: lib/logitech_receiver/settings_templates.py:2833
+msgid "Onboard Effect"
+msgstr "內建燈效"
+
+#: lib/logitech_receiver/settings_templates.py:2834
+msgid "Firmware RGB effect the headset plays on its own."
+msgstr "耳機韌體自行播放的 RGB 燈效。"
+
+#: lib/logitech_receiver/settings_templates.py:2910
+#: lib/logitech_receiver/settings_templates.py:3245
+msgid "Saturation"
+msgstr "飽和度"
+
+#: lib/logitech_receiver/settings_templates.py:2919
+#: lib/logitech_receiver/settings_templates.py:3250
+msgid "Direction"
+msgstr "方向"
+
+#: lib/logitech_receiver/settings_templates.py:3207
+#: lib/logitech_receiver/settings_templates.py:3299
+msgid "Allow Solaar to control LED zones."
+msgstr "允許 Solaar 控制 LED 區域。"
+
+#: lib/logitech_receiver/settings_templates.py:3231
+#: lib/logitech_receiver/settings_templates.py:3399
+#: lib/logitech_receiver/settings_templates.py:3439
+#: lib/logitech_receiver/settings_templates.py:3546
+#: lib/logitech_receiver/settings_templates.py:3745
+msgid "LED Control needs to be enabled."
+msgstr "必須啟用 LED 控制。"
+
+#: lib/logitech_receiver/settings_templates.py:3246
+msgid "Waveform"
+msgstr "波形"
+
+#: lib/logitech_receiver/settings_templates.py:3398
+msgid "Idle Timeout"
+msgstr "閒置等待時間"
+
+#: lib/logitech_receiver/settings_templates.py:3399
+msgid "Time without input before LED idle effect starts."
+msgstr "無輸入後，啟動 LED 閒置燈效前的等待時間。"
+
+#: lib/logitech_receiver/settings_templates.py:3435
+msgid "Idle Effect"
+msgstr "閒置燈效"
+
+#: lib/logitech_receiver/settings_templates.py:3437
+msgid ""
+"What happens to LEDs when idle — dim to a percentage, change the base color, "
+"or play an animation."
+msgstr "閒置時的 LED 燈行為：將亮度調低至指定百分比、變更基礎顏色，或播放動畫。"
+
+#: lib/logitech_receiver/settings_templates.py:3520
+msgid "No change"
+msgstr "不變更"
+
+#: lib/logitech_receiver/settings_templates.py:3545
+msgid "Sleep Timeout"
+msgstr "睡眠等待時間"
+
+#: lib/logitech_receiver/settings_templates.py:3546
+msgid "Time without input before LEDs fade off completely."
+msgstr "無輸入後，LED 燈完全熄滅前的等待時間。"
+
+#: lib/logitech_receiver/settings_templates.py:3719
+msgid "Startup Animation"
+msgstr "啟動動畫"
+
+#: lib/logitech_receiver/settings_templates.py:3722
+msgid ""
+"Firmware-played animation when the keyboard wakes from deep sleep or powers on.\n"
+"Setting persists on the device (non-volatile)."
+msgstr ""
+"鍵盤從深度睡眠喚醒或開機時，由韌體播放的動畫。\n"
+"設定會儲存在裝置上，斷電後仍會保留。"
+
+#: lib/logitech_receiver/settings_templates.py:3726
+#: lib/logitech_receiver/settings_templates.py:3737
+msgid "Device default: Primary #FF0081, Secondary #80AAFF."
+msgstr "裝置預設值：主要顏色 #FF0081、次要顏色 #80AAFF。"
+
+#: lib/logitech_receiver/settings_templates.py:3733
+msgid "Shutdown Animation"
+msgstr "關機動畫"
+
+#: lib/logitech_receiver/settings_templates.py:3735
+msgid ""
+"Firmware-played animation when the keyboard powers off.\n"
+"Setting persists on the device (non-volatile)."
+msgstr ""
+"鍵盤關機時，由韌體播放的動畫。\n"
+"設定會儲存在裝置上，斷電後仍會保留。"
+
+#: lib/logitech_receiver/settings_templates.py:3851
+msgid ""
+"LED Control needs to be enabled and the zone effect set to Static for per-key"
+" paint to be visible."
+msgstr "必須啟用 LED 控制，並將區域效果設為靜態，才能顯示各按鍵的上色結果。"
+
+#: lib/logitech_receiver/settings_templates.py:4316
+msgid "Analog Button Tuning"
+msgstr "類比按鈕調整"
+
+#: lib/logitech_receiver/settings_templates.py:4317
+msgid ""
+"Configure analog button settings including actuation point, rapid trigger, "
+"and haptics."
+msgstr "設定類比按鈕的觸發點、快速觸發及觸覺回饋。"
+
+#: lib/logitech_receiver/settings_templates.py:4347
+#, python-format
+msgid "Actuation point depth (1=shallow, %d=deep)."
+msgstr "觸發點深度（1 = 淺，%d = 深）。"
+
+#: lib/logitech_receiver/settings_templates.py:4355
+#, python-format
+msgid "Rapid trigger sensitivity (1..%d)."
+msgstr "快速觸發靈敏度（1..%d）。"
+
+#: lib/logitech_receiver/settings_templates.py:4363
+#, python-format
+msgid "Click haptic feedback intensity (0=off, %d=max)."
+msgstr "點按時的觸覺回饋強度（0 = 關閉，%d = 最大）。"
+
+#: lib/logitech_receiver/settings_templates.py:4371
+msgid "Haptic Feedback Level"
+msgstr "觸覺回饋強度"
+
+#: lib/solaar/ui/perkey/control.py:178
+msgid "(not loaded)"
+msgstr "（尚未載入）"
+
+#: lib/solaar/ui/perkey/control.py:182
+msgid "Open editor…"
+msgstr "開啟編輯器…"
+
+#: lib/solaar/ui/perkey/control.py:183
+msgid "Paint key colors on a keyboard layout"
+msgstr "在鍵盤配置圖上為按鍵上色"
+
+#: lib/solaar/ui/perkey/control.py:229
+msgid "(no zones)"
+msgstr "（沒有區域）"
+
+#: lib/solaar/ui/perkey/control.py:233
+#, python-brace-format
+msgid "{painted} / {total} keys painted"
+msgstr "已上色 {painted} / {total} 個按鍵"
+
+#: lib/solaar/ui/perkey/editor.py:54
+msgid "Brush"
+msgstr "筆刷"
+
+#: lib/solaar/ui/perkey/editor.py:54
+msgid "Click or drag to paint individual keys"
+msgstr "按一下或拖曳，為個別按鍵上色"
+
+#: lib/solaar/ui/perkey/editor.py:55
+msgid "Drag to select a rectangle of keys, painted on release"
+msgstr "拖曳以選取矩形範圍內的按鍵，放開後上色"
+
+#: lib/solaar/ui/perkey/editor.py:55
+msgid "Rect"
+msgstr "矩形"
+
+#: lib/solaar/ui/perkey/editor.py:56
+msgid "Fill"
+msgstr "填滿"
+
+#: lib/solaar/ui/perkey/editor.py:56
+msgid "Flood-fill connected keys of the same color with the active color"
+msgstr "以目前顏色填滿相鄰且同色的按鍵"
+
+#: lib/solaar/ui/perkey/editor.py:59
+msgid "Drag to fade from previous color to active color"
+msgstr "拖曳以從先前的顏色漸變至目前顏色"
+
+#: lib/solaar/ui/perkey/palette.py:90
+msgid "Active color"
+msgstr "目前顏色"
+
+#: lib/solaar/ui/perkey/palette.py:95
+msgid "Paint as 'no change' — clears the cell to the zone base color"
+msgstr "設為「不變更」，將按鍵顏色還原為該區域的基礎顏色"
+
+#: lib/solaar/ui/perkey/palette.py:96
+msgid "Unset"
+msgstr "取消設定"
+
+# Source-proven dynamic gettext key; not discoverable by po-update.sh literal
+# extraction.
+#: lib/logitech_receiver/hidpp10_constants.py:156
+#: lib/logitech_receiver/notifications.py:557 lib/solaar/ui/pair_window.py:247
+msgid "failed"
+msgstr "失敗"
+
+# Source-proven dynamic gettext key; not discoverable by po-update.sh literal
+# extraction.
+#: lib/logitech_receiver/settings_templates.py:1128
+#: lib/solaar/ui/config_panel.py:209
+msgid "HIGH"
+msgstr "高"
+
+# Source-proven dynamic gettext key; not discoverable by po-update.sh literal
+# extraction.
+#: lib/logitech_receiver/settings_templates.py:1128
+#: lib/solaar/ui/config_panel.py:209
+msgid "LOW"
+msgstr "低"
+
+# Source-proven dynamic gettext key; not discoverable by po-update.sh literal
+# extraction.
+#: lib/logitech_receiver/settings_templates.py:1128
+#: lib/solaar/ui/config_panel.py:209
+msgid "MEDIUM"
+msgstr "中"
+
+# Source-proven dynamic gettext key; not discoverable by po-update.sh literal
+# extraction.
+#: lib/solaar/ui/pair_window.py:91 lib/solaar/ui/pair_window.py:247
+msgid "discovery did not start"
+msgstr "裝置探索未啟動"
+
+# Source-proven dynamic gettext key; not discoverable by po-update.sh literal
+# extraction.
+#: lib/solaar/ui/pair_window.py:96 lib/solaar/ui/pair_window.py:247
+msgid "the pairing lock did not open"
+msgstr "配對鎖未開啟"
+
+# Source-proven dynamic gettext key; not discoverable by po-update.sh literal
+# extraction.
+#: lib/solaar/ui/pair_window.py:120 lib/solaar/ui/pair_window.py:131
+#: lib/solaar/ui/pair_window.py:247
+msgid "failed to open pairing lock"
+msgstr "無法開啟配對鎖"
+
+#~ msgid "CycleS"
+#~ msgstr "循環式"
+
+#~ msgid "Switch control of LED zones between device and Solaar"
+#~ msgstr "在裝置與 Solaar 之間切換 LED 區域控制"
+
+#~ msgid "LED Control needs to be set to Solaar to be effective."
+#~ msgstr "需要將 LED 控制設為 Solaar 才能生效。"
+
+#~ msgid "Haptic Feeback Level"
+#~ msgstr "觸覺回饋等級"
