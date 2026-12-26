@@ -125,3 +125,32 @@ def test_process_notification(feature, data):
     )
 
     diversion.process_notification(device_mock, notification, feature)
+
+
+@pytest.mark.parametrize("keys_down", [(0, 0, 0, 0), (195, 0, 0, 0), (195, 266, 111, 112)])
+def test_key_is_down_with_unknown_name_never_matches(monkeypatch, keys_down):
+    monkeypatch.setattr(diversion, "keys_down", keys_down)
+
+    condition = diversion.KeyIsDown("Snipping Tool")
+
+    assert condition.evaluate(None, None, None, True) is False
+
+
+def test_key_is_down_accepts_unknown_control_id(monkeypatch):
+    monkeypatch.setattr(diversion, "keys_down", (0x7ABC, 0, 0, 0))
+
+    condition = diversion.KeyIsDown("unknown:7ABC")
+
+    assert condition.evaluate(None, None, None, True) is True
+    assert condition.data() == {"KeyIsDown": "unknown:7ABC"}
+
+
+def test_unknown_key_name_is_kept_when_saving():
+    assert diversion.KeyIsDown("Snipping Tool").data() == {"KeyIsDown": "Snipping Tool"}
+    assert diversion.Key(["Snipping Tool", "pressed"]).data() == {"Key": ["Snipping Tool", "pressed"]}
+
+
+@pytest.mark.parametrize("name", ["unknown:", "unknown:key"])
+def test_malformed_unknown_control_id(name):
+    assert diversion.KeyIsDown(name).key == 0
+    assert diversion.Key(name).key == 0

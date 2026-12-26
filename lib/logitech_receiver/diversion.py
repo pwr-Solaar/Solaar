@@ -797,6 +797,19 @@ class Modifiers(Condition):
         return {"Modifiers": [str(m) for m in self.modifiers]}
 
 
+def _find_control(name) -> NamedInt | int:
+    """Returns the control with this name, which can be unknown:XXXX, or 0 if there is none."""
+    if isinstance(name, str) and name in CONTROL:
+        return CONTROL[name]
+    if isinstance(name, str) and name.startswith("unknown:"):
+        logger.info(f"rule Key key name currently unknown: {name}")
+        try:
+            return CONTROL[int(name[8:], 16)]
+        except ValueError:
+            pass
+    return 0
+
+
 class Key(Condition):
     DOWN = "pressed"
     UP = "released"
@@ -823,15 +836,10 @@ class Key(Condition):
             elif len(args) >= 2:
                 key, action = args[:2]
 
-        if isinstance(key, str) and key in CONTROL:
-            self.key = CONTROL[key]
-        elif isinstance(key, str) and key.startswith("unknown:"):
-            logger.info(f"rule Key key name currently unknown: {key}")
-            self.key = CONTROL[int(key[-4:], 16)]
-        else:
-            if warn:
-                logger.warning(f"rule Key key name not name of a Logitech key: {key}")
-            self.key = default_key
+        self.key = _find_control(key)
+        if not self.key and warn:
+            logger.warning(f"rule Key key name not name of a Logitech key: {key}")
+        self.key_name = str(self.key or key)  # keep unknown names when saving
 
         if isinstance(action, str) and action in (self.DOWN, self.UP):
             self.action = action
@@ -849,7 +857,7 @@ class Key(Condition):
         return bool(self.key and self.key == (key_down if self.action == self.DOWN else key_up))
 
     def data(self):
-        return {"Key": [str(self.key), self.action]}
+        return {"Key": [self.key_name, self.action]}
 
 
 class KeyIsDown(Condition):
@@ -865,12 +873,10 @@ class KeyIsDown(Condition):
         elif isinstance(args, str):
             key = args
 
-        if isinstance(key, str) and key in CONTROL:
-            self.key = CONTROL[key]
-        else:
-            if warn:
-                logger.warning(f"rule Key key name not name of a Logitech key: {key}")
-            self.key = default_key
+        self.key = _find_control(key)
+        if not self.key and warn:
+            logger.warning(f"rule Key key name not name of a Logitech key: {key}")
+        self.key_name = str(self.key or key)  # keep unknown names when saving
 
     def __str__(self):
         return f"KeyIsDown: {str(self.key) if self.key else 'None'}"
@@ -878,10 +884,10 @@ class KeyIsDown(Condition):
     def evaluate(self, feature, notification: HIDPPNotification, device, last_result):
         if logger.isEnabledFor(logging.DEBUG):
             logger.debug("evaluate condition: %s", self)
-        return key_is_down(self.key)
+        return bool(self.key and key_is_down(self.key))
 
     def data(self):
-        return {"KeyIsDown": str(self.key)}
+        return {"KeyIsDown": self.key_name}
 
 
 def bit_test(start, end, bits):
