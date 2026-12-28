@@ -107,6 +107,11 @@ def _create_receiver_panel():
     p._count.set_margin_top(24)
     p.pack_start(p._count, True, True, 0)
 
+    p._overview = Gtk.Label()
+    p._overview.set_line_wrap(True)
+    p._overview.set_max_width_chars(48)
+    p.pack_start(p._overview, False, False, 0)
+
     p._scanning = Gtk.Label(label=_("Scanning") + "...")
     p._spinner = Gtk.Spinner()
 
@@ -601,6 +606,25 @@ def _update_details(button):
     _details.set_visible(visible)
 
 
+def _update_receiver_overview(path, panel):
+    """Use the same cached status as the tree, without polling sleeping devices."""
+    lines = []
+    receiver = _receiver_row(path)
+    item = _model.iter_children(receiver) if receiver else None
+    while item:
+        name = _model.get_value(item, Column.NAME)
+        active = _model.get_value(item, Column.ACTIVE)
+        battery = _model.get_value(item, Column.STATUS_TEXT)
+        status = _("online") if active else _("offline")
+        if active and battery:
+            status = f"{status} · {battery}"
+        lines.append(f"{name} — {status}")
+        item = _model.iter_next(item)
+
+    panel._overview.set_text("\n".join(lines))
+    panel._overview.set_visible(bool(lines))
+
+
 def _update_receiver_panel(receiver, panel, buttons, full=False):
     assert receiver
 
@@ -632,6 +656,7 @@ def _update_receiver_panel(receiver, panel, buttons, full=False):
         )
 
     panel._count.set_markup(paired_text)
+    _update_receiver_overview(receiver.path, panel)
 
     is_pairing = receiver.pairing.lock_open
     if is_pairing:
@@ -880,6 +905,9 @@ def update(device, need_popup=False, refresh=False):
         elif item:
             _model.remove(item)
             config_panel.clean(device)
+
+        if device.receiver is not None and selected_device_id == (path, 0) and not need_popup:
+            _update_receiver_overview(path, _info._receiver)
 
     # make sure all rows are visible
     _tree.expand_all()
