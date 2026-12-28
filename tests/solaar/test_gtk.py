@@ -1,3 +1,7 @@
+import os
+import subprocess
+import sys
+
 from solaar.gtk import create_parser
 
 
@@ -25,3 +29,17 @@ def test_arg_parse_version():
     res = parser.parse_args(["version"])
 
     assert res
+
+
+def test_import_does_not_open_log(tmp_path):
+    env = dict(os.environ, TMPDIR=str(tmp_path), PYTHONPATH=os.pathsep.join(sys.path))
+    code = """
+from pathlib import Path
+from tempfile import gettempdir
+
+import solaar.gtk
+
+print(list(Path(gettempdir()).glob("Solaar_*")))
+"""
+    result = subprocess.run([sys.executable, "-c", code], env=env, check=True, capture_output=True, text=True)
+    assert result.stdout.strip() == "[]"

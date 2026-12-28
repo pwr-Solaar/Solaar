@@ -53,7 +53,6 @@ def _require(module, os_package, gi=None, gi_package=None, gi_version=None):
 
 battery_icons_style = "regular"
 tray_icon_size = None
-temp = tempfile.NamedTemporaryFile(prefix="Solaar_", mode="w", delete=True)
 
 
 def create_parser():
@@ -107,7 +106,7 @@ def create_parser():
     return arg_parser
 
 
-def _parse_arguments():
+def _parse_arguments(file_handler):
     arg_parser = create_parser()
     args = arg_parser.parse_args()
 
@@ -126,7 +125,6 @@ def _parse_arguments():
     log_format = "%(asctime)s,%(msecs)03d %(levelname)8s [%(threadName)s] %(name)s: %(message)s"
     log_level = logging.ERROR - 10 * args.debug
     logging.getLogger("").setLevel(min(log_level, logging.WARNING))
-    file_handler = logging.StreamHandler(temp)
     file_handler.setLevel(max(min(log_level, logging.WARNING), logging.INFO))
     file_handler.setFormatter(logging.Formatter(log_format))
     logging.getLogger("").addHandler(file_handler)
@@ -160,17 +158,20 @@ def main():
     if platform.system() not in ("Darwin", "Windows"):
         _require("pyudev", "python3-pyudev")
 
-    args = _parse_arguments()
-    if not args:
-        # explicit close before return
-        temp.close()
-        return
+    with tempfile.NamedTemporaryFile(prefix="Solaar_", mode="w") as temp:
+        file_handler = logging.StreamHandler(temp)
+        try:
+            args = _parse_arguments(file_handler)
+            if args:
+                return _run(args)
+        finally:
+            logging.getLogger().removeHandler(file_handler)
+            file_handler.close()
+
+
+def _run(args):
     if args.action:
-        # if any argument, run comandline and exit
-        result = cli.run(args.action, args.hidraw_path)
-        # explicit close before return
-        temp.close()
-        return result
+        return cli.run(args.action, args.hidraw_path)
 
     gi = _require("gi", "python3-gi (in Ubuntu) or python3-gobject (in Fedora)")
     _require("gi.repository.Gtk", "gir1.2-gtk-3.0", gi, "Gtk", "3.0")
@@ -204,8 +205,6 @@ def main():
         ui.run_loop(listener.start_all, listener.stop_all, args.window != "only", args.window != "hide")
     except Exception:
         sys.exit(f"{NAME.lower()}: error: {format_exc()}")
-
-    temp.close()
 
 
 if __name__ == "__main__":
