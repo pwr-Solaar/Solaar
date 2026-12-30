@@ -15,7 +15,7 @@ def test_find_paired_node():
 
 
 @pytest.mark.skipif(platform.system() != "Linux", reason="udev is only used on Linux")
-def test_monitor_glib_keeps_watching_when_there_is_no_device():
+def test_monitor_glib_keeps_watching_when_there_is_no_device(monkeypatch):
     glib = mock.Mock()
     device = mock.Mock(action="add")
     monitor = mock.Mock()
@@ -23,18 +23,16 @@ def test_monitor_glib_keeps_watching_when_there_is_no_device():
     # what pyudev does in Monitor.receive_device
     monitor.receive_device.side_effect = lambda: (lambda d: (d.action, d))(monitor.poll())
     callback = mock.Mock()
+    monkeypatch.setattr(hidapi.pyudev, "Context", mock.Mock())
+    monkeypatch.setattr(hidapi.pyudev.Monitor, "from_netlink", mock.Mock(return_value=monitor))
+    monkeypatch.setattr(hidapi, "_match", mock.Mock(return_value="device info"))
 
-    with (
-        mock.patch.object(hidapi.pyudev, "Context"),
-        mock.patch.object(hidapi.pyudev.Monitor, "from_netlink", return_value=monitor),
-        mock.patch.object(hidapi, "_match", return_value="device info"),
-    ):
-        hidapi.monitor_glib(glib, callback, mock.Mock())
-        process_event, *args = glib.io_add_watch_full.call_args.args[3:]
+    hidapi.monitor_glib(glib, callback, mock.Mock())
+    process_event, *args = glib.io_add_watch_full.call_args[0][3:]
 
-        # GLib removes the watch unless the function returns True
-        assert process_event(monitor, glib.IO_IN, *args) is True
-        glib.idle_add.assert_not_called()
+    # GLib removes the watch unless the function returns True
+    assert process_event(monitor, glib.IO_IN, *args) is True
+    glib.idle_add.assert_not_called()
 
-        assert process_event(monitor, glib.IO_IN, *args) is True
-        glib.idle_add.assert_called_once_with(callback, "add", "device info")
+    assert process_event(monitor, glib.IO_IN, *args) is True
+    glib.idle_add.assert_called_once_with(callback, "add", "device info")
