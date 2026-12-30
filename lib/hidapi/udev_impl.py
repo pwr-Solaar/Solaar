@@ -257,9 +257,10 @@ def monitor_glib(glib: GLib, callback: Callable, filter_func: Callable):
 
     def _process_udev_event(monitor, condition, cb, filter_func):
         if condition == glib.IO_IN:
-            event = monitor.receive_device()
-            if event:
-                action, device = event
+            # there may be no device to read, even though the monitor was reported as readable
+            device = monitor.poll(timeout=0)
+            if device:
+                action = device.action
                 # print ("***", action, device)
                 if action == ACTION_ADD:
                     d_info = _match(action, device, filter_func)
